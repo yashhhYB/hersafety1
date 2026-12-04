@@ -47,5 +47,8 @@ example
 # Vercel CLI link for the docs pages
 .vercel
 
-# Supabase CLI local cache
+# local scratch
+_to_delete/
+.claude/settings.local.json
+docs/BACKEND-LIVE-TEST.md
 supabase/.temp/

@@ -1,0 +1,38 @@
+@echo off
+setlocal
+cd /d "%~dp0"
+set REPO=https://github.com/yashhhYB/hersafety1.git
+echo Pushing HerSafety to %REPO%
+echo (.env, .vercel and node_modules are ignored - no secrets leave this PC.)
+echo.
+
+rem --- find git: PATH, then GitHub Desktop's bundled copy ---
+set GIT=git
+where git >nul 2>nul
+if errorlevel 1 (
+  for /d %%D in ("%LOCALAPPDATA%\GitHubDesktop\app-*") do (
+    if exist "%%D\resources\app\git\cmd\git.exe" set "GIT=%%D\resources\app\git\cmd\git.exe"
+  )
+)
+"%GIT%" --version || (echo Git not found. Install GitHub Desktop or Git for Windows, then run again. & pause & exit /b 1)
+
+if not exist .git "%GIT%" init
+"%GIT%" config user.name "yashhhYB"
+"%GIT%" config user.email "yashhhYB@users.noreply.github.com"
+"%GIT%" checkout -B main
+"%GIT%" add -A
+"%GIT%" commit -m "Release prep: hosted family page, Play Store config, backend tests, push script" || echo (nothing new to commit)
+"%GIT%" remote remove origin >nul 2>nul
+"%GIT%" remote add origin %REPO%
+echo.
+echo If a browser window opens, sign in / click Authorize for GitHub (one time).
+"%GIT%" push -u origin main
+if errorlevel 1 (
+  echo.
+  echo The repository already has commits (e.g. a README). Merging them in and pushing again...
+  "%GIT%" pull --rebase --allow-unrelated-histories origin main
+  "%GIT%" push -u origin main
+)
+echo.
+echo Done. Check https://github.com/yashhhYB/hersafety1
+pause
