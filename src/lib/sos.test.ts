@@ -1,0 +1,45 @@
+import { describe, it, expect, vi } from 'vitest'
+import fc from 'fast-check'
+
+// sos.ts imports native modules; stub them so the pure logic can be tested in Node.
+vi.mock('expo-sms', () => ({}))
+vi.mock('expo-location', () => ({}))
+vi.mock('react-native', () => ({ Linking: {} }))
+const { buildSosMessage, createShakeDetector } = await import('./sos')
+
+describe('SOS message', () => {
+  it('always mentions 112 and includes coordinates when known', () => {
+    fc.assert(fc.property(fc.double({ min: -90, max: 90, noNaN: true }), fc.double({ min: -180, max: 180, noNaN: true }), (lat, lon) => {
+      const m = buildSosMessage(lat, lon)
+      return m.includes('112') && m.includes(lat.toFixed(6)) && m.includes(lon.toFixed(6))
+    }))
+  })
+  it('still asks for help when location is unknown', () => {
+    expect(buildSosMessage(null, null)).toMatch(/call me/)
+  })
+})
+
+describe('shake detector', () => {
+  it('never fires on gentle movement', () => {
+    fc.assert(fc.property(fc.array(fc.double({ min: 0, max: 2.3, noNaN: true }), { maxLength: 200 }), (mags) => {
+      const d = createShakeDetector()
+      return mags.every((m, i) => d(m, i * 100) === false)
+    }))
+  })
+  it('fires on 3 strong shakes within 1.5 s', () => {
+    const d = createShakeDetector()
+    expect([d(3, 0), d(3, 400), d(3, 800)]).toEqual([false, false, true])
+  })
+  it('does not fire when shakes are too far apart', () => {
+    const d = createShakeDetector()
+    expect([d(3, 0), d(3, 2000), d(3, 4000)]).toEqual([false, false, false])
+  })
+})
+
+describe('SOS message with live link', () => {
+  it('uses the live tracking link when there is one, and still mentions 112', () => {
+    const m = buildSosMessage(18.5, 73.8, 'https://me.github.io/hersafety/live/?t=abc')
+    expect(m).toContain('Track me live: https://me.github.io/hersafety/live/?t=abc')
+    expect(m).toContain('112')
+  })
+})

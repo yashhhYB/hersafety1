@@ -1,0 +1,45 @@
+{
+  "cli": {
+    "version": ">= 16.0.0",
+    "appVersionSource": "remote"
+  },
+  "build": {
+    "development": {
+      "developmentClient": true,
+      "distribution": "internal",
+      "android": {
+        "buildType": "apk"
+      }
+    },
+    "preview": {
+      "distribution": "internal",
+      "android": {
+        "buildType": "apk"
+      },
+      "env": {
+        "EXPO_PUBLIC_SUPABASE_URL": "https://qsppaypmfvejxklwjsjl.supabase.co",
+        "EXPO_PUBLIC_SUPABASE_ANON_KEY": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InFzcHBheXBtZnZlanhrbHdqc2psIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTYzNzc5NDMsImV4cCI6MjExMTk1Mzk0M30.vRC1RBfd6jvlVUgU7lJQV5EjwReH6w7oUHgU4Dkg3dI",
+        "EXPO_PUBLIC_LIVE_PAGE_URL": "https://hersafety-pages.vercel.app/live/"
+      }
+    },
+    "production": {
+      "autoIncrement": true,
+      "android": {
+        "buildType": "app-bundle"
+      },
+      "env": {
+        "EXPO_PUBLIC_SUPABASE_URL": "https://qsppaypmfvejxklwjsjl.supabase.co",
+        "EXPO_PUBLIC_SUPABASE_ANON_KEY": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InFzcHBheXBtZnZlanhrbHdqc2psIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTYzNzc5NDMsImV4cCI6MjExMTk1Mzk0M30.vRC1RBfd6jvlVUgU7lJQV5EjwReH6w7oUHgU4Dkg3dI",
+        "EXPO_PUBLIC_LIVE_PAGE_URL": "https://hersafety-pages.vercel.app/live/"
+      }
+    }
+  },
+  "submit": {
+    "production": {
+      "android": {
+        "track": "internal",
+        "releaseStatus": "draft"
+      }
+    }
+  }
+}

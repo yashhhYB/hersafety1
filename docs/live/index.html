@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta name="robots" content="noindex" />
+<title>HerSafety · Live location</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.css" />
+<style>
+  :root { --coral:#FF5A79; --berry:#2D1B4E; --bg:#FFF7F8; --muted:#6A5E7D; --mint:#DDF7EF; --mintInk:#12795E; }
+  * { box-sizing: border-box; }
+  body { margin:0; font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; background:var(--bg); color:var(--berry); }
+  header { padding:14px 16px; display:flex; align-items:center; gap:10px; background:#fff; border-bottom:1px solid #FFE3E8; }
+  header img { width:34px; height:34px; border-radius:9px; }
+  header h1 { font-size:18px; margin:0; }
+  #status { margin:12px 16px; padding:12px 14px; border-radius:16px; font-weight:600; }
+  .sos { background:var(--coral); color:#fff; }
+  .walk { background:var(--mint); color:var(--mintInk); }
+  .ended { background:#eee; color:#555; }
+  .off { background:#FFF4D1; color:#8A5A00; }
+  #dest { margin:0 16px 8px; font-weight:700; }
+  #map { height: 62vh; margin: 0 16px; border-radius: 20px; }
+  .row { display:flex; gap:10px; margin:12px 16px; }
+  a.btn { flex:1; text-align:center; text-decoration:none; padding:14px; border-radius:999px; font-weight:700; }
+  .call { background:var(--berry); color:#fff; }
+  .dir { background:#fff; color:var(--berry); border:2px solid #FFE3E8; }
+  p.small { margin: 4px 16px 20px; color: var(--muted); font-size: 13px; }
+</style>
+</head>
+<body>
+<header>
+  <svg width="34" height="34" viewBox="0 0 512 512" aria-hidden="true"><rect width="512" height="512" rx="116" fill="#FF5A79"/><path d="M256 92 L392 144 V250 C392 340 330 396 256 424 C182 396 120 340 120 250 V144 Z" fill="#fff"/><circle cx="262" cy="252" r="70" fill="#FF5A79"/><circle cx="290" cy="232" r="62" fill="#fff"/></svg>
+  <h1>HerSafety live location</h1>
+</header>
+<div id="status">Loading…</div>
+<div id="dest"></div>
+<div id="map"></div>
+<div class="row">
+  <a class="btn call" href="tel:112">Call 112</a>
+  <a class="btn dir" id="dir" href="#" target="_blank" rel="noopener">Directions</a>
+</div>
+<p class="small" id="updated"></p>
+
+<script src="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.js"></script>
+<script>
+  // ⚙️ Fill these two lines once (Kiro prompt S4 does it for you). The anon key is public by design —
+  // the database only exposes the read function for one token at a time.
+  const SUPABASE_URL = 'https://qsppaypmfvejxklwjsjl.supabase.co'
+  const SUPABASE_ANON_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InFzcHBheXBtZnZlanhrbHdqc2psIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTYzNzc5NDMsImV4cCI6MjExMTk1Mzk0M30.vRC1RBfd6jvlVUgU7lJQV5EjwReH6w7oUHgU4Dkg3dI'
+
+  const token = new URLSearchParams(location.search).get('t')
+  const $ = (id) => document.getElementById(id)
+  const map = L.map('map', { zoomControl: true }).setView([20.59, 78.96], 5)
+  L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', { maxZoom: 19, attribution: '© OpenStreetMap contributors' }).addTo(map)
+  let marker = null, circle = null, first = true, routeLine = null, destMarker = null, routeKey = ''
+
+  function ago(iso) {
+    const s = Math.max(0, Math.round((Date.now() - new Date(iso).getTime()) / 1000))
+    return s < 60 ? `${s} seconds ago` : s < 3600 ? `${Math.round(s / 60)} min ago` : `${Math.round(s / 3600)} h ago`
+  }
+
+  async function load() {
+    if (!token) { $('status').textContent = 'This link is missing its code.'; $('status').className = 'ended'; return }
+    try {
+      const r = await fetch(`${SUPABASE_URL}/rest/v1/rpc/get_live_share`, {
+        method: 'POST',
+        headers: { apikey: SUPABASE_ANON_KEY, Authorization: `Bearer ${SUPABASE_ANON_KEY}`, 'Content-Type': 'application/json' },
+        body: JSON.stringify({ p_token: token }),
+      })
+      const rows = await r.json()
+      const s = Array.isArray(rows) ? rows[0] : null
+      if (!s) { $('status').textContent = 'This share was not found or has expired.'; $('status').className = 'ended'; return }
+      if (s.lat != null && s.lon != null) {
+        const ll = [s.lat, s.lon]
+        if (!marker) {
+          marker = L.circleMarker(ll, { radius: 10, color: '#fff', weight: 3, fillColor: '#FF5A79', fillOpacity: 1 }).addTo(map)
+          circle = L.circle(ll, { radius: s.accuracy_m || 30, color: '#FF5A79', weight: 1, fillOpacity: 0.1 }).addTo(map)
+        } else { marker.setLatLng(ll); circle.setLatLng(ll); circle.setRadius(s.accuracy_m || 30) }
+        if (first && !s.route) { map.setView(ll, 16); first = false }
+        $('dir').href = `https://www.google.com/maps/dir/?api=1&destination=${s.lat},${s.lon}`
+      }
+      // Planned SafeWalk route (green) + destination (pin) — drawn once, refitted on first load.
+      if (Array.isArray(s.route) && s.route.length > 1) {
+        const key = s.route.length + ':' + s.route[0].join(',')
+        if (key !== routeKey) {
+          routeKey = key
+          if (routeLine) routeLine.remove()
+          routeLine = L.polyline(s.route, { color: '#12795E', weight: 6, opacity: 0.85 }).addTo(map)
+          if (marker) marker.bringToFront()
+        }
+        if (first) { map.fitBounds(routeLine.getBounds().extend(marker ? marker.getLatLng() : routeLine.getBounds().getCenter()), { padding: [30, 30] }); first = false }
+      }
+      if (s.dest_lat != null && s.dest_lon != null) {
+        const d = [s.dest_lat, s.dest_lon]
+        if (!destMarker) destMarker = L.circleMarker(d, { radius: 11, color: '#fff', weight: 4, fillColor: '#2D1B4E', fillOpacity: 1 }).addTo(map).bindTooltip('📍 ' + (s.dest_name || 'Destination'), { permanent: true, direction: 'top', offset: [0, -10] })
+        $('dest').textContent = `📍 Walking to ${s.dest_name || 'her destination'}`
+      }
+      if (!s.active) { $('status').textContent = '✓ She has stopped sharing — she marked herself safe or the share ended.'; $('status').className = 'ended' }
+      else if (s.kind === 'sos') { $('status').textContent = '🚨 SOS — she asked for help. Call her, and call 112 if you cannot reach her.'; $('status').className = 'sos' }
+      else {
+        const eta = s.eta_at ? ` · expected to arrive by ${new Date(s.eta_at).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}` : ''
+        if (s.off_route) { $('status').textContent = `⚠️ She has left her planned route — the app is asking if she is OK. Consider calling her.${eta}`; $('status').className = 'off' }
+        else { $('status').textContent = `🚶‍♀️ SafeWalk in progress${s.route ? ' — on her planned route' : ''}${eta}`; $('status').className = 'walk' }
+      }
+      $('updated').textContent = `Last updated ${ago(s.updated_at)}. This page refreshes by itself.`
+    } catch (e) {
+      $('updated').textContent = 'Could not refresh — check your internet. Trying again…'
+    }
+  }
+  load()
+  setInterval(load, 10000)
+</script>
+</body>
+</html>

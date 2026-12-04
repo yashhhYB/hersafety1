@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>HerSafety · Privacy Policy</title>
+<style>
+  :root { --coral:#FF5A79; --berry:#2D1B4E; --bg:#FFF7F8; --muted:#6A5E7D; }
+  body { margin:0; font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; background:var(--bg); color:var(--berry); line-height:1.55; }
+  main { max-width: 760px; margin: 0 auto; padding: 28px 20px 60px; }
+  h1 { font-size: 30px; margin: 10px 0 4px; } h2 { font-size: 20px; margin-top: 28px; }
+  .tag { color: var(--muted); font-size: 14px; }
+  table { border-collapse: collapse; width: 100%; font-size: 15px; } td, th { text-align:left; padding: 8px 6px; border-bottom: 1px solid #FFE3E8; vertical-align: top; }
+  .box { background:#fff; border-radius:16px; padding:14px 16px; border:1px solid #FFE3E8; }
+  a { color: var(--coral); }
+</style>
+</head>
+<body>
+<main>
+  <p class="tag">HerSafety · Effective 4 December 2026</p>
+  <h1>Privacy Policy</h1>
+  <p>HerSafety is a women's safety and period-care app. It is built so that <strong>your personal data stays on your phone</strong>. There are no accounts, no sign-up, no advertising and no analytics trackers.</p>
+
+  <h2>What stays on your phone only</h2>
+  <div class="box">
+    <ul>
+      <li>Your Safety Circle contacts (names and phone numbers you type in)</li>
+      <li>Period dates, symptoms, logs and the cycle calendar</li>
+      <li>Incident diary entries</li>
+      <li>Your language, life-stage choice and settings</li>
+      <li>Your Discreet-mode PIN (stored in the phone's secure keystore)</li>
+    </ul>
+    <p>This data is never uploaded. Deleting the app deletes it.</p>
+  </div>
+
+  <h2>What leaves your phone, and only when you act</h2>
+  <table>
+    <tr><th>Action</th><th>What is sent</th><th>To whom</th><th>Kept for</th></tr>
+    <tr><td>SOS or SafeWalk start</td><td>An SMS written by you/the app with your location link</td><td>Your Safety Circle, through your phone's SMS app (standard SMS charges apply)</td><td>On their phones</td></tr>
+    <tr><td>Live location sharing (SOS / SafeWalk)</td><td>Your position (updated every ~15 s), accuracy, planned route and destination name</td><td>Our Supabase database (hosted in Mumbai, India). Viewable only by someone holding the link you sent</td><td>Deleted automatically within 6 hours, or when you tap "I'm safe"</td></tr>
+    <tr><td>Nearby help, safe route, place search</td><td>Your approximate location or the place name you type</td><td>Free OpenStreetMap services (Overpass, OSRM, Valhalla, Photon, Nominatim, map tiles)</td><td>Not stored by us; subject to <a href="https://wiki.osmfoundation.org/wiki/Privacy_Policy">OSMF's policy</a></td></tr>
+    <tr><td>Ask the guide (AI)</td><td>Your question text and your chosen life stage and language — never your name, contacts or location</td><td>Our Supabase function, which asks the Adaption AI model</td><td>Not stored (processed and discarded)</td></tr>
+  </table>
+
+  <h2>Permissions and why</h2>
+  <ul>
+    <li><strong>Location</strong> — nearby help, safe routes and live sharing during SOS/SafeWalk. Background location is used only while a SafeWalk is running.</li>
+    <li><strong>SMS</strong> — the app opens your SMS app with a prepared message; it does not read your messages.</li>
+    <li><strong>Phone</strong> — one-tap calls to 112, 1091, 181 and your contacts.</li>
+    <li><strong>Notifications</strong> — SafeWalk check-in reminders and period reminders you turn on.</li>
+    <li><strong>Motion sensor</strong> — the optional shake-to-SOS gesture.</li>
+  </ul>
+
+  <h2>Children</h2>
+  <p>HerSafety is intended for users aged 13 and above. The "Teen" life stage shows age-appropriate period-care content only. We do not knowingly collect personal data from anyone.</p>
+
+  <h2>Your choices</h2>
+  <p>You can delete any data from inside the app (contacts, logs, diary) or by uninstalling. Live shares end when you tap "I'm safe" and expire within 6 hours regardless. Because we have no accounts, there is nothing for us to delete on request — we never hold a copy.</p>
+
+  <h2>Not a replacement for emergency services</h2>
+  <p>HerSafety helps you reach people faster. In an emergency, call <strong>112</strong>. Safe-route suggestions are based on public map data (roads, street lights, open shops), not crime statistics.</p>
+
+  <h2>Contact</h2>
+  <p>Questions about privacy: open an issue on the project's GitHub repository, or write to the address shown on the app's Play Store listing.</p>
+</main>
+</body>
+</html>

@@ -1,0 +1,88 @@
+// Strings for SafeWalk safe-route planning — 6 languages.
+export const enExtra3 = {
+  rt_where: 'Where are you going?', rt_search_ph: 'Search a place, e.g. Sarasbaug', rt_from_here: 'From where you are now',
+  rt_planning: 'Finding the safest walking route…', rt_night: 'Night: we pick busy, lit main roads, even if a little longer.',
+  rt_day: 'Daytime: we pick roads with shops and people around.', rt_safest_night: 'Safest at night', rt_safest_day: 'Safest now',
+  rt_fastest: 'Fastest', rt_score: 'Safety {n}/100', rt_min_km: '{m} min · {km} km',
+  rt_main: '{n}% on main roads', rt_lit: '{n}% street-lit', rt_places: '{n} shops & places on the way', rt_late: '{n} open late',
+  rt_police: '{n} police station nearby', rt_lonely: '{n}% on lonely paths', rt_thin_data: 'Little map data here — use your judgement',
+  rt_failed: "Couldn't load safety data. Routes are shown by time only.", rt_retry: 'Try again',
+  rt_disclaimer: 'Based on OpenStreetMap data (roads, street lights, open shops) — not crime data. Trust your instincts.',
+  rt_timer: 'Check-in timer: {n} min', rt_start_route: 'Start SafeWalk on this route', rt_timer_only: 'No destination — just a timer',
+  rt_nav: 'Open directions in Maps', rt_left: '{km} km left', rt_off: "You're off the planned route", rt_off_sub: 'Are you OK? Your circle can see this.',
+  rt_arrived_q: 'You have reached! Tap to tell your circle.', rt_no_results: 'No places found. Try another name.',
+  rt_need_loc: 'Turn on location to plan a route.', rt_change: 'Change', rt_to: 'To {name}', rt_on_route: 'On route',
+}
+type D = typeof enExtra3
+
+const hi: D = {
+  rt_where: 'आप कहाँ जा रही हैं?', rt_search_ph: 'जगह खोजें, जैसे सारसबाग', rt_from_here: 'जहाँ आप अभी हैं वहाँ से',
+  rt_planning: 'सबसे सुरक्षित पैदल रास्ता ढूँढ रहे हैं…', rt_night: 'रात: भीड़ वाली, रोशनी वाली मुख्य सड़कें चुनते हैं, भले थोड़ी लंबी हों।',
+  rt_day: 'दिन: दुकानों और लोगों वाली सड़कें चुनते हैं।', rt_safest_night: 'रात में सबसे सुरक्षित', rt_safest_day: 'अभी सबसे सुरक्षित',
+  rt_fastest: 'सबसे जल्दी', rt_score: 'सुरक्षा {n}/100', rt_min_km: '{m} मिनट · {km} किमी',
+  rt_main: '{n}% मुख्य सड़क पर', rt_lit: '{n}% स्ट्रीट लाइट वाली', rt_places: 'रास्ते में {n} दुकानें व जगहें', rt_late: '{n} देर रात तक खुली',
+  rt_police: 'पास में {n} पुलिस स्टेशन', rt_lonely: '{n}% सुनसान रास्ते पर', rt_thin_data: 'यहाँ नक्शे की जानकारी कम है — अपनी समझ से चलें',
+  rt_failed: 'सुरक्षा जानकारी लोड नहीं हुई। रास्ते सिर्फ़ समय के हिसाब से दिखाए हैं।', rt_retry: 'फिर कोशिश करें',
+  rt_disclaimer: 'OpenStreetMap की जानकारी (सड़कें, स्ट्रीट लाइट, खुली दुकानें) पर आधारित — अपराध डेटा नहीं। अपने मन की सुनें।',
+  rt_timer: 'चेक-इन टाइमर: {n} मिनट', rt_start_route: 'इस रास्ते पर सेफवॉक शुरू करें', rt_timer_only: 'मंज़िल नहीं — सिर्फ़ टाइमर',
+  rt_nav: 'Maps में रास्ता खोलें', rt_left: '{km} किमी बाकी', rt_off: 'आप तय रास्ते से हट गई हैं', rt_off_sub: 'क्या आप ठीक हैं? आपका सर्कल यह देख सकता है।',
+  rt_arrived_q: 'आप पहुँच गईं! सर्कल को बताने के लिए टैप करें।', rt_no_results: 'कोई जगह नहीं मिली। दूसरा नाम लिखें।',
+  rt_need_loc: 'रास्ता बनाने के लिए लोकेशन चालू करें।', rt_change: 'बदलें', rt_to: '{name} तक', rt_on_route: 'रास्ते पर',
+}
+const mr: D = {
+  rt_where: 'तुम्ही कुठे जात आहात?', rt_search_ph: 'ठिकाण शोधा, उदा. सारसबाग', rt_from_here: 'तुम्ही आता जिथे आहात तिथून',
+  rt_planning: 'सर्वात सुरक्षित चालण्याचा रस्ता शोधत आहोत…', rt_night: 'रात्र: गर्दीचे, उजेड असलेले मुख्य रस्ते निवडतो, थोडे लांब असले तरी.',
+  rt_day: 'दिवस: दुकाने आणि लोक असलेले रस्ते निवडतो.', rt_safest_night: 'रात्री सर्वात सुरक्षित', rt_safest_day: 'आत्ता सर्वात सुरक्षित',
+  rt_fastest: 'सर्वात जलद', rt_score: 'सुरक्षा {n}/100', rt_min_km: '{m} मिनिटे · {km} किमी',
+  rt_main: '{n}% मुख्य रस्त्यावर', rt_lit: '{n}% दिवे असलेला', rt_places: 'वाटेत {n} दुकाने व ठिकाणे', rt_late: '{n} उशिरापर्यंत उघडी',
+  rt_police: 'जवळ {n} पोलीस स्टेशन', rt_lonely: '{n}% निर्जन वाटेवर', rt_thin_data: 'इथे नकाशाची माहिती कमी आहे — स्वतःच्या अंदाजाने चला',
+  rt_failed: 'सुरक्षा माहिती लोड झाली नाही. रस्ते फक्त वेळेनुसार दाखवले आहेत.', rt_retry: 'पुन्हा प्रयत्न करा',
+  rt_disclaimer: 'OpenStreetMap माहितीवर आधारित (रस्ते, दिवे, उघडी दुकाने) — गुन्हेगारी डेटा नाही. मनाचं ऐका.',
+  rt_timer: 'चेक-इन टायमर: {n} मिनिटे', rt_start_route: 'या रस्त्यावर सेफवॉक सुरू करा', rt_timer_only: 'ठिकाण नाही — फक्त टायमर',
+  rt_nav: 'Maps मध्ये दिशा उघडा', rt_left: '{km} किमी उरले', rt_off: 'तुम्ही ठरलेल्या रस्त्यापासून दूर आहात', rt_off_sub: 'तुम्ही ठीक आहात ना? तुमचं सर्कल हे पाहू शकतं.',
+  rt_arrived_q: 'तुम्ही पोहोचलात! सर्कलला सांगण्यासाठी टॅप करा.', rt_no_results: 'ठिकाण सापडलं नाही. दुसरं नाव टाका.',
+  rt_need_loc: 'रस्ता ठरवण्यासाठी लोकेशन चालू करा.', rt_change: 'बदला', rt_to: '{name} पर्यंत', rt_on_route: 'रस्त्यावर',
+}
+const ta: D = {
+  rt_where: 'எங்கே போகிறீர்கள்?', rt_search_ph: 'இடத்தைத் தேடுங்கள், எ.கா. மெரினா', rt_from_here: 'நீங்கள் இப்போது இருக்கும் இடத்திலிருந்து',
+  rt_planning: 'பாதுகாப்பான நடைப் பாதையைத் தேடுகிறோம்…', rt_night: 'இரவு: சற்று நீளமானாலும், கூட்டமான, விளக்குள்ள முக்கியச் சாலைகளைத் தேர்வோம்.',
+  rt_day: 'பகல்: கடைகளும் மக்களும் உள்ள சாலைகளைத் தேர்வோம்.', rt_safest_night: 'இரவில் பாதுகாப்பானது', rt_safest_day: 'இப்போது பாதுகாப்பானது',
+  rt_fastest: 'வேகமானது', rt_score: 'பாதுகாப்பு {n}/100', rt_min_km: '{m} நிமி · {km} கிமீ',
+  rt_main: '{n}% முக்கியச் சாலையில்', rt_lit: '{n}% தெருவிளக்குடன்', rt_places: 'வழியில் {n} கடைகள், இடங்கள்', rt_late: '{n} இரவு வரை திறந்திருக்கும்',
+  rt_police: 'அருகில் {n} காவல் நிலையம்', rt_lonely: '{n}% ஆளில்லாப் பாதையில்', rt_thin_data: 'இங்கே வரைபடத் தகவல் குறைவு — உங்கள் கணிப்பைப் பயன்படுத்துங்கள்',
+  rt_failed: 'பாதுகாப்புத் தகவல் ஏற்றப்படவில்லை. பாதைகள் நேரப்படி மட்டும்.', rt_retry: 'மீண்டும் முயல்க',
+  rt_disclaimer: 'OpenStreetMap தகவலை அடிப்படையாகக் கொண்டது (சாலைகள், விளக்குகள், திறந்த கடைகள்) — குற்றத் தரவு அல்ல. உள்ளுணர்வை நம்புங்கள்.',
+  rt_timer: 'சரிபார்ப்பு நேரம்: {n} நிமி', rt_start_route: 'இந்தப் பாதையில் சேஃப்வாக் தொடங்கு', rt_timer_only: 'இலக்கு இல்லை — நேரம் மட்டும்',
+  rt_nav: 'Maps-இல் வழி திற', rt_left: '{km} கிமீ மீதம்', rt_off: 'திட்டமிட்ட பாதையிலிருந்து விலகியுள்ளீர்கள்', rt_off_sub: 'நலமா? உங்கள் வட்டம் இதைப் பார்க்கும்.',
+  rt_arrived_q: 'வந்துவிட்டீர்கள்! வட்டத்துக்குச் சொல்ல தட்டவும்.', rt_no_results: 'இடம் கிடைக்கவில்லை. வேறு பெயர் முயலுங்கள்.',
+  rt_need_loc: 'பாதை திட்டமிட இருப்பிடத்தை இயக்குங்கள்.', rt_change: 'மாற்று', rt_to: '{name} வரை', rt_on_route: 'பாதையில்',
+}
+const bn: D = {
+  rt_where: 'আপনি কোথায় যাচ্ছেন?', rt_search_ph: 'জায়গা খুঁজুন, যেমন পার্ক স্ট্রিট', rt_from_here: 'আপনি এখন যেখানে আছেন সেখান থেকে',
+  rt_planning: 'সবচেয়ে নিরাপদ হাঁটার পথ খুঁজছি…', rt_night: 'রাত: একটু লম্বা হলেও ভিড়ের, আলোকিত বড় রাস্তা বাছি।',
+  rt_day: 'দিন: দোকান আর লোকজন থাকা রাস্তা বাছি।', rt_safest_night: 'রাতে সবচেয়ে নিরাপদ', rt_safest_day: 'এখন সবচেয়ে নিরাপদ',
+  rt_fastest: 'সবচেয়ে দ্রুত', rt_score: 'নিরাপত্তা {n}/100', rt_min_km: '{m} মিনিট · {km} কিমি',
+  rt_main: '{n}% বড় রাস্তায়', rt_lit: '{n}% রাস্তার আলোসহ', rt_places: 'পথে {n}টি দোকান ও জায়গা', rt_late: '{n}টি রাত পর্যন্ত খোলা',
+  rt_police: 'কাছে {n}টি থানা', rt_lonely: '{n}% নির্জন পথে', rt_thin_data: 'এখানে মানচিত্রের তথ্য কম — নিজের বুদ্ধিতে চলুন',
+  rt_failed: 'নিরাপত্তার তথ্য লোড হয়নি। পথ শুধু সময় অনুযায়ী দেখানো হলো।', rt_retry: 'আবার চেষ্টা করুন',
+  rt_disclaimer: 'OpenStreetMap তথ্যের ভিত্তিতে (রাস্তা, আলো, খোলা দোকান) — অপরাধের তথ্য নয়। নিজের অনুভূতিতে ভরসা রাখুন।',
+  rt_timer: 'চেক-ইন টাইমার: {n} মিনিট', rt_start_route: 'এই পথে সেফওয়াক শুরু', rt_timer_only: 'গন্তব্য নেই — শুধু টাইমার',
+  rt_nav: 'Maps-এ পথ খুলুন', rt_left: '{km} কিমি বাকি', rt_off: 'আপনি ঠিক করা পথ থেকে সরে গেছেন', rt_off_sub: 'আপনি ঠিক আছেন? আপনার সার্কেল এটা দেখতে পাচ্ছে।',
+  rt_arrived_q: 'পৌঁছে গেছেন! সার্কেলকে জানাতে ট্যাপ করুন।', rt_no_results: 'জায়গা পাওয়া যায়নি। অন্য নাম লিখুন।',
+  rt_need_loc: 'পথ ঠিক করতে লোকেশন চালু করুন।', rt_change: 'বদলান', rt_to: '{name} পর্যন্ত', rt_on_route: 'পথে আছেন',
+}
+const te: D = {
+  rt_where: 'మీరు ఎక్కడికి వెళ్తున్నారు?', rt_search_ph: 'ప్రదేశం వెతకండి, ఉదా. చార్మినార్', rt_from_here: 'మీరు ఇప్పుడు ఉన్న చోటు నుండి',
+  rt_planning: 'సురక్షితమైన నడక దారి వెతుకుతున్నాం…', rt_night: 'రాత్రి: కొంచెం పొడవైనా, రద్దీ ఉన్న, వెలుతురు ఉన్న ప్రధాన రోడ్లు ఎంచుకుంటాం.',
+  rt_day: 'పగలు: దుకాణాలు, జనం ఉన్న రోడ్లు ఎంచుకుంటాం.', rt_safest_night: 'రాత్రికి సురక్షితం', rt_safest_day: 'ఇప్పుడు సురక్షితం',
+  rt_fastest: 'వేగవంతం', rt_score: 'భద్రత {n}/100', rt_min_km: '{m} నిమి · {km} కిమీ',
+  rt_main: '{n}% ప్రధాన రోడ్డుపై', rt_lit: '{n}% వీధి దీపాలతో', rt_places: 'దారిలో {n} దుకాణాలు, ప్రదేశాలు', rt_late: '{n} రాత్రి వరకు తెరిచి',
+  rt_police: 'దగ్గరలో {n} పోలీస్ స్టేషన్', rt_lonely: '{n}% నిర్జన దారిలో', rt_thin_data: 'ఇక్కడ మ్యాప్ సమాచారం తక్కువ — మీ అంచనాతో నడవండి',
+  rt_failed: 'భద్రతా సమాచారం లోడ్ కాలేదు. దారులు సమయం ప్రకారం మాత్రమే.', rt_retry: 'మళ్ళీ ప్రయత్నించు',
+  rt_disclaimer: 'OpenStreetMap సమాచారం ఆధారంగా (రోడ్లు, వీధి దీపాలు, తెరిచిన దుకాణాలు) — నేర డేటా కాదు. మీ మనసు చెప్పేది నమ్మండి.',
+  rt_timer: 'చెక్-ఇన్ టైమర్: {n} నిమి', rt_start_route: 'ఈ దారిలో సేఫ్‌వాక్ ప్రారంభం', rt_timer_only: 'గమ్యం లేదు — టైమర్ మాత్రమే',
+  rt_nav: 'Maps‌లో దారి తెరవండి', rt_left: '{km} కిమీ మిగిలింది', rt_off: 'మీరు ప్లాన్ చేసిన దారి నుండి పక్కకు వెళ్ళారు', rt_off_sub: 'బాగున్నారా? మీ సర్కిల్ ఇది చూడగలదు.',
+  rt_arrived_q: 'మీరు చేరుకున్నారు! సర్కిల్‌కి చెప్పడానికి నొక్కండి.', rt_no_results: 'ప్రదేశం దొరకలేదు. వేరే పేరు ప్రయత్నించండి.',
+  rt_need_loc: 'దారి ప్లాన్ చేయడానికి లొకేషన్ ఆన్ చేయండి.', rt_change: 'మార్చు', rt_to: '{name} వరకు', rt_on_route: 'దారిలో ఉన్నారు',
+}
+export const EXTRA3 = { en: enExtra3, hi, mr, ta, bn, te }

@@ -1,0 +1,12 @@
+{
+  "_note": "Verified Dec 2026. Re-check before demo day. Must work offline — bundled, never fetched.",
+  "india": [
+    { "id": "erss", "name": "Emergency (police, fire, ambulance)", "number": "112", "hours": "24x7" },
+    { "id": "whl", "name": "Women Helpline", "number": "181", "hours": "24x7", "note": "Not available in West Bengal — use 112" },
+    { "id": "ncw", "name": "NCW WhatsApp Helpline", "number": "7827170170", "hours": "24x7" },
+    { "id": "cyber", "name": "Cyber Crime Helpline", "number": "1930", "web": "https://cybercrime.gov.in", "hours": "24x7" },
+    { "id": "telemanas", "name": "Tele-MANAS (mental health)", "number": "14416", "hours": "24x7" },
+    { "id": "shebox", "name": "SHe-Box (workplace harassment)", "web": "https://shebox.wcd.gov.in" },
+    { "id": "stopncii", "name": "StopNCII (intimate image abuse)", "web": "https://stopncii.org" }
+  ]
+}

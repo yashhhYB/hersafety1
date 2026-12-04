@@ -1,0 +1,92 @@
+{
+  "expo": {
+    "name": "HerSafety",
+    "slug": "hersafety",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "icon": "./assets/images/icon.png",
+    "scheme": "hersafety",
+    "userInterfaceStyle": "light",
+    "ios": {
+      "bundleIdentifier": "app.hersafety",
+      "supportsTablet": false,
+      "infoPlist": {
+        "NSLocationWhenInUseUsageDescription": "HerSafety uses your location to show nearby help and to share it with your Safety Circle only when you press SOS or start SafeWalk.",
+        "NSLocationAlwaysAndWhenInUseUsageDescription": "During SafeWalk, HerSafety keeps sharing your location with the people you chose, even if the screen is off.",
+        "NSMotionUsageDescription": "HerSafety can start SOS when you shake your phone hard 3 times.",
+        "UIBackgroundModes": [
+          "location"
+        ]
+      },
+      "buildNumber": "1"
+    },
+    "android": {
+      "package": "app.hersafety",
+      "adaptiveIcon": {
+        "backgroundColor": "#FF5A79",
+        "foregroundImage": "./assets/images/android-icon-foreground.png",
+        "backgroundImage": "./assets/images/android-icon-background.png",
+        "monochromeImage": "./assets/images/android-icon-monochrome.png"
+      },
+      "permissions": [
+        "ACCESS_FINE_LOCATION",
+        "ACCESS_COARSE_LOCATION",
+        "ACCESS_BACKGROUND_LOCATION",
+        "FOREGROUND_SERVICE",
+        "FOREGROUND_SERVICE_LOCATION",
+        "VIBRATE",
+        "POST_NOTIFICATIONS"
+      ],
+      "predictiveBackGestureEnabled": false,
+      "versionCode": 1,
+      "softwareKeyboardLayoutMode": "pan",
+      "blockedPermissions": [
+        "android.permission.READ_SMS",
+        "android.permission.RECEIVE_SMS",
+        "android.permission.RECORD_AUDIO",
+        "android.permission.CAMERA",
+        "android.permission.READ_CONTACTS"
+      ]
+    },
+    "plugins": [
+      "expo-router",
+      "expo-dev-client",
+      [
+        "expo-splash-screen",
+        {
+          "backgroundColor": "#FF5A79",
+          "image": "./assets/images/splash-icon.png",
+          "imageWidth": 120
+        }
+      ],
+      [
+        "expo-location",
+        {
+          "locationAlwaysAndWhenInUsePermission": "During SafeWalk, HerSafety keeps sharing your location with the people you chose.",
+          "isAndroidBackgroundLocationEnabled": true,
+          "isAndroidForegroundServiceEnabled": true
+        }
+      ],
+      "expo-notifications",
+      "expo-sqlite",
+      "expo-secure-store",
+      "@maplibre/maplibre-react-native"
+    ],
+    "experiments": {
+      "typedRoutes": true,
+      "reactCompiler": true
+    },
+    "description": "Period care and personal safety in one private app, in 6 Indian languages.",
+    "primaryColor": "#FF5A79",
+    "extra": {
+      "privacyPolicyUrl": "https://hersafety-pages.vercel.app/privacy",
+      "eas": {}
+    },
+    "updates": {
+      "enabled": false
+    },
+    "runtimeVersion": {
+      "policy": "appVersion"
+    }
+  }
+}

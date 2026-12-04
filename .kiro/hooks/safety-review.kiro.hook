@@ -1,0 +1,8 @@
+{
+  "enabled": true,
+  "name": "Safety & privacy check on safety screens",
+  "description": "Checks SOS / guardian / location screens against the safety steering rules.",
+  "version": "1",
+  "when": { "type": "fileEdited", "patterns": ["src/app/**/sos*.tsx", "src/app/**/guardian*.tsx", "src/app/**/safewalk*.tsx", "src/lib/sos.ts", "supabase/functions/**/*.ts"] },
+  "then": { "type": "askAgent", "prompt": "Review the edited file against .kiro/steering/safety-and-privacy.md. Check: Call 112 visible, SOS cancellable, works offline, no personal data sent to AI or server, no secret keys in app code (only EXPO_PUBLIC_ Supabase URL + anon key). List any violations and fix them." }
+}

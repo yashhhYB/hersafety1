@@ -1,0 +1,8 @@
+{
+  "enabled": true,
+  "name": "Keep all 6 languages in sync",
+  "description": "When English text keys change, add the same keys to hi, mr, ta, bn, te.",
+  "version": "1",
+  "when": { "type": "fileEdited", "patterns": ["src/locales/en.json"] },
+  "then": { "type": "askAgent", "prompt": "en.json changed. Add any missing keys to hi.json, mr.json, ta.json, bn.json and te.json with natural, simple translations (not word-for-word). Keep helpline numbers unchanged." }
+}
