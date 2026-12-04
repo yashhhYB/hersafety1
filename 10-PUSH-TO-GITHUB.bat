@@ -22,7 +22,7 @@ if not exist .git "%GIT%" init
 "%GIT%" checkout -B main
 "%GIT%" rm -r -q --cached _to_delete >nul 2>nul
 "%GIT%" add -A
-"%GIT%" commit -m "Housekeeping: untrack scratch folder" || echo (nothing new to commit)
+"%GIT%" commit -m "EAS project linked; hands-free build scripts; expo token support" || echo (nothing new to commit)
 "%GIT%" remote remove origin >nul 2>nul
 "%GIT%" remote add origin %REPO%
 echo.

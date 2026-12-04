@@ -35,7 +35,14 @@
         "FOREGROUND_SERVICE",
         "FOREGROUND_SERVICE_LOCATION",
         "VIBRATE",
-        "POST_NOTIFICATIONS"
+        "POST_NOTIFICATIONS",
+        "android.permission.ACCESS_COARSE_LOCATION",
+        "android.permission.ACCESS_FINE_LOCATION",
+        "android.permission.ACCESS_BACKGROUND_LOCATION",
+        "android.permission.RECEIVE_BOOT_COMPLETED",
+        "android.permission.FOREGROUND_SERVICE",
+        "android.permission.FOREGROUND_SERVICE_LOCATION",
+        "android.permission.POST_NOTIFICATIONS"
       ],
       "predictiveBackGestureEnabled": false,
       "versionCode": 1,
@@ -80,13 +87,21 @@
     "primaryColor": "#FF5A79",
     "extra": {
       "privacyPolicyUrl": "https://hersafety-pages.vercel.app/privacy",
-      "eas": {}
+      "eas": {
+        "projectId": "6f63a431-7a2c-45cf-973f-dcf32ba4eb02"
+      },
+      "router": {
+        "asyncRoutes": {
+          "web": true
+        }
+      }
     },
     "updates": {
       "enabled": false
     },
     "runtimeVersion": {
       "policy": "appVersion"
-    }
+    },
+    "owner": "yashhhyb"
   }
 }

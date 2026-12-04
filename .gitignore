@@ -52,3 +52,4 @@ _to_delete/
 .claude/settings.local.json
 docs/BACKEND-LIVE-TEST.md
 supabase/.temp/
+.eas-linked
