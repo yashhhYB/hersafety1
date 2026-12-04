@@ -20,8 +20,9 @@ if not exist .git "%GIT%" init
 "%GIT%" config user.name "yashhhYB"
 "%GIT%" config user.email "yashhhYB@users.noreply.github.com"
 "%GIT%" checkout -B main
+"%GIT%" rm -r -q --cached _to_delete >nul 2>nul
 "%GIT%" add -A
-"%GIT%" commit -m "Release prep: hosted family page, Play Store config, backend tests, push script" || echo (nothing new to commit)
+"%GIT%" commit -m "Housekeeping: untrack scratch folder" || echo (nothing new to commit)
 "%GIT%" remote remove origin >nul 2>nul
 "%GIT%" remote add origin %REPO%
 echo.
