@@ -7,6 +7,7 @@ import { EXTRA2, enExtra2 } from './i18n-extra2'
 import { EXTRA3, enExtra3 } from './i18n-extra3'
 import { EXTRA4, enExtra4 } from './i18n-extra4'
 import { EXTRA5, enExtra5 } from './i18n-extra5'
+import { EXTRA6, enExtra6 } from './i18n-extra6'
 
 export const LANGS = [
   { code: 'en', label: 'English' },
@@ -42,7 +43,7 @@ const en = {
   not_medical: 'General information, not medical advice.',
 }
 type BaseDict = typeof en
-type Dict = BaseDict & typeof enExtra & typeof enExtra2 & typeof enExtra3 & typeof enExtra4 & typeof enExtra5
+type Dict = BaseDict & typeof enExtra & typeof enExtra2 & typeof enExtra3 & typeof enExtra4 & typeof enExtra5 & typeof enExtra6
 export type Key = keyof Dict
 
 const hi: BaseDict = {
@@ -166,8 +167,8 @@ const te: BaseDict = {
 }
 
 export const DICTS: Record<Lang, Dict> = {
-  en: { ...en, ...EXTRA.en, ...EXTRA2.en, ...EXTRA3.en, ...EXTRA4.en, ...EXTRA5.en }, hi: { ...hi, ...EXTRA.hi, ...EXTRA2.hi, ...EXTRA3.hi, ...EXTRA4.hi, ...EXTRA5.hi }, mr: { ...mr, ...EXTRA.mr, ...EXTRA2.mr, ...EXTRA3.mr, ...EXTRA4.mr, ...EXTRA5.mr },
-  ta: { ...ta, ...EXTRA.ta, ...EXTRA2.ta, ...EXTRA3.ta, ...EXTRA4.ta, ...EXTRA5.ta }, bn: { ...bn, ...EXTRA.bn, ...EXTRA2.bn, ...EXTRA3.bn, ...EXTRA4.bn, ...EXTRA5.bn }, te: { ...te, ...EXTRA.te, ...EXTRA2.te, ...EXTRA3.te, ...EXTRA4.te, ...EXTRA5.te },
+  en: { ...en, ...EXTRA.en, ...EXTRA2.en, ...EXTRA3.en, ...EXTRA4.en, ...EXTRA5.en, ...EXTRA6.en }, hi: { ...hi, ...EXTRA.hi, ...EXTRA2.hi, ...EXTRA3.hi, ...EXTRA4.hi, ...EXTRA5.hi, ...EXTRA6.hi }, mr: { ...mr, ...EXTRA.mr, ...EXTRA2.mr, ...EXTRA3.mr, ...EXTRA4.mr, ...EXTRA5.mr, ...EXTRA6.mr },
+  ta: { ...ta, ...EXTRA.ta, ...EXTRA2.ta, ...EXTRA3.ta, ...EXTRA4.ta, ...EXTRA5.ta, ...EXTRA6.ta }, bn: { ...bn, ...EXTRA.bn, ...EXTRA2.bn, ...EXTRA3.bn, ...EXTRA4.bn, ...EXTRA5.bn, ...EXTRA6.bn }, te: { ...te, ...EXTRA.te, ...EXTRA2.te, ...EXTRA3.te, ...EXTRA4.te, ...EXTRA5.te, ...EXTRA6.te },
 }
 
 let current: Lang = 'en'

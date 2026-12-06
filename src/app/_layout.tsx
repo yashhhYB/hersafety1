@@ -61,6 +61,9 @@ export default function RootLayout() {
         <Stack.Screen name="expecting" options={{ animation: 'slide_from_right' }} />
         <Stack.Screen name="relief" options={{ animation: 'slide_from_right' }} />
         <Stack.Screen name="guardian-alert" options={{ animation: 'slide_from_bottom' }} />
+        <Stack.Screen name="nearby" options={{ animation: 'slide_from_right' }} />
+        <Stack.Screen name="care-topic" options={{ animation: 'slide_from_right' }} />
+        <Stack.Screen name="become-guardian" options={{ animation: 'slide_from_right' }} />
       </Stack>
     </>
   )

@@ -310,3 +310,35 @@ export function HelpingHands({ size = 140 }: P) {
     </Svg>
   )
 }
+
+/** Guardian radar — concentric rings, coral centre, mint/yellow dots (dark card on the Guardians tab). */
+export function GuardianRadar({ size = 130 }: P) {
+  return (
+    <Svg width={size} height={size} viewBox="0 0 130 130">
+      <Circle cx="65" cy="65" r="64" stroke="rgba(184,164,255,0.35)" strokeWidth="1.5" fill="none" />
+      <Circle cx="65" cy="65" r="41" stroke="rgba(184,164,255,0.5)" strokeWidth="1.5" fill="none" />
+      <Circle cx="65" cy="65" r="17" fill={C.coral} stroke={C.berry} strokeWidth="4" />
+      <Circle cx="25" cy="37" r="7" fill="#7BE0C3" />
+      <Circle cx="105" cy="29" r="7" fill="#7BE0C3" />
+      <Circle cx="111" cy="99" r="7" fill="#7BE0C3" />
+      <Circle cx="37" cy="107" r="7" fill="#FFD66B" />
+      <Circle cx="73" cy="13" r="7" fill="#7BE0C3" />
+    </Svg>
+  )
+}
+
+/** Stylised map block (streets on mint) used by Guardian responding / Nearby headers. */
+export function MapBlock({ width = 390, height = 300 }: { width?: number; height?: number }) {
+  return (
+    <Svg width={width} height={height} viewBox="0 0 390 300" preserveAspectRatio="xMidYMid slice">
+      <Rect width="390" height="300" fill="#E6F2EA" />
+      <Rect x="0" y="70" width="390" height="14" fill="#fff" />
+      <Rect x="0" y="190" width="390" height="18" fill="#fff" />
+      <Rect x="110" y="0" width="14" height="300" fill="#fff" />
+      <Rect x="260" y="0" width="12" height="300" fill="#fff" />
+      <Rect x="140" y="96" width="100" height="80" rx="12" fill="#CFE7D6" />
+      <Rect x="20" y="100" width="70" height="70" rx="12" fill="#F2E5CC" />
+      <Rect x="290" y="220" width="80" height="60" rx="12" fill="#CFE7D6" />
+    </Svg>
+  )
+}

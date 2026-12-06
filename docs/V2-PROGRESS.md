@@ -45,3 +45,17 @@ The tile, the notification *SOS* button and native Silent SOS were type-checked 
 
 ## Next
 S1b remainder: push → server SMS pipeline, widget, duress PIN, audio note. S2: roles, acknowledgements from contacts, guardian dispatch.
+# Step 4 (6 Dec, night) — design v3 port, 1:1
+
+Every screen in the v3 canvas now has a matching app screen built from the same measurements (390-px artboards → `useBreakpoint`):
+- **Tab bar**: floating white pill (inset 20, bottom 18, radius 30, soft shadow), raised coral SOS disc with glow. Screens pad `TAB_CLEARANCE` so nothing hides behind it.
+- **Home** (Main): small greeting + big name + round bell; coral cycle card (ring "Day 14 / of 28", phase in caps, "Period in N days", white "+ Log today"); *Today's care* and *Stay safe* as 72-px rounded icon squares with labels; dark Guardians card with stacked initials. Expecting / night / power-nudge cards keep their slots.
+- **Period care**: title + "Ovulation · Day 14 — here's what helps today"; 4-segment phase bar; 2×2 tinted topic cards; Hygiene check with *Remind me* (real 4-hour notification); learn chips; then calendar, Relief for today, Ask about today, insights.
+- **Care topics** (`/care-topic?t=`): *Cramp relief* (intro card, Heat therapy with 20-min timer, More that helps, "See a doctor if", Log today's pain), *Mood swings* (mood pills that save to the log, Why it happens, 2-minute calm breath with 4-4-6 animation, small things, Tele-MANAS 14416), *Water tracker* (fill tube, 52-pt counter, −/+1 glass, 8 glass icons, why it matters), *Move with your cycle* (phase segmented control, dark routine card, step rows, caution).
+- **Safety hub**: title + "Circle: N · 12 guardians nearby", coral SOS card with white disc, 2×3 white tiles (SafeWalk, Fake call, Nearby help, Guardians, Share live, Report anonymously), helplines. Nearby map/list moved to `/nearby` with a back button.
+- **Guardians**: dark radar card ("12 guardians within 1 km · Typical response under 4 min"), *I'm available* card, How it works with coral numbered steps, *Become a guardian* / *See a guardian alert* tiles, then Your circle (add / call / remove).
+- **Guardian alert**: #1E1433 screen, GUARDIAN ALERT label, rings + bell, "Someone near you needs help", "About 350 m away · 5 min walk", three reassurance lines, 45-s pass-on timer, *I can help* / *I can't right now*.
+- **Guardian responding**: stylised map header (streets, purple path, "You" marker, dashed meet-here circle, "Meet here · pharmacy" label), sheet with "4 min away" + ON THE WAY chip, Call 112 / Call her / Message, Guardian safety rules, masked-number note, *Leave safely* / *Help has arrived*.
+- **Become a guardian**: 5 steps with progress bars (Verify ID → Selfie → 8-min training → Pledge → Hours), NOW/DONE tags, *Built on trust* card, CTA advances the demo.
+- **SOS Active**: crimson screen, "SOS ACTIVE · mm:ss", rings + bell, per-contact status rows with initials, live-link row, alarm row, white *Call 112 now*, 181, I'm safe.
+- Strings: `i18n-extra5.ts` (≈110 keys × 6 languages). 110 tests, tsc and `expo config` clean.

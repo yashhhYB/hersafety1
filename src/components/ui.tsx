@@ -171,3 +171,57 @@ export function Tag({ label, tint = 'butter' }: { label: string; tint?: Tint }) 
     </View>
   )
 }
+
+/** Design v3: 72×72 rounded-square icon button with the label underneath (Home quick actions). */
+export function IconSquare({ Icon, bg, fg, label, onPress, white }: {
+  Icon: ComponentType<{ color: string; size: number; strokeWidth?: number }>; bg?: string; fg?: string; label: string; onPress: () => void; white?: boolean
+}) {
+  return (
+    <Pressable onPress={onPress} accessibilityRole="button" accessibilityLabel={label} style={({ pressed }) => ({ alignItems: 'center', gap: 6, flex: 1, transform: [{ scale: pressed ? 0.95 : 1 }] })}>
+      <View style={{ width: 72, height: 72, borderRadius: 24, backgroundColor: white ? C.white : bg, alignItems: 'center', justifyContent: 'center', ...(white ? SHADOW : {}) }}>
+        <Icon color={white ? C.berry : (fg ?? C.berry)} size={27} strokeWidth={2} />
+      </View>
+      <Text maxFontSizeMultiplier={1.2} numberOfLines={1} style={{ fontFamily: F.semi, fontSize: 12, color: C.berry }}>{label}</Text>
+    </Pressable>
+  )
+}
+
+/** Design v3: 42-px round white back button. */
+export function BackButton({ onPress, light }: { onPress?: () => void; light?: boolean }) {
+  return (
+    <Pressable onPress={onPress ?? (() => router.back())} accessibilityLabel="Back" hitSlop={10}
+      style={{ width: 42, height: 42, borderRadius: 21, backgroundColor: light ? 'rgba(255,255,255,0.14)' : C.white, alignItems: 'center', justifyContent: 'center', ...(light ? {} : SHADOW) }}>
+      <ChevronLeft color={light ? C.white : C.berry} />
+    </Pressable>
+  )
+}
+
+/** Design v3: white tile with a tinted 42-px icon square, title and one-line hint (Safety hub grid). */
+export function Tile({ Icon, tint, title, sub, onPress, width = '47.5%' }: {
+  Icon: ComponentType<{ color: string; size: number }>; tint: Tint; title: string; sub: string; onPress: () => void; width?: ViewStyle['width']
+}) {
+  const { bg, ink } = TINT[tint]
+  return (
+    <Pressable onPress={onPress} accessibilityRole="button" accessibilityLabel={title}
+      style={({ pressed }) => ({ width, backgroundColor: C.white, borderRadius: 22, padding: 14, gap: 8, ...SHADOW, transform: [{ scale: pressed ? 0.97 : 1 }] })}>
+      <View style={{ width: 42, height: 42, borderRadius: 14, backgroundColor: bg, alignItems: 'center', justifyContent: 'center' }}><Icon color={ink} size={22} /></View>
+      <Text style={{ fontFamily: F.bold, fontSize: 14, color: C.berry }}>{title}</Text>
+      <Text style={{ fontFamily: F.body, fontSize: 11, color: C.muted }} numberOfLines={2}>{sub}</Text>
+    </Pressable>
+  )
+}
+
+/** Design v3: full-width coral CTA pill with glow. */
+export function Cta({ label, onPress, dark, style }: { label: string; onPress: () => void; dark?: boolean; style?: ViewStyle }) {
+  return (
+    <Pressable onPress={onPress} accessibilityRole="button" style={({ pressed }) => [{
+      backgroundColor: dark ? C.berry : C.coral, borderRadius: 28, paddingVertical: 16, alignItems: 'center',
+      shadowColor: dark ? C.berry : C.coral, shadowOpacity: 0.3, shadowRadius: 12, shadowOffset: { width: 0, height: 8 }, elevation: 4, opacity: pressed ? 0.9 : 1,
+    }, style]}>
+      <Text style={{ fontFamily: F.bold, fontSize: 16, color: C.white }}>{label}</Text>
+    </Pressable>
+  )
+}
+
+/** Page padding that clears the floating tab bar. */
+export const TAB_CLEARANCE = 110

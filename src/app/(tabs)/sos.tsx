@@ -62,7 +62,7 @@ export default function Sos() {
   return (
     <Screen bg={C.berry}>
       {n === null ? (
-        <ScrollView contentContainerStyle={{ padding: 24, gap: 20, alignItems: 'center', paddingBottom: 40 }}>
+        <ScrollView contentContainerStyle={{ padding: 24, gap: 20, alignItems: 'center', paddingBottom: 120 }}>
           {isTest && <Tag label={t('test_mode_banner')} tint="butter" />}
           <Text style={{ fontFamily: F.display, fontSize: T.h1, color: C.white, textAlign: 'center', marginTop: 8 }}>{t('hold_sos')}</Text>
           <Body style={{ color: C.white, opacity: 0.75, textAlign: 'center', marginTop: -8 }}>{t('sos_sub')}</Body>

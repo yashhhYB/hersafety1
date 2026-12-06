@@ -1,33 +1,28 @@
-// Home v3 — greeting · cycle (or Expecting) · Today's care · Stay safe · Your circle · setup nudge.
+// Home — design v3 "Main" artboard, 1:1.
+// Header (small greeting + big name + round bell) · coral cycle card with ring + "+ Log today" · Today's care (4 icon squares)
+// · Stay safe (4 white icon squares) · dark Guardians card with stacked avatars. Expecting / night / power-nudge cards slot in.
 import { useCallback, useState } from 'react'
 import { ScrollView, Text, View, Pressable } from 'react-native'
 import { router, useFocusEffect, type Href } from 'expo-router'
 import Svg, { Circle } from 'react-native-svg'
 import AsyncStorage from '@react-native-async-storage/async-storage'
-import { MapPin, Phone, Footprints, Settings as Gear, Sparkles, PhoneIncoming, Radio, Flame, Smile, GlassWater, Dumbbell, Power, Users, ChevronRight, Siren, MessageCircleHeart } from 'lucide-react-native'
+import { Bell, Flame, Smile, Droplet, Activity, Footprints, PhoneIncoming, Radio, MapPin, ChevronRight, Power, Sparkles } from 'lucide-react-native'
 import { useLang, type Key } from '@/lib/i18n'
-import { Screen, H1, Body, Card, IconTile, SectionTitle, Avatar, Small, Label, Button } from '@/components/ui'
-import { HeroShield, ExpectingMom } from '@/components/illustrations'
+import { Screen, Body, Card, IconSquare, Small, Label, Button, TAB_CLEARANCE } from '@/components/ui'
 import { cycleDay, phaseFor, daysUntilNextPeriod, clampLength, type CycleSettings } from '@/lib/cycle'
 import { getProfile, getContacts, getTriggerPrefs, type Profile, type Contact } from '@/lib/storage'
 import { getEffectiveCycle, getLogs, saveLog, type DayLog } from '@/lib/logs'
 import { weeksFromDueDate, weeksSinceBirth, trimester } from '@/lib/pregnancy'
-import { call } from '@/lib/sos'
-import { C, F, S, T, TINT } from '@/theme'
 import { useBreakpoint } from '@/lib/responsive'
+import { C, F, SHADOW } from '@/theme'
 
-const tipFor = {
-  period: 'Warm compress + gentle stretches ease cramps. Drink water and rest.',
-  follicular: 'Energy is rising — great days for cardio or a dance class.',
-  ovulation: 'You may feel most confident now. Strength workouts feel easier.',
-  luteal: 'Cravings and mood dips are normal. Try iron-rich foods and early sleep.',
-} as const
 const NUDGE = 'hs.nudge.power'
 const WATER_GOAL = 8
+const AV = ['#FFD66B', '#7BE0C3', '#B8A4FF', '#FFC2CE']
 
 export default function Home() {
   const { t } = useLang()
-  const { pad, scale, small } = useBreakpoint()
+  const { pad, small } = useBreakpoint()
   const [s, setS] = useState<CycleSettings | null>(null)
   const [profile, setProfile] = useState<Profile | null>(null)
   const [contacts, setContacts] = useState<Contact[]>([])
@@ -40,7 +35,7 @@ export default function Home() {
     getProfile().then(setProfile)
     getContacts().then(setContacts)
     getLogs().then((l) => setToday(l[date] ?? null))
-    Promise.all([getTriggerPrefs(), AsyncStorage.getItem(NUDGE)]).then(([p, dismissed]) => setNudge(!p.power && !dismissed))
+    Promise.all([getTriggerPrefs(), AsyncStorage.getItem(NUDGE)]).then(([p, d]) => setNudge(!p.power && !d))
   }, []))
   if (!s) return <Screen><View /></Screen>
 
@@ -52,51 +47,47 @@ export default function Home() {
   const noCycle = stage === 'pregnant' || stage === 'menopause' || stage === 'postpartum'
   const hour = new Date().getHours()
   const lateNight = hour >= 20 || hour < 5
-  const greetKey: Key = hour < 5 ? 'good_night' : hour < 12 ? 'good_morning' : hour < 17 ? 'good_afternoon' : hour < 20 ? 'good_evening' : 'good_night'
-  const name = profile?.name?.trim() ? `, ${profile.name.trim()}` : ''
+  const greet: Key = hour < 5 ? 'greet_small_night' : hour < 12 ? 'greet_small' : hour < 17 ? 'greet_small_aft' : hour < 20 ? 'greet_small_eve' : 'greet_small_night'
+  const name = profile?.name?.trim() || 'HerSafety'
   const water = today?.water ?? 0
-  const modeKeys: Partial<Record<typeof stage, [Key, Key]>> = { teen: ['mode_teen_t', 'mode_teen_b'], ttc: ['mode_ttc_t', 'mode_ttc_b'], menopause: ['mode_meno_t', 'mode_meno_b'] }
-  const m = modeKeys[stage]
 
   async function addWater() {
-    const n = Math.min(WATER_GOAL + 4, water + 1)
-    const log: DayLog = { flow: today?.flow ?? 'none', cramps: today?.cramps ?? 0, mood: today?.mood, symptoms: today?.symptoms ?? [], water: n }
+    const log: DayLog = { flow: today?.flow ?? 'none', cramps: today?.cramps ?? 0, mood: today?.mood, symptoms: today?.symptoms ?? [], water: Math.min(12, water + 1) }
     setToday(log); await saveLog(date, log)
   }
 
   return (
     <Screen>
-      <ScrollView contentContainerStyle={{ padding: pad, gap: S.lg, paddingBottom: 40 }}>
+      <ScrollView contentContainerStyle={{ paddingHorizontal: pad, paddingTop: 8, gap: 18, paddingBottom: TAB_CLEARANCE }}>
         {/* Header */}
-        <View style={{ flexDirection: 'row', alignItems: 'center' }}>
-          <View style={{ flex: 1, gap: 8 }}>
-            <H1>{t(greetKey, { name })}</H1>
-            <Pressable onPress={() => router.push('/log')} style={{ alignSelf: 'flex-start', backgroundColor: C.coralSoft, borderRadius: 999, paddingHorizontal: 14, paddingVertical: 8 }}>
-              <Text style={{ fontFamily: F.bold, color: C.coralDark }}>✎ {t('log_today')}</Text>
-            </Pressable>
+        <View style={{ flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center' }}>
+          <View style={{ gap: 2, flex: 1 }}>
+            <Text style={{ fontFamily: F.semi, fontSize: 14, color: '#7A6E8C' }}>{t(greet)}</Text>
+            <Text numberOfLines={1} style={{ fontFamily: F.display, fontSize: 30, color: C.berry, letterSpacing: -0.3 }}>{name}</Text>
           </View>
-          <View>
-            {stage === 'pregnant' || stage === 'postpartum' ? <ExpectingMom size={scale(104)} /> : <HeroShield size={scale(104)} />}
-            <Pressable onPress={() => router.push('/settings')} accessibilityLabel={t('settings')} style={{ position: 'absolute', right: -4, top: -4, backgroundColor: C.white, borderRadius: 20, padding: 8 }}>
-              <Gear color={C.berry} size={20} />
-            </Pressable>
-          </View>
+          <Pressable onPress={() => router.push('/settings')} accessibilityLabel={t('settings')}
+            style={{ width: 46, height: 46, borderRadius: 23, backgroundColor: C.white, alignItems: 'center', justifyContent: 'center', ...SHADOW }}>
+            <Bell color={C.berry} size={22} />
+          </Pressable>
         </View>
 
-        {/* Expecting / after birth */}
         {(stage === 'pregnant' || stage === 'postpartum') && <ExpectingCard profile={profile!} />}
 
-        {m && (
-          <Card bg={C.butter} style={{ gap: 6 }}>
-            <View style={{ flexDirection: 'row', gap: 8, alignItems: 'center' }}>
-              <Sparkles color={C.butterInk} size={20} />
-              <Label color={C.butterInk}>{t(m[0])}</Label>
+        {/* Cycle card */}
+        {!noCycle && (
+          <Pressable onPress={() => router.navigate('/care')} style={{ backgroundColor: C.coral, borderRadius: 28, padding: 20, flexDirection: 'row', gap: 18, alignItems: 'center' }}>
+            <Ring day={day} len={len} size={small ? 100 : 112} />
+            <View style={{ gap: 8, flex: 1 }}>
+              <Text style={{ fontFamily: F.bold, fontSize: 11, color: C.white, letterSpacing: 1 }}>{t(`phase_${phase}` as Key).toUpperCase()}</Text>
+              <Text style={{ fontFamily: F.display, fontSize: 22, lineHeight: 25, color: C.white }}>{next === 0 ? t('period_today') : t('period_range', { n: next })}</Text>
+              <Pressable onPress={() => router.push('/log')} style={{ alignSelf: 'flex-start', backgroundColor: C.white, borderRadius: 16, paddingHorizontal: 14, paddingVertical: 8 }}>
+                <Text style={{ fontFamily: F.bold, fontSize: 13, color: C.coralDark }}>{t('log_plus')}</Text>
+              </Pressable>
             </View>
-            <Body style={{ color: C.butterInk }}>{t(m[1])}</Body>
-          </Card>
+          </Pressable>
         )}
 
-        {/* Night */}
+        {/* Night helper */}
         {lateNight && (
           <Card bg={C.berry} style={{ gap: 10 }}>
             <Label color="#fff">🌙 {t('night_t')}</Label>
@@ -108,38 +99,34 @@ export default function Home() {
           </Card>
         )}
 
-        {/* Cycle ring */}
-        {!noCycle && (
-          <Card bg={C.coral} style={{ flexDirection: 'row', alignItems: 'center', gap: 16, paddingVertical: 20 }} onPress={() => router.navigate('/care')}>
-            <Ring day={day} len={len} size={small ? 92 : 112} />
-            <View style={{ flex: 1, gap: 4 }}>
-              <Small color="rgba(255,255,255,0.85)">{t('cycle_day').toUpperCase()}</Small>
-              <Text style={{ fontFamily: F.display, fontSize: small ? 32 : 40, color: '#fff', lineHeight: 44 }}>{day}<Text style={{ fontSize: 18 }}> / {len}</Text></Text>
-              <Text style={{ fontFamily: F.bold, color: '#fff' }}>{t(`phase_${phase}` as Key)}</Text>
-              <Small color="rgba(255,255,255,0.9)">{next === 0 ? t('period_today') : t('period_in', { n: next })}</Small>
-            </View>
-            <ChevronRight color="#fff" size={20} />
-          </Card>
-        )}
-
         {/* Today's care */}
         {!noCycle && (
-          <>
-            <SectionTitle title={t('todays_care')} action={t('tab_care')} onAction={() => router.navigate('/care')} />
-            <View style={{ flexDirection: 'row', gap: 10 }}>
-              <CareChip Icon={Flame} tint="coral" label={t('cramps')} sub={today?.cramps ? ['', 'Mild', 'Medium', 'Strong'][today.cramps] : '—'} onPress={() => router.push('/log')} />
-              <CareChip Icon={Smile} tint="butter" label={t('mood')} sub={today?.mood ? today.mood : '—'} onPress={() => router.push('/log')} />
-              <CareChip Icon={GlassWater} tint="sky" label={t('water')} sub={`${water}/${WATER_GOAL}`} onPress={addWater} />
-              <CareChip Icon={Dumbbell} tint="mint" label={t('move')} sub="15 min" onPress={() => router.navigate('/care')} />
+          <View style={{ gap: 12 }}>
+            <View style={{ flexDirection: 'row', justifyContent: 'space-between', alignItems: 'baseline' }}>
+              <Text style={{ fontFamily: F.bold, fontSize: 17, color: C.berry }}>{t('todays_care')}</Text>
+              <Pressable onPress={() => router.navigate('/care')}><Text style={{ fontFamily: F.bold, fontSize: 12, color: C.coralDark }}>{t('see_all')}</Text></Pressable>
             </View>
-            <Card bg={C.butter} flat>
-              <Label color={C.butterInk}>{t('todays_tip')}</Label>
-              <Body style={{ color: C.butterInk }}>{tipFor[phase]}</Body>
-            </Card>
-          </>
+            <View style={{ flexDirection: 'row', gap: 10 }}>
+              <IconSquare Icon={Flame} bg={C.coralSoft} fg={C.coralDark} label={t('cramps')} onPress={() => router.push('/care-topic?t=cramps' as Href)} />
+              <IconSquare Icon={Smile} bg={C.lilac} fg={C.lilacInk} label={t('mood')} onPress={() => router.push('/care-topic?t=mood' as Href)} />
+              <IconSquare Icon={Droplet} bg={C.mint} fg={C.mintInk} label={`${t('water')} ${water}/${WATER_GOAL}`} onPress={addWater} />
+              <IconSquare Icon={Activity} bg={C.butter} fg={C.butterInk} label={t('move')} onPress={() => router.push('/care-topic?t=move' as Href)} />
+            </View>
+          </View>
         )}
 
-        {/* Setup nudge: power button */}
+        {/* Stay safe */}
+        <View style={{ gap: 12 }}>
+          <Text style={{ fontFamily: F.bold, fontSize: 17, color: C.berry }}>{t('stay_safe')}</Text>
+          <View style={{ flexDirection: 'row', gap: 10 }}>
+            <IconSquare white Icon={Footprints} label={t('safewalk')} onPress={() => router.push('/safewalk')} />
+            <IconSquare white Icon={PhoneIncoming} label={t('fake_call')} onPress={() => router.push('/fake-call')} />
+            <IconSquare white Icon={Radio} label={t('share_live')} onPress={() => router.push('/safewalk')} />
+            <IconSquare white Icon={MapPin} label={t('nearby_help').split(' ')[0]} onPress={() => router.push('/nearby' as Href)} />
+          </View>
+        </View>
+
+        {/* Power-button nudge (once) */}
         {nudge && (
           <Card bg={C.lilac} style={{ gap: 10 }}>
             <View style={{ flexDirection: 'row', gap: 10, alignItems: 'center' }}>
@@ -154,72 +141,41 @@ export default function Home() {
           </Card>
         )}
 
-        {/* Stay safe */}
-        <SectionTitle title={t('stay_safe')} action={t('tab_safety')} onAction={() => router.navigate('/safety')} />
-        <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 12 }}>
-          <IconTile tint="mint" label={t('safewalk')} hint={t('rt_safest_night')} Icon={Footprints} onPress={() => router.push('/safewalk')} />
-          <IconTile tint="lilac" label={t('fake_call')} Icon={PhoneIncoming} onPress={() => router.push('/fake-call')} />
-          <IconTile tint="sky" label={t('share_live')} Icon={Radio} onPress={() => router.push('/safewalk')} />
-          <IconTile tint="peach" label={t('nearby_help')} Icon={MapPin} onPress={() => router.navigate('/safety')} />
-        </View>
-
-        {/* Your circle */}
-        <SectionTitle title={t('your_circle')} action={t('add')} onAction={() => router.navigate('/guardians')} />
-        <Card onPress={() => router.navigate('/guardians')} style={{ gap: 12 }}>
-          <View style={{ flexDirection: 'row', alignItems: 'center', gap: 12 }}>
-            <View style={{ flexDirection: 'row' }}>
-              {contacts.length ? contacts.slice(0, 4).map((c, i) => (
-                <View key={i} style={{ marginLeft: i ? -10 : 0 }}><Avatar name={c.name} tint={(['coral', 'lilac', 'mint', 'butter'] as const)[i % 4]} /></View>
-              )) : <View style={{ width: 40, height: 40, borderRadius: 20, backgroundColor: C.coralSoft, alignItems: 'center', justifyContent: 'center' }}><Users color={C.coralDark} size={20} /></View>}
-            </View>
-            <View style={{ flex: 1 }}>
-              <Label>{contacts.length ? t('circle_n', { n: contacts.length }) : t('your_circle')}</Label>
-              <Small>{contacts.length ? contacts.map((c) => c.name.split(' ')[0]).join(', ') : t('circle_none')}</Small>
-            </View>
-            <ChevronRight color={C.muted} size={18} />
+        {/* Guardians card */}
+        <Pressable onPress={() => router.navigate('/guardians')} style={{ backgroundColor: C.berry, borderRadius: 24, padding: 16, flexDirection: 'row', alignItems: 'center', gap: 14 }}>
+          <View style={{ flexDirection: 'row' }}>
+            {(contacts.length ? contacts.slice(0, 2).map((c) => c.name.split(' ').map((w) => w[0]).join('').slice(0, 2).toUpperCase()) : ['AK', 'SP']).concat(['+9']).map((ini, i) => (
+              <View key={i} style={{ width: 36, height: 36, borderRadius: 18, backgroundColor: AV[i], borderWidth: 2, borderColor: C.berry, alignItems: 'center', justifyContent: 'center', marginLeft: i ? -10 : 0 }}>
+                <Text style={{ fontFamily: F.bold, fontSize: 13, color: C.berry }}>{ini}</Text>
+              </View>
+            ))}
           </View>
-          <View style={{ flexDirection: 'row', alignItems: 'center', gap: 10, backgroundColor: C.lilac, borderRadius: 16, padding: 12 }}>
-            <Users color={C.lilacInk} size={18} />
-            <View style={{ flex: 1 }}>
-              <Text style={{ fontFamily: F.bold, color: C.lilacInk, fontSize: T.small + 1 }}>{t('guardians')}</Text>
-              <Text style={{ fontFamily: F.body, color: C.lilacInk, fontSize: T.small }}>{t('guardians_sub')}</Text>
-            </View>
+          <View style={{ flex: 1, gap: 2 }}>
+            <Text style={{ fontFamily: F.bold, fontSize: 15, color: C.white }}>12 {t('g_within')}</Text>
+            <Text style={{ fontFamily: F.body, fontSize: 12, color: '#D4CBE4' }}>{t('guardians_sub')}</Text>
           </View>
-        </Card>
+          <ChevronRight color={C.white} size={22} />
+        </Pressable>
 
-        <View style={{ flexDirection: 'row', gap: 12 }}>
-          <IconTile tint="berry" label={t('tab_sos')} hint={t('hold_3')} Icon={Siren} onPress={() => router.navigate('/sos')} />
-          <IconTile tint="coral" label={t('ask')} Icon={MessageCircleHeart} onPress={() => router.push('/ask')} />
-        </View>
-        <Button variant="white" icon={Phone} label={t('call_181')} onPress={() => call('181')} />
+        <Small style={{ textAlign: 'center' }}>{contacts.length ? t('circle_n', { n: contacts.length }) : t('circle_none')}</Small>
       </ScrollView>
     </Screen>
   )
 }
 
-function Ring({ day, len, size = 112 }: { day: number; len: number; size?: number }) {
-  const r = size / 2 - 10, w = 10
+function Ring({ day, len, size }: { day: number; len: number; size: number }) {
+  const r = size / 2 - 8, w = 10
   const circ = 2 * Math.PI * r
+  const { t } = useLang()
   return (
     <View style={{ width: size, height: size, alignItems: 'center', justifyContent: 'center' }}>
       <Svg width={size} height={size} style={{ position: 'absolute', transform: [{ rotate: '-90deg' }] }}>
-        <Circle cx={size / 2} cy={size / 2} r={r} stroke="rgba(255,255,255,0.25)" strokeWidth={w} fill="none" />
+        <Circle cx={size / 2} cy={size / 2} r={r} stroke="rgba(255,255,255,0.3)" strokeWidth={w} fill="none" />
         <Circle cx={size / 2} cy={size / 2} r={r} stroke="#fff" strokeWidth={w} fill="none" strokeLinecap="round" strokeDasharray={`${(Math.min(day, len) / len) * circ} ${circ}`} />
       </Svg>
-      <Text style={{ fontFamily: F.display, fontSize: size * 0.27, color: '#fff' }}>{Math.round((Math.min(day, len) / len) * 100)}%</Text>
+      <Text style={{ fontFamily: F.display, fontSize: size * 0.21, color: '#fff' }}>{t('day_n', { n: day })}</Text>
+      <Text style={{ fontFamily: F.semi, fontSize: 11, color: '#fff' }}>{t('of_n', { n: len })}</Text>
     </View>
-  )
-}
-
-function CareChip({ Icon, tint, label, sub, onPress }: { Icon: typeof Flame; tint: keyof typeof TINT; label: string; sub: string; onPress: () => void }) {
-  const { bg, ink } = TINT[tint]
-  return (
-    <Pressable onPress={onPress} accessibilityRole="button" accessibilityLabel={`${label} ${sub}`}
-      style={({ pressed }) => ({ flex: 1, backgroundColor: bg, borderRadius: 18, paddingVertical: 12, paddingHorizontal: 8, alignItems: 'center', gap: 4, transform: [{ scale: pressed ? 0.96 : 1 }] })}>
-      <Icon color={ink} size={22} />
-      <Text style={{ fontFamily: F.bold, color: ink, fontSize: 12 }}>{label}</Text>
-      <Text style={{ fontFamily: F.body, color: ink, fontSize: 11, textTransform: 'capitalize' }} numberOfLines={1}>{sub}</Text>
-    </Pressable>
   )
 }
 

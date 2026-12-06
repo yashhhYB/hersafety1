@@ -55,3 +55,19 @@ export async function cancelReminders() {
   const Notifications = await N()
   try { await Notifications?.cancelAllScheduledNotificationsAsync() } catch { /* ignore */ }
 }
+
+/** One-off "change your pad" reminder in 4 hours (discreet wording). Returns false if not allowed. */
+export async function scheduleHygieneReminder(hours = 4): Promise<boolean> {
+  const Notifications = await N()
+  if (!Notifications) return false
+  try {
+    const perm = await Notifications.requestPermissionsAsync()
+    if (!perm.granted) return false
+    await Notifications.setNotificationChannelAsync('gentle', { name: 'Gentle reminders', importance: Notifications.AndroidImportance.DEFAULT })
+    await Notifications.scheduleNotificationAsync({
+      content: { title: '🌸 Quick check', body: 'Time for a fresh one.' },
+      trigger: { type: Notifications.SchedulableTriggerInputTypes.TIME_INTERVAL, seconds: hours * 3600, channelId: 'gentle' },
+    })
+    return true
+  } catch { return false }
+}

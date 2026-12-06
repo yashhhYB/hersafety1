@@ -1,89 +1,58 @@
-import { useEffect, useState } from 'react'
-import { Linking, Pressable, ScrollView, Text, View } from 'react-native'
-import { router, type Href } from 'expo-router'
-import { PhoneIncoming, Footprints, Navigation, NotebookPen, Phone } from 'lucide-react-native'
-import { Screen, H1, Body, Card } from '@/components/ui'
-import NearbyMap from '@/components/NearbyMap'
-import { findNearby, directionsLink, type Place, type PlaceKind } from '@/lib/nearby'
-import { dotColor } from '@/components/NearbyMap'
-import type { Key } from '@/lib/i18n'
-import { currentPosition, call } from '@/lib/sos'
+// Safety hub — design v3: title + "Circle: N people · 12 guardians nearby", coral SOS card with white disc,
+// 2×3 white tiles (SafeWalk, Fake call, Nearby help, Guardians, Share live, Report anonymously), helplines.
+import { useCallback, useState } from 'react'
+import { Pressable, ScrollView, Text, View } from 'react-native'
+import { router, useFocusEffect, type Href } from 'expo-router'
+import { Footprints, PhoneIncoming, MapPin, Users, Radio, Flag } from 'lucide-react-native'
+import { Screen, Tile, Card, TAB_CLEARANCE } from '@/components/ui'
+import { getContacts } from '@/lib/storage'
+import { call } from '@/lib/sos'
 import helplines from '@/data/helplines.json'
-import { C, F } from '@/theme'
 import { useLang } from '@/lib/i18n'
-import { looksMaternity } from '@/lib/pregnancy'
-import { getProfile } from '@/lib/storage'
-
-const PUNE = { lat: 18.5204, lon: 73.8567 }
+import { useBreakpoint } from '@/lib/responsive'
+import { C, F } from '@/theme'
 
 export default function Safety() {
   const { t } = useLang()
-  const [here, setHere] = useState<{ lat: number; lon: number } | null>(null)
-  const [places, setPlaces] = useState<Place[]>([])
-  const [note, setNote] = useState('')
-  const [kind, setKind] = useState<PlaceKind | 'all' | 'maternity'>('all')
-  const [expecting, setExpecting] = useState(false)
-  const shown = kind === 'all' ? places : kind === 'maternity' ? places.filter((p) => p.kind === 'hospital' && looksMaternity(p.name)) : places.filter((p) => p.kind === kind)
-
-  useEffect(() => {
-    getProfile().then((p) => { const e = p?.lifeStage === 'pregnant' || p?.lifeStage === 'postpartum'; setExpecting(e); if (e) setKind('maternity') })
-    ;(async () => {
-      const p = await currentPosition()
-      const pos = p ?? PUNE
-      if (!p) setNote('Location is off — showing Pune. Turn on location for real results.')
-      setHere(pos)
-      try {
-        const r = await findNearby(pos.lat, pos.lon)
-        setPlaces(r.places)
-        if (r.cached) setNote(t('nearby_cached'))
-      } catch { setNote('Could not load nearby places. Helplines below still work.') }
-    })()
-  }, [])
+  const { pad } = useBreakpoint()
+  const [n, setN] = useState(0)
+  useFocusEffect(useCallback(() => { getContacts().then((c) => setN(c.length)) }, []))
 
   return (
     <Screen>
-      <ScrollView contentContainerStyle={{ padding: 20, gap: 14 }}>
-        <H1>{t('tab_safety')}</H1>
-
-        <View style={{ flexDirection: 'row', gap: 12 }}>
-          <Tool bg={C.lilac} fg={C.lilacInk} label={t('fake_call')} Icon={PhoneIncoming} onPress={() => router.push('/fake-call')} />
-          <Tool bg={C.mint} fg={C.mintInk} label={t('safewalk')} Icon={Footprints} onPress={() => router.push('/safewalk')} />
-          <Tool bg={C.butter} fg={C.butterInk} label={t('diary')} Icon={NotebookPen} onPress={() => router.push('/diary' as Href)} />
+      <ScrollView contentContainerStyle={{ paddingHorizontal: pad, paddingTop: 8, gap: 16, paddingBottom: TAB_CLEARANCE }}>
+        <View style={{ gap: 4 }}>
+          <Text style={{ fontFamily: F.display, fontSize: 30, color: C.berry }}>{t('tab_safety')}</Text>
+          <Text style={{ fontFamily: F.semi, fontSize: 13, color: C.muted }}>{t('safety_sub', { n, g: 12 })}</Text>
         </View>
 
-        <Text style={{ fontFamily: F.display, fontSize: 22, color: C.berry, marginTop: 6 }}>{t('nearby_help')}</Text>
-        {note ? <Card bg={C.butter}><Body style={{ color: C.butterInk }}>{note}</Body></Card> : null}
-        <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 8 }}>
-          {([...(expecting ? ['maternity' as const] : []), 'all', 'police', 'hospital', 'pharmacy'] as const).map((k) => (
-            <Pressable key={k} onPress={() => setKind(k)} accessibilityRole="radio" accessibilityState={{ selected: kind === k }}
-              style={{ flexDirection: 'row', alignItems: 'center', gap: 6, borderRadius: 999, paddingHorizontal: 14, paddingVertical: 8, backgroundColor: kind === k ? C.berry : C.white, borderWidth: 1, borderColor: C.coralSoft }}>
-              {k !== 'all' && <View style={{ width: 10, height: 10, borderRadius: 5, backgroundColor: k === 'maternity' ? C.lilacInk : dotColor[k] }} />}
-              <Text style={{ fontFamily: F.semi, color: kind === k ? '#fff' : C.berry }}>{t(k === 'all' ? 'f_all' : k === 'maternity' ? 'f_maternity' : (`k_${k}` as Key))}</Text>
-            </Pressable>
-          ))}
-        </View>
-        {here && <NearbyMap here={here} places={shown} />}
-        {shown.slice(0, 10).map((p) => (
-          <Card key={p.id} style={{ flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' }}>
-            <View style={{ flex: 1, paddingRight: 8 }}>
-              <Text style={{ fontFamily: F.bold, color: C.berry }} numberOfLines={1}>{p.name}</Text>
-              <Text style={{ fontFamily: F.body, color: C.muted, textTransform: 'capitalize' }}>{p.kind} · {(p.distanceM / 1000).toFixed(1)} km</Text>
+        {/* SOS card */}
+        <Pressable onPress={() => router.navigate('/sos')} accessibilityRole="button" accessibilityLabel="SOS"
+          style={({ pressed }) => ({ backgroundColor: C.coral, borderRadius: 30, padding: 20, flexDirection: 'row', alignItems: 'center', gap: 18, opacity: pressed ? 0.92 : 1 })}>
+          <View style={{ width: 108, height: 108, borderRadius: 54, backgroundColor: 'rgba(255,255,255,0.22)', alignItems: 'center', justifyContent: 'center' }}>
+            <View style={{ width: 80, height: 80, borderRadius: 40, backgroundColor: C.white, alignItems: 'center', justifyContent: 'center' }}>
+              <Text style={{ fontFamily: F.display, fontSize: 24, color: '#D8254F' }}>SOS</Text>
             </View>
-            {p.phone ? (
-              <Pressable onPress={() => call(p.phone!)} accessibilityLabel={`${t('call_btn')} ${p.name}`} style={{ backgroundColor: C.mint, borderRadius: 999, padding: 9, marginRight: 8 }}>
-                <Phone color={C.mintInk} size={16} />
-              </Pressable>
-            ) : null}
-            <Pressable onPress={() => Linking.openURL(directionsLink(p.lat, p.lon))} style={{ backgroundColor: C.coral, borderRadius: 999, paddingHorizontal: 14, paddingVertical: 8, flexDirection: 'row', gap: 4, alignItems: 'center' }}>
-              <Navigation color="#fff" size={16} /><Text style={{ fontFamily: F.bold, color: '#fff' }}>Go</Text>
-            </Pressable>
-          </Card>
-        ))}
+          </View>
+          <View style={{ flex: 1, gap: 6 }}>
+            <Text style={{ fontFamily: F.bold, fontSize: 17, color: C.white }}>{t('sos_card_t')}</Text>
+            <Text style={{ fontFamily: F.body, fontSize: 12, lineHeight: 17, color: C.white }}>{t('sos_card_b')}</Text>
+          </View>
+        </Pressable>
 
-        <Text style={{ fontFamily: F.display, fontSize: 22, color: C.berry, marginTop: 6 }}>Helplines (work offline)</Text>
+        <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 12 }}>
+          <Tile Icon={Footprints} tint="mint" title={t('safewalk')} sub={t('safewalk_b')} onPress={() => router.push('/safewalk')} />
+          <Tile Icon={PhoneIncoming} tint="lilac" title={t('fake_call')} sub={t('fake_b')} onPress={() => router.push('/fake-call')} />
+          <Tile Icon={MapPin} tint="butter" title={t('nearby_help')} sub={t('nearby_b')} onPress={() => router.push('/nearby' as Href)} />
+          <Tile Icon={Users} tint="coral" title={t('guardians')} sub={t('guardians_b')} onPress={() => router.navigate('/guardians')} />
+          <Tile Icon={Radio} tint="lilac" title={t('share_live')} sub={t('share_b')} onPress={() => router.push('/safewalk')} />
+          <Tile Icon={Flag} tint="mint" title={t('report_t')} sub={t('report_b')} onPress={() => router.push('/diary' as Href)} />
+        </View>
+
+        <Text style={{ fontFamily: F.bold, fontSize: 15, color: C.berry }}>Helplines (work offline)</Text>
         {helplines.india.filter((h) => 'number' in h && h.number).map((h) => (
           <Pressable key={h.id} onPress={() => call(h.number!)}>
-            <Card style={{ flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center' }}>
+            <Card style={{ flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', paddingVertical: 12 }}>
               <View style={{ flex: 1 }}>
                 <Text style={{ fontFamily: F.bold, color: C.berry }}>{h.name}</Text>
                 {'note' in h && h.note ? <Text style={{ fontFamily: F.body, color: C.muted, fontSize: 12 }}>{h.note}</Text> : null}
@@ -94,14 +63,5 @@ export default function Safety() {
         ))}
       </ScrollView>
     </Screen>
-  )
-}
-
-function Tool({ bg, fg, label, Icon, onPress }: { bg: string; fg: string; label: string; Icon: typeof Footprints; onPress: () => void }) {
-  return (
-    <Pressable onPress={onPress} style={{ flex: 1, backgroundColor: bg, borderRadius: 20, padding: 16, gap: 8 }}>
-      <Icon color={fg} size={26} strokeWidth={2} />
-      <Text style={{ fontFamily: F.bold, color: fg }}>{label}</Text>
-    </Pressable>
   )
 }

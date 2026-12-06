@@ -3,13 +3,14 @@ import { Pressable, Text, View, type ColorValue } from 'react-native'
 import { Redirect, Tabs, type Href } from 'expo-router'
 import { House, Droplet, Users, Shield } from 'lucide-react-native'
 import { useSosTriggers } from '@/lib/useSosTriggers'
-import { C, F, SHADOW } from '@/theme'
+import { C, F } from '@/theme'
 import { useLang } from '@/lib/i18n'
 import { getProfile } from '@/lib/storage'
 import { getDiscreetPin, isUnlocked } from '@/lib/discreet'
 
+// Design v3: floating white pill tab bar (inset 20, bottom 18, radius 30) with a raised coral SOS disc.
 export default function TabLayout() {
-  useSosTriggers() // power ×2 / shake → SOS countdown, per the user's settings
+  useSosTriggers()
   const { t } = useLang()
   const [onboarded, setOnboarded] = useState<boolean | null>(null)
   const [locked, setLocked] = useState<boolean | null>(null)
@@ -25,36 +26,37 @@ export default function TabLayout() {
       screenOptions={{
         headerShown: false,
         tabBarActiveTintColor: C.coralDark,
-        tabBarInactiveTintColor: C.muted,
-        tabBarStyle: { backgroundColor: C.white, borderTopWidth: 0, height: 72, paddingBottom: 10, paddingTop: 8, ...SHADOW },
-        tabBarLabelStyle: { fontFamily: F.semi, fontSize: 11 },
+        tabBarInactiveTintColor: '#7A6E8C',
+        tabBarShowLabel: true,
+        tabBarStyle: {
+          position: 'absolute', left: 20, right: 20, bottom: 18, height: 68, borderRadius: 30, backgroundColor: C.white, borderTopWidth: 0,
+          paddingBottom: 8, paddingTop: 8, shadowColor: '#2D1B4E', shadowOpacity: 0.10, shadowRadius: 24, shadowOffset: { width: 0, height: 8 }, elevation: 8,
+        },
+        tabBarItemStyle: { paddingVertical: 2 },
+        tabBarLabelStyle: { fontFamily: F.semi, fontSize: 10, marginTop: 1 },
+        sceneStyle: { backgroundColor: C.bg },
       }}>
-      <Tabs.Screen name="index" options={{ title: t('tab_home'), tabBarIcon: ({ color, focused }) => <TabIcon Icon={House} color={color} focused={focused} /> }} />
-      <Tabs.Screen name="care" options={{ title: t('tab_care'), tabBarIcon: ({ color, focused }) => <TabIcon Icon={Droplet} color={color} focused={focused} /> }} />
+      <Tabs.Screen name="index" options={{ title: t('tab_home'), tabBarIcon: ({ color }) => <House color={String(color)} size={22} /> }} />
+      <Tabs.Screen name="care" options={{ title: t('tab_care'), tabBarIcon: ({ color }) => <Droplet color={String(color)} size={22} /> }} />
       <Tabs.Screen
         name="sos"
         options={{
           title: t('tab_sos'),
           tabBarLabel: () => null,
           tabBarButton: (props) => (
-            <Pressable onPress={props.onPress} accessibilityRole="button" accessibilityLabel="SOS" style={{ flex: 1, alignItems: 'center', justifyContent: 'flex-end' }}>
-              <View style={{ width: 62, height: 62, borderRadius: 31, backgroundColor: C.coral, alignItems: 'center', justifyContent: 'center', marginTop: -26, borderWidth: 5, borderColor: C.white, ...SHADOW, shadowOpacity: 0.25, shadowColor: C.coral }}>
-                <Text style={{ fontFamily: F.display, color: C.white, fontSize: 15, letterSpacing: 0.5 }}>SOS</Text>
+            <Pressable onPress={props.onPress} accessibilityRole="button" accessibilityLabel="SOS" style={{ flex: 1, alignItems: 'center', justifyContent: 'flex-start' }}>
+              <View style={{ width: 60, height: 60, borderRadius: 30, backgroundColor: C.coral, alignItems: 'center', justifyContent: 'center', marginTop: -26,
+                shadowColor: C.coral, shadowOpacity: 0.45, shadowRadius: 18, shadowOffset: { width: 0, height: 8 }, elevation: 10 }}>
+                <Text style={{ fontFamily: F.bold, color: C.white, fontSize: 15 }}>SOS</Text>
               </View>
             </Pressable>
           ),
         }}
       />
-      <Tabs.Screen name="guardians" options={{ title: t('tab_circle'), tabBarIcon: ({ color, focused }) => <TabIcon Icon={Users} color={color} focused={focused} /> }} />
-      <Tabs.Screen name="safety" options={{ title: t('tab_safety'), tabBarIcon: ({ color, focused }) => <TabIcon Icon={Shield} color={color} focused={focused} /> }} />
+      <Tabs.Screen name="guardians" options={{ title: t('guardians'), tabBarIcon: ({ color }) => <Users color={String(color)} size={22} /> }} />
+      <Tabs.Screen name="safety" options={{ title: t('tab_safety'), tabBarIcon: ({ color }) => <Shield color={String(color)} size={22} /> }} />
     </Tabs>
   )
 }
-
-function TabIcon({ Icon, color, focused }: { Icon: typeof House; color: ColorValue; focused: boolean }) {
-  return (
-    <View style={{ width: 44, height: 30, borderRadius: 15, alignItems: 'center', justifyContent: 'center', backgroundColor: focused ? C.coralSoft : 'transparent' }}>
-      <Icon color={String(color)} size={22} strokeWidth={focused ? 2.4 : 2} />
-    </View>
-  )
-}
+// keep ColorValue import used for typing in future tweaks
+export type _TabColor = ColorValue
