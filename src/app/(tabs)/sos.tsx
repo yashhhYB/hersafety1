@@ -6,6 +6,7 @@ import Animated, { useSharedValue, useAnimatedStyle, withRepeat, withTiming, Eas
 import { Power, Smartphone, Vibrate, FlaskConical, ChevronRight } from 'lucide-react-native'
 import { Screen, Button, Body, Small, Tag } from '@/components/ui'
 import { C, F, T } from '@/theme'
+import { useBreakpoint } from '@/lib/responsive'
 import { useLang } from '@/lib/i18n'
 import { getTriggerPrefs, DEFAULT_TRIGGERS, type TriggerPrefs } from '@/lib/storage'
 import { SOURCE_LABEL, type SosSource } from '@/lib/powerTrigger'
@@ -70,6 +71,8 @@ export default function Sos() {
 }
 
 function BigButton({ onHold }: { onHold: () => void }) {
+  const { width } = useBreakpoint()
+  const d = Math.min(220, Math.round(width * 0.58))
   const pulse = useSharedValue(0)
   useEffect(() => { pulse.value = withRepeat(withTiming(1, { duration: 1600, easing: Easing.out(Easing.quad) }), -1, false) }, [])
   const r1 = useAnimatedStyle(() => {
@@ -81,19 +84,19 @@ function BigButton({ onHold }: { onHold: () => void }) {
     return { transform: [{ scale: 1 + p * 0.45 }], opacity: 0.45 * (1 - p) }
   })
   return (
-    <View style={{ width: 280, height: 280, alignItems: 'center', justifyContent: 'center' }}>
-      <Animated.View style={[{ position: 'absolute', width: 220, height: 220, borderRadius: 110, backgroundColor: C.coral }, r1]} />
-      <Animated.View style={[{ position: 'absolute', width: 220, height: 220, borderRadius: 110, backgroundColor: C.coral }, r2]} />
+    <View style={{ width: d + 60, height: d + 60, alignItems: 'center', justifyContent: 'center' }}>
+      <Animated.View style={[{ position: 'absolute', width: d, height: d, borderRadius: d / 2, backgroundColor: C.coral }, r1]} />
+      <Animated.View style={[{ position: 'absolute', width: d, height: d, borderRadius: d / 2, backgroundColor: C.coral }, r2]} />
       <Pressable
         onLongPress={onHold}
         delayLongPress={1000}
         accessibilityRole="button"
         accessibilityLabel="Hold for SOS"
         style={({ pressed }) => ({
-          width: 220, height: 220, borderRadius: 110, backgroundColor: C.coral, alignItems: 'center', justifyContent: 'center',
+          width: d, height: d, borderRadius: d / 2, backgroundColor: C.coral, alignItems: 'center', justifyContent: 'center',
           borderWidth: 14, borderColor: pressed ? 'rgba(255,255,255,0.55)' : 'rgba(255,255,255,0.18)', transform: [{ scale: pressed ? 0.96 : 1 }],
         })}>
-        <Text style={{ fontFamily: F.display, fontSize: 52, color: '#fff', letterSpacing: 1 }}>SOS</Text>
+        <Text style={{ fontFamily: F.display, fontSize: Math.round(d * 0.24), color: '#fff', letterSpacing: 1 }}>SOS</Text>
       </Pressable>
     </View>
   )

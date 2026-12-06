@@ -14,6 +14,11 @@ const flows: { v: Flow; k: Key; e: string }[] = [{ v: 'none', k: 'f_none', e: '�
 const cramps: { v: 0 | 1 | 2 | 3; k: Key; e: string }[] = [{ v: 0, k: 'c0', e: '😌' }, { v: 1, k: 'c1', e: '🙂' }, { v: 2, k: 'c2', e: '😣' }, { v: 3, k: 'c3', e: '😖' }]
 const moods: { v: Mood; k: Key; e: string }[] = [{ v: 'happy', k: 'm_happy', e: '😊' }, { v: 'calm', k: 'm_calm', e: '😌' }, { v: 'sad', k: 'm_sad', e: '😢' }, { v: 'irritable', k: 'm_irritable', e: '😤' }, { v: 'anxious', k: 'm_anxious', e: '😟' }]
 
+const SYMPTOMS: { v: string; k: Key; e: string }[] = [
+  { v: 'bloating', k: 'sy_bloating', e: '🎈' }, { v: 'headache', k: 'sy_headache', e: '🤕' }, { v: 'tired', k: 'sy_tired', e: '🥱' }, { v: 'backache', k: 'sy_backache', e: '🧘' },
+  { v: 'sleep', k: 'sy_sleep', e: '🌙' }, { v: 'acne', k: 'sy_acne', e: '✨' }, { v: 'cravings', k: 'sy_cravings', e: '🍫' },
+]
+
 export default function LogToday() {
   const { t } = useLang()
   const [log, setLog] = useState<DayLog>({ flow: 'none', cramps: 0, symptoms: [] })
@@ -37,6 +42,7 @@ export default function LogToday() {
         <Row title={t('flow')}>{flows.map((f) => <Pill key={f.v} on={log.flow === f.v} emoji={f.e} label={t(f.k)} onPress={() => setLog({ ...log, flow: f.v })} />)}</Row>
         <Row title={t('cramps')}>{cramps.map((c) => <Pill key={c.v} on={log.cramps === c.v} emoji={c.e} label={t(c.k)} onPress={() => setLog({ ...log, cramps: c.v })} />)}</Row>
         <Row title={t('mood')}>{moods.map((m) => <Pill key={m.v} on={log.mood === m.v} emoji={m.e} label={t(m.k)} onPress={() => setLog({ ...log, mood: m.v })} />)}</Row>
+        <Row title={t('symptoms')}>{SYMPTOMS.map((s) => <Pill key={s.v} on={log.symptoms.includes(s.v)} emoji={s.e} label={t(s.k)} onPress={() => setLog({ ...log, symptoms: log.symptoms.includes(s.v) ? log.symptoms.filter((x) => x !== s.v) : [...log.symptoms, s.v] })} />)}</Row>
         <Button label={saved ? t('saved') : t('save')} onPress={save} />
       </ScrollView>
     </Screen>

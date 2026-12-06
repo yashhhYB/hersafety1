@@ -1,2 +1,2 @@
 import { defineConfig } from 'vitest/config'
-export default defineConfig({ test: { include: ['src/lib/**/*.test.ts'], environment: 'node' } })
+export default defineConfig({ test: { include: ['src/lib/**/*.test.ts', 'src/data/**/*.test.ts'], environment: 'node' } })

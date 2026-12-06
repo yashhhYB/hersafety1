@@ -25,7 +25,7 @@ export const liveAiConfigured = () => Boolean(URL && ANON)
  * Live Adaption answer (grounded in the HerSafety dataset). Gives up after 25 s so she is never left waiting;
  * the caller already shows the instant offline answer meanwhile.
  */
-export async function askLive(question: string, opts: { lifeStage?: string; lang?: string } = {}, timeoutMs = 25_000): Promise<AiAnswer | null> {
+export async function askLive(question: string, opts: { lifeStage?: string; lang?: string; context?: string } = {}, timeoutMs = 25_000): Promise<AiAnswer | null> {
   if (!URL || !ANON) return null
   const ctl = new AbortController()
   const timer = setTimeout(() => ctl.abort(), timeoutMs)
@@ -35,7 +35,7 @@ export async function askLive(question: string, opts: { lifeStage?: string; lang
       signal: ctl.signal,
       headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${ANON}`, apikey: ANON },
       // only the question, life stage and app language — never name, phone or location
-      body: JSON.stringify({ question, lifeStage: opts.lifeStage, lang: opts.lang }),
+      body: JSON.stringify({ question, lifeStage: opts.lifeStage, lang: opts.lang, context: opts.context?.slice(0, 600) }),
     })
     if (!r.ok) return null
     const d = await r.json()

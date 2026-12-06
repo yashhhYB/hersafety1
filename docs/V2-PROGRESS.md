@@ -18,3 +18,12 @@
 
 ## Next
 S1b delivery pipeline (push + server SMS + recipient status), S2 Circle invites/acks + guardian dispatch, S3 Care v2, S5 privacy centre + release.
+
+# Step 3 (6 Dec, evening) — care content, guardian flow, Adaption "today" context, responsiveness
+
+- **Relief routines** (`src/data/relief.ts`, 16 routines, 7 tests): cramp stretch flow, heat + belly breathing, cramp walk, low-back release, box breathing, 5-4-3-2-1 grounding, daylight mood walk, three-line journal, wind-down for sleep, legs-up-the-wall (bloating), neck & jaw release (headache), 8-minute energiser, and one movement routine per cycle phase. Each has *why it helps*, timed steps and a caution line. New `relief` screen with a per-step timer. Care tab shows **Relief for today**, picked from what she logged (cramps level, mood, new symptom chips: bloating / headache / tired / backache / poor sleep / acne / cravings) and the cycle phase.
+- **Adaption, personalised**: "Ask HerSafety about today" sends an anonymous context line (cycle day/phase, today's log, pregnancy week — never name/phone/location) with the question; the `ask` Edge Function v3 passes it to the stack + file_search over the 500-row dataset. Toggle on the Ask screen; one-tap card on Care. Backend test script covers it.
+- **Guardian network**: guardian-side flow per design v3 — *Guardian alert* (approx-area map, 45-s window, safety tips) → *On my way → Arrived → She is safe*, Call 112 and Report at every step. Reachable from the Guardians tab when "I'm available" is on (demo badge).
+- **7 new illustrations**: StretchPose, BreatheCalm, WalkSun, HeatComfort, StrengthPose, GuardianMap, HelpingHands (plus PowerPress, ExpectingMom, GuardianBadge from step 2).
+- **Responsiveness**: `useBreakpoint()` (small < 360 px, large ≥ 600 px, clamped `scale()`); Home ring/illustrations, SOS button and Care scale with screen width; all text primitives cap font scaling so large system fonts don't break layouts; padding tightens on small phones.
+- 110 unit tests, tsc clean. Cursor CLI installed on the PC (`13-INSTALL-CURSOR-CLI.bat`); run `14-CURSOR-LOGIN.bat` once to sign in.

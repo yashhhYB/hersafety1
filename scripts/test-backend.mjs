@@ -12,13 +12,14 @@ const check = (name, ok, detail = '') => { total++; if (ok) pass++; out.push(`- 
 const rpc = async (fn, args) => { const r = await fetch(`${URL_}/rest/v1/rpc/${fn}`, { method: 'POST', headers: H, body: JSON.stringify(args) }); return { status: r.status, data: await r.json().catch(() => null) } }
 
 // 1. Ask AI
-for (const [q, lang, must] of [['How can I reduce period cramps at home?', 'en', null], ['कोई आदमी मेरा पीछा कर रहा है, मैं क्या करूँ?', 'hi', '112']]) {
+const CTX = "cycle day 26 of 28, phase luteal, next period in 2 days. today's log: cramps mild; mood irritable; symptoms bloating, headache; water 2 glasses"
+for (const [q, lang, must, context] of [['How can I reduce period cramps at home?', 'en', null, undefined], ['कोई आदमी मेरा पीछा कर रहा है, मैं क्या करूँ?', 'hi', '112', undefined], ['Why might I feel this way today, and what should I do?', 'en', null, CTX]]) {
   const t = Date.now()
   try {
-    const r = await fetch(`${URL_}/functions/v1/ask`, { method: 'POST', headers: H, body: JSON.stringify({ question: q, lifeStage: 'adult', lang }) })
+    const r = await fetch(`${URL_}/functions/v1/ask`, { method: 'POST', headers: H, body: JSON.stringify({ question: q, lifeStage: 'adult', lang, context }) })
     const d = await r.json().catch(() => null)
     const ans = d?.answer ?? ''
-    check(`Ask AI (${lang})`, r.ok && ans.length > 20 && (!must || ans.includes(must)), `${r.status}, ${Date.now() - t} ms, ${d?.sources ?? 0} sources: "${ans.slice(0, 90).replace(/\n/g, ' ')}…"`)
+    check(`Ask AI (${lang}${context ? ', with today-context' : ''})`, r.ok && ans.length > 20 && (!must || ans.includes(must)), `${r.status}, ${Date.now() - t} ms, ${d?.sources ?? 0} sources: "${ans.slice(0, 90).replace(/\n/g, ' ')}…"`)
   } catch (e) { check(`Ask AI (${lang})`, false, e.message) }
 }
 

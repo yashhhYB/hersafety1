@@ -19,6 +19,10 @@ export const enExtra4 = {
   f_maternity: 'Maternity', test_mode_banner: 'TEST — not a real emergency', practice_done: 'Practice done. Your circle got a TEST message.',
   your_name: 'Your name (optional, for the greeting)', due_date: 'Expected due date', birth_date: "Baby's birth date", date_hint: 'YYYY-MM-DD',
   gn_how: 'How it works', gn_s1: 'Your circle and 112 are alerted first — always.', gn_s2: 'The 3 nearest guardians see only your rough area (about 300 m).', gn_s3: 'One accepts and meets you at a public spot. Numbers stay masked.', gn_avail: "I'm available to help", gn_nearby_n: '{n} guardians within 1 km', gn_resp: 'Typical response under {n} min',
+  symptoms: 'Symptoms', sy_bloating: 'Bloating', sy_headache: 'Headache', sy_tired: 'Tired', sy_backache: 'Backache', sy_sleep: 'Poor sleep', sy_acne: 'Acne', sy_cravings: 'Cravings',
+  relief_today: 'Relief for today', relief_sub: 'Picked from what you logged', relief_start: 'Start', relief_next: 'Next step', relief_done: 'Done — well done!', relief_min: '{n} min', relief_why: 'Why this helps', relief_all: 'All routines',
+  ask_today: 'Ask HerSafety about today', ask_today_q: 'Why might I feel this way today, and what should I do?', ask_ctx: 'Uses today\'s log and cycle day — never your name or location.',
+  ga_title: 'Someone nearby needs help', ga_sub: 'A verified HerSafety user {m} m away pressed SOS. Her circle and 112 are already alerted.', ga_help: 'I can help', ga_notnow: 'Not now', ga_area: 'Approximate area only until she accepts', ga_onway: 'On my way', ga_arrived: 'I have arrived', ga_safe: 'She is safe', ga_tips: 'Stay in public view · Call 112 if anything looks wrong · Never go alone into a building', ga_preview: 'Preview a guardian alert (demo)', ga_thanks: 'Thank you. Your response is logged for the network.',
   hold_3: 'Hold 3 seconds', sos_sub: 'Alerts your circle with live location, then opens 112', advanced: 'Advanced',
 }
 type D = typeof enExtra4
@@ -43,6 +47,10 @@ const hi: D = {
   f_maternity: 'प्रसूति', test_mode_banner: 'TEST — असली आपातकाल नहीं', practice_done: 'अभ्यास पूरा। सर्कल को TEST संदेश मिला।',
   your_name: 'आपका नाम (वैकल्पिक, अभिवादन के लिए)', due_date: 'अपेक्षित डिलीवरी तारीख', birth_date: 'बच्चे की जन्म तारीख', date_hint: 'YYYY-MM-DD',
   gn_how: 'यह कैसे काम करता है', gn_s1: 'पहले हमेशा आपके सर्कल और 112 को अलर्ट जाता है।', gn_s2: 'सबसे पास की 3 गार्जियन सिर्फ़ आपका अनुमानित इलाक़ा (लगभग 300 मी) देखती हैं।', gn_s3: 'एक स्वीकार करती है और सार्वजनिक जगह पर मिलती है। नंबर छुपे रहते हैं।', gn_avail: 'मैं मदद के लिए उपलब्ध हूँ', gn_nearby_n: '1 किमी में {n} गार्जियन', gn_resp: 'आम तौर पर {n} मिनट से कम में जवाब',
+  symptoms: 'लक्षण', sy_bloating: 'पेट फूलना', sy_headache: 'सिरदर्द', sy_tired: 'थकान', sy_backache: 'कमर दर्द', sy_sleep: 'नींद कम', sy_acne: 'मुँहासे', sy_cravings: 'क्रेविंग',
+  relief_today: 'आज के लिए राहत', relief_sub: 'आपके लॉग से चुना गया', relief_start: 'शुरू करें', relief_next: 'अगला चरण', relief_done: 'हो गया — शाबाश!', relief_min: '{n} मिनट', relief_why: 'यह क्यों मदद करता है', relief_all: 'सभी रूटीन',
+  ask_today: 'आज के बारे में HerSafety से पूछें', ask_today_q: 'आज मुझे ऐसा क्यों लग रहा है और मुझे क्या करना चाहिए?', ask_ctx: 'आज का लॉग और साइकिल दिन इस्तेमाल होता है — कभी नाम या लोकेशन नहीं।',
+  ga_title: 'पास में किसी को मदद चाहिए', ga_sub: '{m} मी दूर एक सत्यापित HerSafety यूज़र ने SOS दबाया। उसका सर्कल और 112 पहले ही अलर्ट हैं।', ga_help: 'मैं मदद कर सकती हूँ', ga_notnow: 'अभी नहीं', ga_area: 'स्वीकार करने तक सिर्फ़ अनुमानित इलाक़ा', ga_onway: 'मैं आ रही हूँ', ga_arrived: 'मैं पहुँच गई', ga_safe: 'वह सुरक्षित है', ga_tips: 'सार्वजनिक जगह पर रहें · कुछ गलत लगे तो 112 · किसी इमारत में अकेली न जाएँ', ga_preview: 'गार्जियन अलर्ट देखें (डेमो)', ga_thanks: 'धन्यवाद। आपका जवाब नेटवर्क के लिए दर्ज हुआ।',
   hold_3: '3 सेकंड दबाए रखें', sos_sub: 'सर्कल को लाइव लोकेशन के साथ अलर्ट, फिर 112 खुलता है', advanced: 'एडवांस',
 }
 const mr: D = {
@@ -65,6 +73,10 @@ const mr: D = {
   f_maternity: 'प्रसूती', test_mode_banner: 'TEST — खरी आणीबाणी नाही', practice_done: 'सराव पूर्ण. सर्कलला TEST संदेश मिळाला.',
   your_name: 'तुमचं नाव (ऐच्छिक, अभिवादनासाठी)', due_date: 'अपेक्षित प्रसूती तारीख', birth_date: 'बाळाची जन्मतारीख', date_hint: 'YYYY-MM-DD',
   gn_how: 'हे कसं काम करतं', gn_s1: 'आधी नेहमी तुमच्या सर्कलला आणि 112 ला अलर्ट जातो.', gn_s2: 'सर्वात जवळच्या 3 गार्डियन फक्त तुमचा अंदाजे परिसर (सुमारे 300 मी) पाहतात.', gn_s3: 'एक स्वीकारते आणि सार्वजनिक ठिकाणी भेटते. नंबर लपलेले राहतात.', gn_avail: 'मी मदतीसाठी उपलब्ध आहे', gn_nearby_n: '1 किमीत {n} गार्डियन', gn_resp: 'सहसा {n} मिनिटांत प्रतिसाद',
+  symptoms: 'लक्षणं', sy_bloating: 'पोट फुगणं', sy_headache: 'डोकेदुखी', sy_tired: 'थकवा', sy_backache: 'पाठदुखी', sy_sleep: 'झोप कमी', sy_acne: 'पुरळ', sy_cravings: 'क्रेव्हिंग',
+  relief_today: 'आजसाठी आराम', relief_sub: 'तुमच्या लॉगमधून निवडलेलं', relief_start: 'सुरू करा', relief_next: 'पुढची पायरी', relief_done: 'झालं — छान!', relief_min: '{n} मिनिटं', relief_why: 'हे का उपयोगी', relief_all: 'सर्व रुटीन',
+  ask_today: 'आजबद्दल HerSafety ला विचारा', ask_today_q: 'आज मला असं का वाटतंय आणि मी काय करावं?', ask_ctx: 'आजचा लॉग आणि सायकल दिवस वापरतो — नाव किंवा लोकेशन कधीच नाही.',
+  ga_title: 'जवळ कोणाला मदत हवी आहे', ga_sub: '{m} मी अंतरावर पडताळलेल्या HerSafety वापरकर्तीने SOS दाबला. तिचं सर्कल आणि 112 आधीच अलर्ट आहेत.', ga_help: 'मी मदत करू शकते', ga_notnow: 'आत्ता नाही', ga_area: 'ती स्वीकारेपर्यंत फक्त अंदाजे परिसर', ga_onway: 'मी येतेय', ga_arrived: 'मी पोहोचले', ga_safe: 'ती सुरक्षित आहे', ga_tips: 'सार्वजनिक ठिकाणी राहा · काही चुकीचं वाटलं तर 112 · इमारतीत एकटी जाऊ नका', ga_preview: 'गार्डियन अलर्ट पाहा (डेमो)', ga_thanks: 'धन्यवाद. तुमचा प्रतिसाद नेटवर्कसाठी नोंदवला.',
   hold_3: '3 सेकंद दाबून ठेवा', sos_sub: 'सर्कलला लाइव्ह लोकेशनसह अलर्ट, मग 112 उघडतं', advanced: 'अ‍ॅडव्हान्स',
 }
 const ta: D = {
@@ -87,6 +99,10 @@ const ta: D = {
   f_maternity: 'மகப்பேறு', test_mode_banner: 'TEST — உண்மையான அவசரம் அல்ல', practice_done: 'பயிற்சி முடிந்தது. வட்டத்திற்கு TEST செய்தி போனது.',
   your_name: 'உங்கள் பெயர் (விருப்பம், வாழ்த்துக்கு)', due_date: 'எதிர்பார்க்கும் பிரசவ தேதி', birth_date: 'குழந்தையின் பிறந்த தேதி', date_hint: 'YYYY-MM-DD',
   gn_how: 'இது எப்படி வேலை செய்கிறது', gn_s1: 'முதலில் எப்போதும் உங்கள் வட்டமும் 112-ம் எச்சரிக்கப்படும்.', gn_s2: 'அருகிலுள்ள 3 பாதுகாவலர்கள் உங்கள் தோராயப் பகுதியை (சுமார் 300 மீ) மட்டுமே பார்ப்பார்கள்.', gn_s3: 'ஒருவர் ஏற்று பொது இடத்தில் சந்திப்பார். எண்கள் மறைக்கப்படும்.', gn_avail: 'நான் உதவ தயார்', gn_nearby_n: '1 கிமீக்குள் {n} பாதுகாவலர்கள்', gn_resp: 'பொதுவாக {n} நிமிடத்திற்குள் பதில்',
+  symptoms: 'அறிகுறிகள்', sy_bloating: 'வயிறு உப்புசம்', sy_headache: 'தலைவலி', sy_tired: 'சோர்வு', sy_backache: 'முதுகுவலி', sy_sleep: 'தூக்கமின்மை', sy_acne: 'பருக்கள்', sy_cravings: 'உணவு ஆசை',
+  relief_today: 'இன்றைய நிவாரணம்', relief_sub: 'நீங்கள் பதிவு செய்ததிலிருந்து', relief_start: 'தொடங்கு', relief_next: 'அடுத்த படி', relief_done: 'முடிந்தது — அருமை!', relief_min: '{n} நிமி', relief_why: 'இது ஏன் உதவும்', relief_all: 'எல்லா பயிற்சிகளும்',
+  ask_today: 'இன்றைப் பற்றி HerSafety-யிடம் கேளுங்கள்', ask_today_q: 'இன்று நான் ஏன் இப்படி உணர்கிறேன், என்ன செய்ய வேண்டும்?', ask_ctx: 'இன்றைய பதிவும் சுழற்சி நாளும் மட்டும் — பெயர், இடம் ஒருபோதும் இல்லை.',
+  ga_title: 'அருகில் ஒருவருக்கு உதவி தேவை', ga_sub: '{m} மீ தொலைவில் சரிபார்க்கப்பட்ட HerSafety பயனர் SOS அழுத்தினார். அவரது வட்டமும் 112-ம் ஏற்கனவே எச்சரிக்கப்பட்டன.', ga_help: 'நான் உதவ முடியும்', ga_notnow: 'இப்போது இல்லை', ga_area: 'அவர் ஏற்கும் வரை தோராயப் பகுதி மட்டும்', ga_onway: 'வருகிறேன்', ga_arrived: 'வந்துவிட்டேன்', ga_safe: 'அவர் பாதுகாப்பாக இருக்கிறார்', ga_tips: 'பொது இடத்தில் இருங்கள் · தவறாகத் தோன்றினால் 112 · கட்டிடத்திற்குள் தனியாகச் செல்ல வேண்டாம்', ga_preview: 'பாதுகாவலர் எச்சரிக்கை (டெமோ)', ga_thanks: 'நன்றி. உங்கள் பதில் பதிவு செய்யப்பட்டது.',
   hold_3: '3 வினாடி அழுத்திப் பிடி', sos_sub: 'வட்டத்திற்கு லைவ் இடத்துடன் எச்சரிக்கை, பிறகு 112 திறக்கும்', advanced: 'மேம்பட்டது',
 }
 const bn: D = {
@@ -109,6 +125,10 @@ const bn: D = {
   f_maternity: 'মাতৃসদন', test_mode_banner: 'TEST — আসল জরুরি অবস্থা নয়', practice_done: 'অনুশীলন শেষ। সার্কেল TEST বার্তা পেয়েছে।',
   your_name: 'আপনার নাম (ঐচ্ছিক, শুভেচ্ছার জন্য)', due_date: 'প্রত্যাশিত প্রসবের তারিখ', birth_date: 'শিশুর জন্মতারিখ', date_hint: 'YYYY-MM-DD',
   gn_how: 'এটা কীভাবে কাজ করে', gn_s1: 'প্রথমে সবসময় আপনার সার্কেল ও ১১২-কে সতর্ক করা হয়।', gn_s2: 'সবচেয়ে কাছের ৩ জন গার্ডিয়ান শুধু আপনার আনুমানিক এলাকা (প্রায় ৩০০ মি) দেখেন।', gn_s3: 'একজন গ্রহণ করে প্রকাশ্য জায়গায় দেখা করেন। নম্বর গোপন থাকে।', gn_avail: 'আমি সাহায্য করতে প্রস্তুত', gn_nearby_n: '১ কিমির মধ্যে {n} গার্ডিয়ান', gn_resp: 'সাধারণত {n} মিনিটের মধ্যে সাড়া',
+  symptoms: 'উপসর্গ', sy_bloating: 'পেট ফাঁপা', sy_headache: 'মাথাব্যথা', sy_tired: 'ক্লান্তি', sy_backache: 'কোমর ব্যথা', sy_sleep: 'ঘুম কম', sy_acne: 'ব্রণ', sy_cravings: 'খাওয়ার ইচ্ছা',
+  relief_today: 'আজকের স্বস্তি', relief_sub: 'আপনার লগ থেকে বাছাই', relief_start: 'শুরু', relief_next: 'পরের ধাপ', relief_done: 'হয়ে গেছে — দারুণ!', relief_min: '{n} মিনিট', relief_why: 'কেন এটা কাজ করে', relief_all: 'সব রুটিন',
+  ask_today: 'আজকের বিষয়ে HerSafety-কে জিজ্ঞাসা করুন', ask_today_q: 'আজ আমার এমন লাগছে কেন, কী করা উচিত?', ask_ctx: 'আজকের লগ ও সাইকেল দিন ব্যবহার হয় — নাম বা অবস্থান কখনও নয়।',
+  ga_title: 'কাছেই কারও সাহায্য দরকার', ga_sub: '{m} মি দূরে একজন যাচাই-করা HerSafety ব্যবহারকারী SOS চেপেছেন। তাঁর সার্কেল ও ১১২ আগেই সতর্ক।', ga_help: 'আমি সাহায্য করতে পারি', ga_notnow: 'এখন নয়', ga_area: 'গ্রহণ না করা পর্যন্ত শুধু আনুমানিক এলাকা', ga_onway: 'আসছি', ga_arrived: 'পৌঁছে গেছি', ga_safe: 'তিনি নিরাপদ', ga_tips: 'প্রকাশ্য জায়গায় থাকুন · কিছু ভুল মনে হলে ১১২ · কোনো ভবনে একা যাবেন না', ga_preview: 'গার্ডিয়ান অ্যালার্ট দেখুন (ডেমো)', ga_thanks: 'ধন্যবাদ। আপনার সাড়া নথিভুক্ত হয়েছে।',
   hold_3: '৩ সেকেন্ড ধরে রাখুন', sos_sub: 'সার্কেলকে লাইভ লোকেশনসহ সতর্ক করে, তারপর ১১২ খোলে', advanced: 'অ্যাডভান্সড',
 }
 const te: D = {
@@ -131,6 +151,10 @@ const te: D = {
   f_maternity: 'ప్రసూతి', test_mode_banner: 'TEST — నిజమైన అత్యవసరం కాదు', practice_done: 'సాధన పూర్తయింది. సర్కిల్‌కు TEST సందేశం వెళ్లింది.',
   your_name: 'మీ పేరు (ఐచ్ఛికం, పలకరింపు కోసం)', due_date: 'అంచనా ప్రసవ తేదీ', birth_date: 'బిడ్డ పుట్టిన తేదీ', date_hint: 'YYYY-MM-DD',
   gn_how: 'ఇది ఎలా పనిచేస్తుంది', gn_s1: 'ముందుగా ఎప్పుడూ మీ సర్కిల్ మరియు 112కు అలర్ట్ వెళ్తుంది.', gn_s2: 'దగ్గరి 3 గార్డియన్లు మీ సుమారు ప్రాంతం (దాదాపు 300 మీ) మాత్రమే చూస్తారు.', gn_s3: 'ఒకరు అంగీకరించి బహిరంగ ప్రదేశంలో కలుస్తారు. నంబర్లు దాచబడతాయి.', gn_avail: 'నేను సహాయానికి సిద్ధం', gn_nearby_n: '1 కిమీలో {n} గార్డియన్లు', gn_resp: 'సాధారణంగా {n} నిమిషాల్లో స్పందన',
+  symptoms: 'లక్షణాలు', sy_bloating: 'కడుపు ఉబ్బరం', sy_headache: 'తలనొప్పి', sy_tired: 'అలసట', sy_backache: 'నడుము నొప్పి', sy_sleep: 'నిద్ర తక్కువ', sy_acne: 'మొటిమలు', sy_cravings: 'తినాలనిపించడం',
+  relief_today: 'ఈరోజు ఉపశమనం', relief_sub: 'మీ లాగ్ నుండి ఎంపిక', relief_start: 'ప్రారంభించు', relief_next: 'తదుపరి దశ', relief_done: 'పూర్తయింది — భేష్!', relief_min: '{n} నిమి', relief_why: 'ఇది ఎందుకు సహాయపడుతుంది', relief_all: 'అన్ని రొటీన్లు',
+  ask_today: 'ఈరోజు గురించి HerSafetyని అడగండి', ask_today_q: 'ఈరోజు నాకు ఇలా ఎందుకు అనిపిస్తోంది, ఏం చేయాలి?', ask_ctx: 'ఈరోజు లాగ్, సైకిల్ రోజు మాత్రమే — పేరు, లొకేషన్ ఎప్పుడూ కాదు.',
+  ga_title: 'దగ్గర్లో ఎవరికో సహాయం కావాలి', ga_sub: '{m} మీ దూరంలో ధృవీకరించిన HerSafety వినియోగదారు SOS నొక్కారు. ఆమె సర్కిల్ మరియు 112 అప్పటికే అలర్ట్ అయ్యాయి.', ga_help: 'నేను సహాయం చేయగలను', ga_notnow: 'ఇప్పుడు కాదు', ga_area: 'ఆమె అంగీకరించే వరకు సుమారు ప్రాంతం మాత్రమే', ga_onway: 'వస్తున్నాను', ga_arrived: 'చేరుకున్నాను', ga_safe: 'ఆమె సురక్షితం', ga_tips: 'బహిరంగ ప్రదేశంలో ఉండండి · ఏదైనా తప్పుగా అనిపిస్తే 112 · భవనంలోకి ఒంటరిగా వెళ్లవద్దు', ga_preview: 'గార్డియన్ అలర్ట్ చూడండి (డెమో)', ga_thanks: 'ధన్యవాదాలు. మీ స్పందన నమోదైంది.',
   hold_3: '3 సెకన్లు నొక్కి పట్టండి', sos_sub: 'సర్కిల్‌కు లైవ్ లొకేషన్‌తో అలర్ట్, తర్వాత 112 తెరుచుకుంటుంది', advanced: 'అడ్వాన్స్‌డ్',
 }
 

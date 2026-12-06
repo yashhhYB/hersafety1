@@ -12,19 +12,19 @@ export function Screen({ children, bg = C.bg }: { children: ReactNode; bg?: stri
 }
 
 export function H1({ children, color = C.berry, style }: { children: ReactNode; color?: string; style?: TextStyle }) {
-  return <Text style={[{ fontFamily: F.display, fontSize: T.h1, color, letterSpacing: -0.5 }, style]}>{children}</Text>
+  return <Text maxFontSizeMultiplier={1.25} style={[{ fontFamily: F.display, fontSize: T.h1, color, letterSpacing: -0.5 }, style]}>{children}</Text>
 }
 export function H2({ children, color = C.berry, style }: { children: ReactNode; color?: string; style?: TextStyle }) {
-  return <Text style={[{ fontFamily: F.display, fontSize: T.h2, color, letterSpacing: -0.3 }, style]}>{children}</Text>
+  return <Text maxFontSizeMultiplier={1.25} style={[{ fontFamily: F.display, fontSize: T.h2, color, letterSpacing: -0.3 }, style]}>{children}</Text>
 }
 export function Body({ children, style, muted }: { children: ReactNode; style?: TextStyle; muted?: boolean }) {
-  return <Text style={[{ fontFamily: F.body, fontSize: T.body, color: muted ? C.muted : C.berry, lineHeight: 22 }, style]}>{children}</Text>
+  return <Text maxFontSizeMultiplier={1.4} style={[{ fontFamily: F.body, fontSize: T.body, color: muted ? C.muted : C.berry, lineHeight: 22 }, style]}>{children}</Text>
 }
 export function Label({ children, style, color = C.berry }: { children: ReactNode; style?: TextStyle; color?: string }) {
-  return <Text style={[{ fontFamily: F.bold, fontSize: T.body, color }, style]}>{children}</Text>
+  return <Text maxFontSizeMultiplier={1.3} style={[{ fontFamily: F.bold, fontSize: T.body, color }, style]}>{children}</Text>
 }
 export function Small({ children, style, color = C.muted }: { children: ReactNode; style?: TextStyle; color?: string }) {
-  return <Text style={[{ fontFamily: F.semi, fontSize: T.small, color }, style]}>{children}</Text>
+  return <Text maxFontSizeMultiplier={1.3} style={[{ fontFamily: F.semi, fontSize: T.small, color }, style]}>{children}</Text>
 }
 
 /** Section heading with an optional "See all" link on the right. */

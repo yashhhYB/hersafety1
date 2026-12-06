@@ -1,6 +1,7 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import { KeyboardAvoidingView, Platform, ScrollView, Text, TextInput, View, Pressable } from 'react-native'
-import { router } from 'expo-router'
+import { router, useLocalSearchParams } from 'expo-router'
+import { todayContext } from '@/lib/todayContext'
 import { ChevronLeft } from 'lucide-react-native'
 import { Screen, H1, Body, Button, Card } from '@/components/ui'
 import { askLive, offlineAnswer, liveAiConfigured, type AiAnswer } from '@/lib/ai'
@@ -17,8 +18,13 @@ export default function Ask() {
   const [q, setQ] = useState('')
   const [busy, setBusy] = useState(false)
   const [a, setA] = useState<AiAnswer | null>(null)
+  const { today } = useLocalSearchParams<{ today?: string }>()
+  const [useToday, setUseToday] = useState(today === '1')
 
-  async function send(text = q) {
+  // Opened from Care → "Ask about today": send the context question straight away.
+  useEffect(() => { if (today === '1') send(t('ask_today_q'), true) }, [today])
+
+  async function send(text = q, withToday = useToday) {
     if (!text.trim()) return
     setQ(text)
     // 1) instant answer from the built-in guide (works offline, < 50 ms)
@@ -27,7 +33,8 @@ export default function Ask() {
     // 2) fuller Adaption answer replaces it when it arrives (usually 10–15 s)
     setBusy(true)
     const profile = await getProfile()
-    const live = await askLive(text, { lifeStage: profile?.lifeStage, lang })
+    const context = withToday ? await todayContext() : undefined
+    const live = await askLive(text, { lifeStage: profile?.lifeStage, lang, context })
     if (live) setA(live)
     setBusy(false)
   }
@@ -44,6 +51,16 @@ export default function Ask() {
               <Body style={{ color: C.muted }}>Private — not stored. Ask in any language.</Body>
             </View>
           </View>
+          <Pressable onPress={() => setUseToday(!useToday)} accessibilityRole="checkbox" accessibilityState={{ checked: useToday }}
+            style={{ flexDirection: 'row', alignItems: 'center', gap: 10, backgroundColor: useToday ? C.lilac : C.white, borderRadius: 16, padding: 12, borderWidth: 1, borderColor: useToday ? C.lilac : C.line }}>
+            <View style={{ width: 22, height: 22, borderRadius: 7, borderWidth: 2, borderColor: C.lilacInk, backgroundColor: useToday ? C.lilacInk : 'transparent', alignItems: 'center', justifyContent: 'center' }}>
+              {useToday && <Text style={{ color: '#fff', fontFamily: F.bold, fontSize: 13 }}>✓</Text>}
+            </View>
+            <View style={{ flex: 1 }}>
+              <Text style={{ fontFamily: F.bold, color: C.lilacInk }}>{t('ask_today')}</Text>
+              <Text style={{ fontFamily: F.body, color: C.lilacInk, fontSize: 12 }}>{t('ask_ctx')}</Text>
+            </View>
+          </Pressable>
           <Text style={{ fontFamily: F.semi, color: C.berry }}>{t('ai_try')}</Text>
 
           <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 8 }}>

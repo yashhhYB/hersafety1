@@ -22,7 +22,7 @@ if not exist .git "%GIT%" init
 "%GIT%" checkout -B main
 "%GIT%" rm -r -q --cached _to_delete >nul 2>nul
 "%GIT%" add -A
-"%GIT%" commit -m "v2 S0+S1a: fresh UI kit, Home v3, raised SOS tab, power-button SOS native module, Expecting mode, maternity filter, 103 tests" -m "Co-Authored-By: Claude Fable 5.1 <noreply@anthropic.com>" -m "Claude-Session: https://claude.ai/code/session_01GjJwfdhvoRz7oVqFFctDf4" || echo (nothing new to commit)
+"%GIT%" commit -m "v2 step 3: relief routines with timers, symptom log, Adaption today-context, guardian alert flow, 7 illustrations, responsive scaling, 110 tests" -m "Co-Authored-By: Claude Fable 5.1 <noreply@anthropic.com>" -m "Claude-Session: https://claude.ai/code/session_01GjJwfdhvoRz7oVqFFctDf4" || echo (nothing new to commit)
 "%GIT%" remote remove origin >nul 2>nul
 "%GIT%" remote add origin %REPO%
 echo.

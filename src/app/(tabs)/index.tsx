@@ -14,6 +14,7 @@ import { getEffectiveCycle, getLogs, saveLog, type DayLog } from '@/lib/logs'
 import { weeksFromDueDate, weeksSinceBirth, trimester } from '@/lib/pregnancy'
 import { call } from '@/lib/sos'
 import { C, F, S, T, TINT } from '@/theme'
+import { useBreakpoint } from '@/lib/responsive'
 
 const tipFor = {
   period: 'Warm compress + gentle stretches ease cramps. Drink water and rest.',
@@ -26,6 +27,7 @@ const WATER_GOAL = 8
 
 export default function Home() {
   const { t } = useLang()
+  const { pad, scale, small } = useBreakpoint()
   const [s, setS] = useState<CycleSettings | null>(null)
   const [profile, setProfile] = useState<Profile | null>(null)
   const [contacts, setContacts] = useState<Contact[]>([])
@@ -64,7 +66,7 @@ export default function Home() {
 
   return (
     <Screen>
-      <ScrollView contentContainerStyle={{ padding: S.xl, gap: S.lg, paddingBottom: 40 }}>
+      <ScrollView contentContainerStyle={{ padding: pad, gap: S.lg, paddingBottom: 40 }}>
         {/* Header */}
         <View style={{ flexDirection: 'row', alignItems: 'center' }}>
           <View style={{ flex: 1, gap: 8 }}>
@@ -74,7 +76,7 @@ export default function Home() {
             </Pressable>
           </View>
           <View>
-            {stage === 'pregnant' || stage === 'postpartum' ? <ExpectingMom size={104} /> : <HeroShield size={104} />}
+            {stage === 'pregnant' || stage === 'postpartum' ? <ExpectingMom size={scale(104)} /> : <HeroShield size={scale(104)} />}
             <Pressable onPress={() => router.push('/settings')} accessibilityLabel={t('settings')} style={{ position: 'absolute', right: -4, top: -4, backgroundColor: C.white, borderRadius: 20, padding: 8 }}>
               <Gear color={C.berry} size={20} />
             </Pressable>
@@ -109,10 +111,10 @@ export default function Home() {
         {/* Cycle ring */}
         {!noCycle && (
           <Card bg={C.coral} style={{ flexDirection: 'row', alignItems: 'center', gap: 16, paddingVertical: 20 }} onPress={() => router.navigate('/care')}>
-            <Ring day={day} len={len} />
+            <Ring day={day} len={len} size={small ? 92 : 112} />
             <View style={{ flex: 1, gap: 4 }}>
               <Small color="rgba(255,255,255,0.85)">{t('cycle_day').toUpperCase()}</Small>
-              <Text style={{ fontFamily: F.display, fontSize: 40, color: '#fff', lineHeight: 44 }}>{day}<Text style={{ fontSize: 18 }}> / {len}</Text></Text>
+              <Text style={{ fontFamily: F.display, fontSize: small ? 32 : 40, color: '#fff', lineHeight: 44 }}>{day}<Text style={{ fontSize: 18 }}> / {len}</Text></Text>
               <Text style={{ fontFamily: F.bold, color: '#fff' }}>{t(`phase_${phase}` as Key)}</Text>
               <Small color="rgba(255,255,255,0.9)">{next === 0 ? t('period_today') : t('period_in', { n: next })}</Small>
             </View>
@@ -195,8 +197,8 @@ export default function Home() {
   )
 }
 
-function Ring({ day, len }: { day: number; len: number }) {
-  const r = 46, w = 10, size = 112
+function Ring({ day, len, size = 112 }: { day: number; len: number; size?: number }) {
+  const r = size / 2 - 10, w = 10
   const circ = 2 * Math.PI * r
   return (
     <View style={{ width: size, height: size, alignItems: 'center', justifyContent: 'center' }}>
@@ -204,7 +206,7 @@ function Ring({ day, len }: { day: number; len: number }) {
         <Circle cx={size / 2} cy={size / 2} r={r} stroke="rgba(255,255,255,0.25)" strokeWidth={w} fill="none" />
         <Circle cx={size / 2} cy={size / 2} r={r} stroke="#fff" strokeWidth={w} fill="none" strokeLinecap="round" strokeDasharray={`${(Math.min(day, len) / len) * circ} ${circ}`} />
       </Svg>
-      <Text style={{ fontFamily: F.display, fontSize: 30, color: '#fff' }}>{Math.round((Math.min(day, len) / len) * 100)}%</Text>
+      <Text style={{ fontFamily: F.display, fontSize: size * 0.27, color: '#fff' }}>{Math.round((Math.min(day, len) / len) * 100)}%</Text>
     </View>
   )
 }

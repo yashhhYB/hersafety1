@@ -2,11 +2,11 @@
 // Real launch (spec 05 / v2 plan C): Supabase guardians/alerts tables, ID check, Expo push, moderation.
 import { useCallback, useState } from 'react'
 import { Pressable, ScrollView, Switch, Text, TextInput, View } from 'react-native'
-import { useFocusEffect } from 'expo-router'
+import { useFocusEffect, router, type Href } from 'expo-router'
 import * as Haptics from 'expo-haptics'
 import { Trash2, Flag, MapPin, ShieldCheck, UserPlus, Phone } from 'lucide-react-native'
 import { Screen, H1, Body, Button, Card, Avatar, SectionTitle, Small, Tag, Label, TintCard, Row } from '@/components/ui'
-import { CircleOfWomen, GuardianBadge } from '@/components/illustrations'
+import { CircleOfWomen, GuardianBadge, GuardianMap } from '@/components/illustrations'
 import { getContacts, saveContacts, getProfile, type Contact } from '@/lib/storage'
 import { call } from '@/lib/sos'
 import { useLang } from '@/lib/i18n'
@@ -107,6 +107,12 @@ export default function Guardians() {
                 <Text style={{ fontFamily: F.semi, color: C.lilacInk, flex: 1 }}>{t('gn_avail')}</Text>
                 <Switch value={avail} onValueChange={setAvail} trackColor={{ true: C.lilacInk, false: C.line }} thumbColor={C.white} />
               </View>
+              {avail && (
+                <Pressable onPress={() => router.push('/guardian-alert' as Href)} style={{ flexDirection: 'row', alignItems: 'center', gap: 10 }}>
+                  <GuardianMap size={44} />
+                  <Text style={{ fontFamily: F.bold, color: C.lilacInk, flex: 1 }}>{t('ga_preview')}</Text>
+                </Pressable>
+              )}
             </TintCard>
 
             <Card style={{ gap: 6 }}>

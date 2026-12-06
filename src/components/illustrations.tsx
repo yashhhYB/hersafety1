@@ -182,3 +182,131 @@ export function GuardianBadge({ size = 64 }: P) {
     </Svg>
   )
 }
+
+/** Child's pose — relief routines (stretch). */
+export function StretchPose({ size = 140 }: P) {
+  return (
+    <Svg width={size} height={size} viewBox="0 0 200 200">
+      <Circle cx="100" cy="100" r="92" fill={C.coralSoft} />
+      <Rect x="30" y="140" width="140" height="10" rx="5" fill={C.coral} opacity={0.35} />
+      <Path d="M58 136 C60 112 78 100 104 100 C130 100 146 112 148 136 Z" fill={C.coral} />
+      <Ellipse cx="146" cy="128" rx="18" ry="14" fill={skin2} />
+      <Path d="M126 122 C130 104 148 100 158 112 C162 120 156 128 148 126 Z" fill={hair} />
+      <Path d="M64 136 L36 128 C32 126 32 120 38 120 L66 126 Z" fill={skin2} />
+      <Path d="M70 136 L44 136 C40 136 40 130 44 130 L72 130 Z" fill={skin2} />
+      <Circle cx="150" cy="128" r="2.2" fill={C.berry} />
+      <Path d="M144 134 Q149 137 154 134" stroke={C.berry} strokeWidth="2.2" fill="none" strokeLinecap="round" />
+      <Circle cx="58" cy="60" r="5" fill={C.coral} opacity={0.5} />
+      <Circle cx="150" cy="52" r="4" fill={C.lilacInk} opacity={0.4} />
+    </Svg>
+  )
+}
+
+/** Meditating with breathing rings — mood / breathing routines. */
+export function BreatheCalm({ size = 140 }: P) {
+  return (
+    <Svg width={size} height={size} viewBox="0 0 200 200">
+      <Circle cx="100" cy="100" r="92" fill={C.sky} />
+      <Circle cx="100" cy="96" r="70" stroke={C.skyInk} strokeWidth="2" fill="none" opacity={0.25} />
+      <Circle cx="100" cy="96" r="56" stroke={C.skyInk} strokeWidth="2" fill="none" opacity={0.4} />
+      <Path d="M56 150 C58 128 70 122 82 122 L118 122 C130 122 142 128 144 150 Z" fill={C.skyInk} />
+      <Path d="M48 150 C60 136 76 134 100 136 C124 134 140 136 152 150 Z" fill="#2D7BD1" />
+      <Rect x="92" y="98" width="16" height="22" rx="6" fill={skin2} />
+      <Path d="M72 82 C70 50 88 36 100 36 C118 36 130 50 128 82 C128 104 124 112 128 122 C116 116 112 108 112 108 L88 108 C88 108 84 116 72 122 C76 112 72 104 72 82 Z" fill={hair} />
+      <Ellipse cx="100" cy="78" rx="22" ry="26" fill={skin2} />
+      <Path d="M78 70 C84 52 118 50 122 70 C110 62 92 62 78 70 Z" fill={hair} />
+      <Path d="M90 80 Q93 78 96 80 M104 80 Q107 78 110 80" stroke={C.berry} strokeWidth="2.4" fill="none" strokeLinecap="round" />
+      <Path d="M93 92 Q100 97 107 92" stroke={C.berry} strokeWidth="2.6" fill="none" strokeLinecap="round" />
+      <Circle cx="62" cy="128" r="9" fill={skin2} />
+      <Circle cx="138" cy="128" r="9" fill={skin2} />
+    </Svg>
+  )
+}
+
+/** Walking in daylight — walk routines. */
+export function WalkSun({ size = 140 }: P) {
+  return (
+    <Svg width={size} height={size} viewBox="0 0 200 200">
+      <Circle cx="100" cy="100" r="92" fill={C.butter} />
+      <Circle cx="146" cy="56" r="20" fill="#FFC95C" />
+      <Path d="M20 160 Q100 140 180 160" stroke={C.butterInk} strokeWidth="4" fill="none" opacity={0.4} />
+      <Path d="M90 92 C86 108 86 118 90 134 L84 160 L94 160 L100 136 L108 160 L118 160 L112 130 C116 116 116 104 112 92 Z" fill={C.butterInk} />
+      <Rect x="94" y="72" width="14" height="22" rx="6" fill={skin2} />
+      <Circle cx="101" cy="60" r="18" fill={skin2} />
+      <Path d="M83 58 C84 40 96 34 102 34 C116 34 122 46 120 62 C118 70 114 74 116 82 C108 76 106 72 106 72 L96 72 C96 72 94 78 86 82 C88 74 84 68 83 58 Z" fill={hair} />
+      <Path d="M86 100 L70 118 M114 100 L132 110" stroke={skin2} strokeWidth="9" strokeLinecap="round" />
+      <Circle cx="98" cy="60" r="2" fill={C.berry} /><Circle cx="106" cy="60" r="2" fill={C.berry} />
+      <Path d="M97 67 Q102 71 107 67" stroke={C.berry} strokeWidth="2" fill="none" strokeLinecap="round" />
+      <Path d="M40 120 l6 -10 l6 10 M150 128 l5 -9 l5 9" stroke={C.mintInk} strokeWidth="3" fill="none" strokeLinecap="round" />
+    </Svg>
+  )
+}
+
+/** Hot-water bag + cup — heat routine. */
+export function HeatComfort({ size = 140 }: P) {
+  return (
+    <Svg width={size} height={size} viewBox="0 0 200 200">
+      <Circle cx="100" cy="100" r="92" fill={C.peach} />
+      <Rect x="48" y="78" width="84" height="70" rx="26" fill={C.coral} />
+      <Rect x="78" y="62" width="24" height="20" rx="6" fill={C.coralDark} />
+      <Rect x="74" y="56" width="32" height="10" rx="5" fill={C.coralDark} />
+      <Path d="M62 106 Q90 96 118 106" stroke="#fff" strokeWidth="4" fill="none" opacity={0.6} strokeLinecap="round" />
+      <Path d="M138 110 h28 v26 a14 14 0 0 1 -28 0 Z" fill="#fff" />
+      <Path d="M166 116 a9 9 0 0 1 0 18" stroke="#fff" strokeWidth="4" fill="none" />
+      <Path d="M146 100 q4 -6 0 -12 M156 100 q4 -6 0 -12" stroke={C.peachInk} strokeWidth="2.5" fill="none" strokeLinecap="round" opacity={0.7} />
+    </Svg>
+  )
+}
+
+/** Strength — squat with confident pose. */
+export function StrengthPose({ size = 140 }: P) {
+  return (
+    <Svg width={size} height={size} viewBox="0 0 200 200">
+      <Circle cx="100" cy="100" r="92" fill={C.mint} />
+      <Rect x="40" y="156" width="120" height="8" rx="4" fill={C.mintInk} opacity={0.3} />
+      <Path d="M86 90 C80 104 80 116 86 128 L70 150 L80 156 L98 134 L102 134 L120 156 L130 150 L114 128 C120 116 120 104 114 90 Z" fill={C.mintInk} />
+      <Rect x="93" y="70" width="14" height="22" rx="6" fill={skin2} />
+      <Circle cx="100" cy="58" r="18" fill={skin2} />
+      <Path d="M82 56 C83 38 95 32 101 32 C115 32 121 44 119 60 C118 66 112 70 116 80 C108 74 106 70 106 70 L94 70 C94 70 92 76 84 80 C88 70 82 66 82 56 Z" fill={hair} />
+      <Path d="M86 96 L60 80 M114 96 L140 80" stroke={skin2} strokeWidth="9" strokeLinecap="round" />
+      <Rect x="48" y="70" width="18" height="18" rx="4" fill={C.berry} /><Rect x="134" y="70" width="18" height="18" rx="4" fill={C.berry} />
+      <Circle cx="97" cy="58" r="2" fill={C.berry} /><Circle cx="105" cy="58" r="2" fill={C.berry} />
+      <Path d="M96 65 Q101 69 106 65" stroke={C.berry} strokeWidth="2" fill="none" strokeLinecap="round" />
+    </Svg>
+  )
+}
+
+/** Guardian alert: map with an approximate-area circle, a pin and a shield. */
+export function GuardianMap({ size = 160 }: P) {
+  return (
+    <Svg width={size} height={size} viewBox="0 0 200 200">
+      <Rect x="14" y="14" width="172" height="172" rx="28" fill={C.lilac} />
+      <Path d="M14 70 H186 M14 126 H186 M70 14 V186 M126 14 V186" stroke="#fff" strokeWidth="10" />
+      <Path d="M40 40 L92 92 M130 150 L170 170" stroke="#fff" strokeWidth="6" strokeLinecap="round" />
+      <Circle cx="100" cy="100" r="40" fill={C.coral} opacity={0.18} />
+      <Circle cx="100" cy="100" r="40" stroke={C.coral} strokeWidth="2" strokeDasharray="6 5" fill="none" />
+      <Path d="M100 76 C89 76 82 84 82 94 C82 108 100 124 100 124 C100 124 118 108 118 94 C118 84 111 76 100 76 Z" fill={C.coral} />
+      <Circle cx="100" cy="94" r="6" fill="#fff" />
+      <G transform="translate(132 40)">
+        <Path d="M20 2 L36 8 V22 C36 32 28 39 20 42 C12 39 4 32 4 22 V8 Z" fill={C.lilacInk} />
+        <Path d="M12 22 l6 6 l10 -11" stroke="#fff" strokeWidth="4" fill="none" strokeLinecap="round" strokeLinejoin="round" />
+      </G>
+      <Circle cx="44" cy="150" r="12" fill={C.mintInk} />
+      <Circle cx="44" cy="150" r="5" fill="#fff" />
+    </Svg>
+  )
+}
+
+/** Two hands meeting — guardian response / community. */
+export function HelpingHands({ size = 140 }: P) {
+  return (
+    <Svg width={size} height={size} viewBox="0 0 200 200">
+      <Circle cx="100" cy="100" r="92" fill={C.mint} />
+      <Path d="M24 120 C40 100 70 96 92 108 L104 116 C110 120 108 130 100 130 L72 126" fill={skin2} />
+      <Path d="M176 84 C160 100 132 104 110 96 L98 90 C92 86 94 76 102 76 L130 80" fill={skin} />
+      <Path d="M92 108 L130 80" stroke={skin2} strokeWidth="14" strokeLinecap="round" />
+      <Path d="M140 130 C136 122 124 126 128 136 L140 148 L152 136 C156 126 144 122 140 130 Z" fill={C.coral} />
+      <Circle cx="52" cy="60" r="4" fill={C.mintInk} opacity={0.5} /><Circle cx="156" cy="160" r="4" fill={C.mintInk} opacity={0.5} />
+    </Svg>
+  )
+}

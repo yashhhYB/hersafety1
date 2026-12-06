@@ -54,6 +54,8 @@ export async function handler(req: Request): Promise<Response> {
   const body = await req.json().catch(() => ({}))
   const question = String(body.question ?? '').slice(0, 800)
   const lifeStage = String(body.lifeStage ?? '').slice(0, 40)
+  // Optional anonymous "today" context from the app (cycle day/phase, today's log). Never identity or location.
+  const context = String(body.context ?? '').slice(0, 600).replace(/[\r\n]+/g, ' ')
   const replyIn = detectLanguage(question, String(body.lang ?? '').slice(0, 5))
   if (!question.trim()) return json({ error: 'Empty question' }, 400)
 
@@ -65,7 +67,7 @@ export async function handler(req: Request): Promise<Response> {
         body: JSON.stringify({
           model: attempt.model,
           instructions: INSTRUCTIONS,
-          input: `Life stage: ${lifeStage || 'not given'}\nAnswer ONLY in ${replyIn}.\nQuestion: ${question}`,
+          input: `Life stage: ${lifeStage || 'not given'}\n${context ? `Today (from her own log, use it to personalise): ${context}\n` : ''}Answer ONLY in ${replyIn}.\nQuestion: ${question}`,
           store: false,
           ...(attempt.tools ? { tools: attempt.tools, tool_choice: 'auto', max_tool_calls: 1 } : {}),
         }),
