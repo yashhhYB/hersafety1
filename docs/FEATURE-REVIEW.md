@@ -26,7 +26,12 @@ Evidence comes from:
   - **Location is capped at 6 s.** A fresh GPS fix is used if it's quick; otherwise the last known position, with a notice that live sharing will update it. Before, an indoor fix could delay the SOS by 20–30 s.
   - **Loud alarm:** a spoken "Help! Call the police!" on repeat, in her language, with strong vibration.
   - The shake detector can no longer crash on devices without a motion sensor.
-- **Limits:** Android and iOS don't let an app send SMS silently, so she still presses Send. Volume follows her media volume.
+  - **Delivery status (sprint S1b, 6 Dec 2026).** One SOS is now a small state machine (`src/lib/sosState.ts`: idle → locating → alerting → delivered / partial / failed → ended; 12 tests, 3 of them properties). The SOS screen lists each contact as waiting, press Send, sent or not sent, with *Resend to …* per person, *I sent it*, and a checklist: circle messaged, 112 called, live link shared.
+  - **Silent SOS** now does what the setting says: no haptics, no countdown screen, no loud-alarm button, and the power-button trigger neither vibrates nor makes a sound.
+  - **More ways to start it (Android, installed app):** a Quick Settings tile and an SOS button on the always-on notification, next to power button ×2. Each opens the same 3-second countdown.
+  - **Practice SOS never dials 112.** The button ticks the checklist and says so.
+  - Starting practice (or any trigger) a second time in one session now works; before, the second run was ignored.
+- **Limits:** Android and iOS don't let an app send SMS silently, so she still presses Send. For the same reason "sent" means the message left through her SMS app — the app cannot see delivery reports and never asks for SMS permissions. The tile, the notification button and the native Silent SOS path are type-checked but not yet run on a phone. Volume follows her media volume.
 - **Next:**
   - Background audio recording as evidence (needs a microphone permission and an APK build).
   - Repeat the SMS with an updated location every 5 minutes.
@@ -113,6 +118,7 @@ Evidence comes from:
 - **What it shows:**
   - The full flow: request, approximate area, accept or decline, then exact location and 112.
   - Misuse reporting, and hidden for teens.
+- **Circle invites (S2-lite, 6 Dec 2026):** *Tell them* on each contact opens the share sheet with a short invite in her language plus the privacy page; *What they receive* shows the real SOS text with sample coordinates, marked EXAMPLE. No backend: nothing is sent by the app itself, and there are no acknowledgements yet.
 - **Honest limit:** the guardians are sample people. A real launch needs DigiLocker ID checks, moderation and push alerts.
 
 ## 10. Fake call, helplines, Learn, reminders, 6 languages

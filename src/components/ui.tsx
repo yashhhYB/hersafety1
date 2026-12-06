@@ -59,7 +59,7 @@ export function Button({ label, variant = 'primary', style, icon: Icon, small, .
       }, style]}
       {...rest}>
       {Icon ? <Icon color={fgFor[variant]} size={18} /> : null}
-      <Text style={{ fontFamily: F.bold, fontSize: small ? 14 : 16, color: fgFor[variant] }}>{label}</Text>
+      <Text style={{ fontFamily: F.bold, fontSize: small ? 14 : 16, color: fgFor[variant], textAlign: 'center', flexShrink: 1 }}>{label}</Text>
     </Pressable>
   )
 }

@@ -64,15 +64,15 @@ export default function Sos() {
       {n === null ? (
         <ScrollView contentContainerStyle={{ padding: 24, gap: 20, alignItems: 'center', paddingBottom: 40 }}>
           {isTest && <Tag label={t('test_mode_banner')} tint="butter" />}
-          <Text style={{ fontFamily: F.display, fontSize: T.h1, color: '#fff', textAlign: 'center', marginTop: 8 }}>{t('hold_sos')}</Text>
-          <Body style={{ color: '#fff', opacity: 0.75, textAlign: 'center', marginTop: -8 }}>{t('sos_sub')}</Body>
+          <Text style={{ fontFamily: F.display, fontSize: T.h1, color: C.white, textAlign: 'center', marginTop: 8 }}>{t('hold_sos')}</Text>
+          <Body style={{ color: C.white, opacity: 0.75, textAlign: 'center', marginTop: -8 }}>{t('sos_sub')}</Body>
           <BigButton onHold={begin} label={t('hold_sos')} />
           <Small color="rgba(255,255,255,0.7)">{t('hold_3')}</Small>
 
           <View style={{ alignSelf: 'stretch', backgroundColor: 'rgba(255,255,255,0.08)', borderRadius: 24, padding: 6, marginTop: 8 }}>
             <Pressable onPress={() => router.push('/sos-triggers' as Href)} style={{ flexDirection: 'row', alignItems: 'center', padding: 12, gap: 8 }}>
-              <Text style={{ fontFamily: F.bold, color: '#fff', fontSize: T.body, flex: 1 }}>{t('sos_ways')}</Text>
-              <ChevronRight color="#fff" size={18} />
+              <Text style={{ fontFamily: F.bold, color: C.white, fontSize: T.body, flex: 1 }}>{t('sos_ways')}</Text>
+              <ChevronRight color={C.white} size={18} />
             </Pressable>
             <TriggerRow Icon={Power} label={t('trig_power')} on={prefs.power} onLabel={t('on')} offLabel={t('off')} onPress={() => router.push('/sos-triggers' as Href)} />
             <TriggerRow Icon={Smartphone} label={t('trig_phone')} hint={t('trig_phone_sub')} onPress={() => router.push('/sos-triggers' as Href)} />
@@ -87,8 +87,8 @@ export default function Sos() {
         <View style={{ flex: 1, alignItems: 'center', justifyContent: 'center', padding: 24, gap: 24 }}>
           {isTest && <Tag label={t('test_mode_banner')} tint="butter" />}
           <Small color="rgba(255,255,255,0.7)">{t(SOURCE_KEY[source])}</Small>
-          <Body style={{ color: '#fff' }}>{t('alerting_in')}</Body>
-          <Text style={{ fontFamily: F.display, fontSize: 150, color: '#fff', lineHeight: 160 }}>{n}</Text>
+          <Body style={{ color: C.white }}>{t('alerting_in')}</Body>
+          <Text style={{ fontFamily: F.display, fontSize: 150, color: C.white, lineHeight: 160 }}>{n}</Text>
           <Button label={t('cancel_ok')} variant="white" style={{ alignSelf: 'stretch', paddingVertical: 20 }} onPress={cancel} />
         </View>
       )}
@@ -122,7 +122,7 @@ function BigButton({ onHold, label }: { onHold: () => void; label: string }) {
           width: d, height: d, borderRadius: d / 2, backgroundColor: C.coral, alignItems: 'center', justifyContent: 'center',
           borderWidth: 14, borderColor: pressed ? 'rgba(255,255,255,0.55)' : 'rgba(255,255,255,0.18)', transform: [{ scale: pressed ? 0.96 : 1 }],
         })}>
-        <Text style={{ fontFamily: F.display, fontSize: Math.round(d * 0.24), color: '#fff', letterSpacing: 1 }}>SOS</Text>
+        <Text style={{ fontFamily: F.display, fontSize: Math.round(d * 0.24), color: C.white, letterSpacing: 1 }}>SOS</Text>
       </Pressable>
     </View>
   )
@@ -134,15 +134,15 @@ function TriggerRow({ Icon, label, hint, on, onLabel, offLabel, onPress }: {
   return (
     <Pressable onPress={onPress} style={{ flexDirection: 'row', alignItems: 'center', gap: 12, paddingHorizontal: 12, paddingVertical: 10 }}>
       <View style={{ width: 36, height: 36, borderRadius: 12, backgroundColor: 'rgba(255,255,255,0.12)', alignItems: 'center', justifyContent: 'center' }}>
-        <Icon color="#fff" size={18} />
+        <Icon color={C.white} size={18} />
       </View>
       <View style={{ flex: 1 }}>
-        <Text style={{ fontFamily: F.semi, color: '#fff', fontSize: 14 }}>{label}</Text>
-        {hint ? <Text style={{ fontFamily: F.body, color: 'rgba(255,255,255,0.6)', fontSize: 12 }}>{hint}</Text> : null}
+        <Text style={{ fontFamily: F.semi, color: C.white, fontSize: T.body }}>{label}</Text>
+        {hint ? <Text style={{ fontFamily: F.body, color: 'rgba(255,255,255,0.6)', fontSize: T.small }}>{hint}</Text> : null}
       </View>
       {on !== undefined ? (
         <View style={{ backgroundColor: on ? C.mint : 'rgba(255,255,255,0.15)', borderRadius: 999, paddingHorizontal: 10, paddingVertical: 4 }}>
-          <Text style={{ fontFamily: F.bold, fontSize: 11, color: on ? C.mintInk : '#fff' }}>{on ? onLabel : offLabel}</Text>
+          <Text style={{ fontFamily: F.bold, fontSize: T.tiny, color: on ? C.mintInk : C.white }}>{on ? onLabel : offLabel}</Text>
         </View>
       ) : null}
     </Pressable>

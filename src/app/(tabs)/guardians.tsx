@@ -157,7 +157,7 @@ export default function Guardians() {
                   </View>
                   <Small>~{d.km} km · helped {d.helped}×</Small>
                 </View>
-                <Pressable onPress={() => setReported(d.name)} accessibilityLabel={t('gn_report')} style={{ padding: 6 }}>
+                <Pressable onPress={() => setReported(d.name)} accessibilityRole="button" accessibilityLabel={t('gn_report')} style={iconBtn}>
                   <Flag color={reported === d.name ? C.coral : C.muted} size={18} />
                 </Pressable>
               </Card>

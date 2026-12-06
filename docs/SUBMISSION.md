@@ -94,7 +94,7 @@ Deadline on Devpost: 26 Dec 2026, 3:30 AM IST. Sponsors: Adaption, DevSwarm.
 | Criterion | Where it shows in HerSafety |
 |---|---|
 | Innovation & creativity (30) | Power-button ×2 SOS that works on a locked phone (native screen-off/on detector), time-of-day safe routing on free OSM data, Guardian Network of verified women, period care + safety in one app for Indian women in 6 languages |
-| Technical execution (30) | Expo SDK 58 + native Kotlin module + config plugin; Supabase (RLS, RPCs, Edge Functions); Adaption stack + indexed 500-row dataset with file_search grounding; 110 unit tests incl. property tests; Kiro specs 01–11 |
+| Technical execution (30) | Expo SDK 58 + native Kotlin module + config plugin; Supabase (RLS, RPCs, Edge Functions); Adaption stack + indexed 500-row dataset with file_search grounding; 130 unit tests incl. property tests; Kiro specs 01–11 |
 | Design & UX (20) | Design v3 implemented: token system, raised SOS tab, Home v3, relief routines with timers, illustrations, small-phone scaling, font-scale caps, 44-px targets |
-| Presentation & impact (20) | Installable APK, live demo pages on Vercel, privacy policy, Play-ready config; demo video script in docs/ |
+| Presentation & impact (20) | Installable APK, live demo pages on Vercel, privacy policy, Play-ready config; demo video script in `docs/DEMO-SCRIPT.md` |
 | AI integration & responsible use | Ask HerSafety: Adaption Responses API via `stack/hersafety-guide` with hybrid file_search over checked Indian content; `store:false`, no memory; anonymous "today" context (cycle day, log) only; Indian helplines enforced in the system prompt; offline fallback answers; rate-limited |

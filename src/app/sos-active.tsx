@@ -103,14 +103,18 @@ export default function SosActive() {
   }
 
   const located = s.fix !== null
-  const overlay = { backgroundColor: 'rgba(255,255,255,0.12)', borderWidth: 1, borderColor: 'rgba(255,255,255,0.3)' } as const
+  // Tamil / Telugu titles are one very long word: step the size down so it never breaks mid-word.
+  const title = t('help_alerted')
+  const longestWord = Math.max(...title.split(/\s+/).map((w) => w.length))
+  const titleSize = longestWord > 14 ? T.h2 : small || longestWord > 9 ? T.h1 : T.hero
+  const overlay = { backgroundColor: C.berrySoft } as const // lighter berry on the berry screen — theme tokens only
 
   return (
     <Screen bg={C.berry}>
       <ScrollView contentContainerStyle={{ padding: pad, paddingTop: S.xl, paddingBottom: 40, gap: S.lg }}>
         {isTest && <Tag label={t('test_mode_banner')} tint="butter" />}
         {silent && <Tag label={t('sx_silent')} tint="lilac" />}
-        <Text accessibilityRole="header" maxFontSizeMultiplier={1.25} style={{ fontFamily: F.display, fontSize: small ? T.h1 : T.hero, color: C.white }}>{t('help_alerted')}</Text>
+        <Text accessibilityRole="header" maxFontSizeMultiplier={1.25} style={{ fontFamily: F.display, fontSize: titleSize, color: C.white }}>{title}</Text>
         <Body style={{ color: C.white, opacity: 0.9 }}>{t(statusKey(s))}</Body>
         {s.liveLink && (
           <View style={{ flexDirection: 'row', alignItems: 'center', gap: S.sm, borderRadius: R.pill, paddingHorizontal: 14, paddingVertical: S.sm, alignSelf: 'flex-start', ...overlay }}>
@@ -131,15 +135,14 @@ export default function SosActive() {
               <Row
                 left={<Avatar name={r.name || '+'} tint={AVATAR_TINTS[i % AVATAR_TINTS.length]} />}
                 title={r.kind === 'share' ? t('sx_share_row') : r.name || r.phone}
-                sub={r.kind === 'sms' && r.name ? r.phone : undefined}
                 right={<View><Tag label={t(STATUS_KEY[r.status])} tint={STATUS_TINT[r.status]} /></View>}
               />
               {r.status !== 'queued' && (
                 <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: S.sm, paddingBottom: S.sm }}>
                   {r.status === 'opened' && (
-                    <Button small variant="soft" icon={Check} label={t('sx_mark_sent')} style={{ flexGrow: 1 }} onPress={() => dispatch({ type: 'sent', ids: [r.id] })} />
+                    <Button small variant="soft" icon={Check} label={t('sx_mark_sent')} style={{ flexGrow: 1, maxWidth: '100%' }} onPress={() => dispatch({ type: 'sent', ids: [r.id] })} />
                   )}
-                  <Button small variant="white" icon={RotateCw} disabled={busy} style={{ flexGrow: 1, opacity: busy ? 0.5 : 1 }}
+                  <Button small variant="white" icon={RotateCw} disabled={busy} style={{ flexGrow: 1, maxWidth: '100%', opacity: busy ? 0.5 : 1 }}
                     label={r.kind === 'share' ? t('sx_share_again') : t('sx_resend', { name: r.name || r.phone })} onPress={() => resend(r)} />
                 </View>
               )}

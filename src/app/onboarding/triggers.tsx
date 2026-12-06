@@ -33,7 +33,7 @@ export default function Triggers() {
         <Row Icon={Hand} tint="coral" title={t('hold_sos')} sub={t('hold_3')} />
         <Divider />
         <Row Icon={Power} tint="lilac" title={t('trig_power')} sub={t('trig_power_sub')} right={power ? <View><Tag label={t('on')} tint="mint" /></View> : undefined} />
-        {!native ? <Tag label={t('trig_dev_only')} tint="butter" /> : !power ? <Button small variant="soft" label={t('set_up')} onPress={turnOnPower} style={{ marginBottom: S.sm }} /> : null}
+        {!native ? <View style={{ marginBottom: S.sm }}><Tag label={t('trig_dev_only')} tint="butter" /></View> : !power ? <Button small variant="soft" label={t('set_up')} onPress={turnOnPower} style={{ marginBottom: S.sm }} /> : null}
         <Divider />
         <Row Icon={Smartphone} tint="mint" title={t('trig_phone')} sub={t('trig_phone_sub')} />
       </Card>

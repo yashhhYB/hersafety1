@@ -65,7 +65,7 @@ export default function SosTriggers() {
           <Row Icon={LayoutGrid} tint="sky" title={t('tile_title')} sub={t('tile_sub')} />
           {!native && <Tag label={t('trig_dev_only')} tint="butter" />}
           <View style={{ backgroundColor: C.sky, borderRadius: 16, padding: 12 }}>
-            <Label color={C.skyInk} style={{ fontSize: T.small }}>{t('tile_how')}</Label>
+            <Label color={C.skyInk}>{t('tile_how')}</Label>
           </View>
           <Small>{t('tile_notif')}</Small>
         </Card>

@@ -27,3 +27,21 @@ S1b delivery pipeline (push + server SMS + recipient status), S2 Circle invites/
 - **7 new illustrations**: StretchPose, BreatheCalm, WalkSun, HeatComfort, StrengthPose, GuardianMap, HelpingHands (plus PowerPress, ExpectingMom, GuardianBadge from step 2).
 - **Responsiveness**: `useBreakpoint()` (small < 360 px, large ≥ 600 px, clamped `scale()`); Home ring/illustrations, SOS button and Care scale with screen width; all text primitives cap font scaling so large system fonts don't break layouts; padding tightens on small phones.
 - 110 unit tests, tsc clean. Cursor CLI installed on the PC (`13-INSTALL-CURSOR-CLI.bat`); run `14-CURSOR-LOGIN.bat` once to sign in.
+
+# Step 4 (6 Dec, night) — S1b + S2-lite + submission polish
+
+- **SOS delivery state machine** — `src/lib/sosState.ts`, a pure reducer for one SOS: idle → locating → alerting → delivered | partial | failed → ended, with each recipient queued / opened / sent / failed. "Sent" is set when she comes back from the SMS composer or taps *I sent it*; the app cannot read delivery reports. 12 tests, including: once ended, always ended.
+- **SOS Active screen** — recipient list with live status chips, *Resend to …* per contact, and a checklist card (circle messaged · 112 called · live link shared), all driven by the reducer. Practice runs keep the TEST banner and never dial 112.
+- **Silent SOS** — no haptics, no countdown, no alarm button; the native power-button trigger skips its vibration and uses a soundless alert channel. Trigger settings now apply without restarting the app.
+- **Quick Settings tile + notification action** (native, `modules/sos-gesture`) — `SosTileService` opens `hersafety://sos?auto=1&src=tile`; the always-on notification has an *SOS* button (`src=notification`). The triggers screen explains how to add the tile. No new permission.
+- **Circle invites** — *Tell them* (share sheet, 6 languages, privacy link) and a *What they receive* example on the Circle tab.
+- **Onboarding** — new step *How you'll start SOS* after the circle step (6 steps now).
+- **Docs** — `docs/DEMO-SCRIPT.md` (3-minute script mapped to the judging criteria); README features and run sections.
+- **Fix** — `dueDateFromLmp` returned the day before in India (UTC+5:30); the test only passed on a UTC machine.
+- 130 unit tests, tsc clean, `expo config --type prebuild` OK. New screens checked at 360 × 640 in all 6 languages on the web build (no overflow, no errors).
+
+## Not verified on a phone yet
+The tile, the notification *SOS* button and native Silent SOS were type-checked against the Android 35 SDK but not run on a device — build the APK (`8-BUILD-APK.bat`) and try: add the tile, tap it locked and unlocked, tap *SOS* on the notification, and repeat with Silent SOS on.
+
+## Next
+S1b remainder: push → server SMS pipeline, widget, duress PIN, audio note. S2: roles, acknowledgements from contacts, guardian dispatch.
