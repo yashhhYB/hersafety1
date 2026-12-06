@@ -55,6 +55,13 @@
 expo, react-native, typescript, supabase, postgresql, adaption, openstreetmap, maplibre, leaflet, overpass-api, kiro, fast-check, vitest, deno, figma
 
 ---
+## Links for the submission form
+- **GitHub (public, MIT, `/.kiro` inside):** https://github.com/yashhhYB/hersafety1
+- **Android APK (EAS build page → Install / Download):** https://expo.dev/accounts/yashhhyb/projects/hersafety/builds/6e78852d-18bb-4767-b4c3-2b6fa2fe6032
+- **Family live page (demo):** https://hersafety-pages.vercel.app/live/
+- **Privacy policy:** https://hersafety-pages.vercel.app/privacy
+- **Backend:** Supabase project in Mumbai (`ask` edge function → Adaption AI; live-share RPCs). Live test: `docs/BACKEND-LIVE-TEST.md`.
+
 ## Kiroween notes
 - The `/.kiro` folder is in the repo: specs, steering, hooks and MCP settings.
 - License: MIT, in the repo root.

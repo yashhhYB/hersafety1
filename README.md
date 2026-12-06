@@ -75,3 +75,6 @@ See `docs/FEATURE-REVIEW.md` for how each feature works, how well it performs, i
 
 ## License
 MIT
+## v2 plan
+Full upgrade plan: `docs/UPGRADE-PLAN-v2.md` · Cursor rules: `.cursor/rules/hersafety.mdc` · sprint prompts: `prompts/CURSOR-SPRINTS.md` · design notes: `docs/DESIGN-V3-NOTES.md`.
+

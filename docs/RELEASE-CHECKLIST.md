@@ -24,8 +24,8 @@ Until a page URL is set, SOS/SafeWalk SMS fall back to a plain Google Maps link,
 - `.env` on the PC holds the same public values + the private keys; never committed.
 
 ## Build 🧑‍💻
-- APK (for Devpost / testers): `8-BUILD-APK.bat` → log in to expo.dev once → link appears in ~15 min. Put the link in the Devpost submission.
-- Play Store bundle: `9-BUILD-PLAYSTORE.bat` → `.aab`. EAS generates and stores the upload keystore.
+- APK (for Devpost / testers): `8-BUILD-APK.bat` — hands-free (reads `EXPO_TOKEN` from `.env`). First build queued 4 Dec 2026: https://expo.dev/accounts/yashhhyb/projects/hersafety/builds/6e78852d-18bb-4767-b4c3-2b6fa2fe6032 (free-tier queue can take 30–90 min).
+- Play Store bundle: `9-BUILD-PLAYSTORE.bat` → `.aab`, also hands-free. The upload keystore was generated and is stored by EAS (project `@yashhhyb/hersafety`).
 
 ## Play Console 🧑‍💻
 1. Create app → Category: Health & Fitness (or Lifestyle) → Free.
