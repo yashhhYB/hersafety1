@@ -27,6 +27,9 @@ import androidx.core.content.ContextCompat
  * transitions with the same rules as src/lib/powerTrigger.ts (window 1.6 s, bounce filter 120 ms,
  * cool-down 15 s). When it fires we post a full-screen, high-priority notification that opens the
  * app's SOS countdown (hersafety://sos?auto=1&src=power) and also broadcast to JS if the app is alive.
+ *
+ * The always-on notification carries an "SOS" action (hersafety://sos?auto=1&src=notification).
+ * Silent SOS (Prefs.isSilent): no vibration, and the alert goes out on a channel without sound.
  */
 class SosGestureService : Service() {
 
@@ -34,6 +37,7 @@ class SosGestureService : Service() {
     const val ACTION_TRIGGERED = "app.hersafety.SOS_TRIGGERED"
     private const val CH_WATCH = "sos_watch"
     private const val CH_ALERT = "sos_alert"
+    private const val CH_ALERT_SILENT = "sos_alert_silent"
     private const val ID_WATCH = 4101
     private const val ID_ALERT = 4102
     private const val WINDOW_MS = 1600L
@@ -106,7 +110,8 @@ class SosGestureService : Service() {
   }
 
   private fun trigger() {
-    vibrate()
+    val silent = Prefs.isSilent(this)
+    if (!silent) vibrate()
     // 1) Tell the app if it is alive (JS listener in src/lib/useSosTriggers.ts).
     sendBroadcast(Intent(ACTION_TRIGGERED).setPackage(packageName))
     // 2) Open the SOS countdown screen. A full-screen intent is the only route Android allows
@@ -117,7 +122,7 @@ class SosGestureService : Service() {
     }
     val flags = PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE
     val pi = PendingIntent.getActivity(this, 1, open, flags)
-    val n = NotificationCompat.Builder(this, CH_ALERT)
+    val n = NotificationCompat.Builder(this, if (silent) CH_ALERT_SILENT else CH_ALERT)
       .setSmallIcon(android.R.drawable.ic_dialog_alert)
       .setContentTitle("SOS starting")
       .setContentText("Tap to open. You have 3 seconds to cancel.")
@@ -149,6 +154,12 @@ class SosGestureService : Service() {
   private fun watchNotification(): Notification {
     val open = Intent(Intent.ACTION_VIEW, Uri.parse("hersafety://sos-triggers")).apply { setPackage(packageName); addFlags(Intent.FLAG_ACTIVITY_NEW_TASK) }
     val pi = PendingIntent.getActivity(this, 2, open, PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE)
+    // "SOS" action button: starts the same countdown as the power button, tagged src=notification.
+    val sos = Intent(Intent.ACTION_VIEW, Uri.parse("hersafety://sos?auto=1&src=notification")).apply {
+      setPackage(packageName)
+      addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TOP or Intent.FLAG_ACTIVITY_SINGLE_TOP)
+    }
+    val sosPi = PendingIntent.getActivity(this, 3, sos, PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE)
     return NotificationCompat.Builder(this, CH_WATCH)
       .setSmallIcon(android.R.drawable.ic_lock_idle_lock)
       .setContentTitle("HerSafety is ready")
@@ -157,6 +168,7 @@ class SosGestureService : Service() {
       .setOngoing(true)
       .setSilent(true)
       .setContentIntent(pi)
+      .addAction(android.R.drawable.ic_dialog_alert, "SOS", sosPi)
       .setForegroundServiceBehavior(NotificationCompat.FOREGROUND_SERVICE_IMMEDIATE)
       .build()
   }
@@ -172,6 +184,13 @@ class SosGestureService : Service() {
       description = "Shown when SOS is triggered from the power button."
       lockscreenVisibility = Notification.VISIBILITY_PUBLIC
       enableVibration(true)
+    })
+    // Same importance (needed for the full-screen intent) but no sound and no vibration.
+    nm.createNotificationChannel(NotificationChannel(CH_ALERT_SILENT, "SOS starting (silent)", NotificationManager.IMPORTANCE_HIGH).apply {
+      description = "Shown when SOS is triggered while Silent SOS is on. No sound, no vibration."
+      lockscreenVisibility = Notification.VISIBILITY_PUBLIC
+      setSound(null, null)
+      enableVibration(false)
     })
   }
 }

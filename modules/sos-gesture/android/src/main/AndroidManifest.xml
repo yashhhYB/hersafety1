@@ -18,6 +18,19 @@
         android:value="Personal-safety trigger: detects a fast double press of the power button so the user can start an SOS alert without unlocking the phone." />
     </service>
 
+    <!-- Quick Settings tile "HerSafety SOS": one tap opens the SOS countdown (src=tile).
+         BIND_QUICK_SETTINGS_TILE means only the system can bind to it; no extra uses-permission. -->
+    <service
+      android:name="expo.modules.sosgesture.SosTileService"
+      android:exported="true"
+      android:icon="@drawable/hersafety_ic_sos_tile"
+      android:label="@string/hersafety_sos_tile_label"
+      android:permission="android.permission.BIND_QUICK_SETTINGS_TILE">
+      <intent-filter>
+        <action android:name="android.service.quicksettings.action.QS_TILE" />
+      </intent-filter>
+    </service>
+
     <!-- Restart the watcher after a reboot if the user had it on. -->
     <receiver
       android:name="expo.modules.sosgesture.BootReceiver"

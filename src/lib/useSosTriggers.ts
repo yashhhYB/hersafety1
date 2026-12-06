@@ -12,6 +12,8 @@ export function useSosTriggers() {
   const [prefs, setPrefs] = useState<TriggerPrefs>(DEFAULT_TRIGGERS)
   useEffect(() => { getTriggerPrefs().then(setPrefs); return onTriggerPrefsChange(setPrefs) }, [])
   useShakeToSos(prefs.shake, prefs.silent)
+  // Keep the native power-button trigger in step with Silent SOS (it lives outside JS storage).
+  useEffect(() => { SosGesture.setSilent(prefs.silent) }, [prefs.silent])
   useEffect(() => {
     if (!prefs.power || !SosGesture.available) return
     if (!SosGesture.isRunning()) SosGesture.start()

@@ -14,6 +14,7 @@ import expo.modules.kotlin.modules.ModuleDefinition
  *   start()        – starts the foreground watcher (shows a small persistent notification)
  *   stop()         – stops it
  *   isRunning()    – Boolean
+ *   setSilent(b)   – Silent SOS: the power-button trigger neither vibrates nor makes a sound
  *   event "onSosTrigger" { source: "power", at: Long } – fired when the app is alive and the gesture happened
  */
 class SosGestureModule : Module() {
@@ -45,6 +46,12 @@ class SosGestureModule : Module() {
     Function("isEnabled") {
       val ctx = appContext.reactContext ?: return@Function false
       Prefs.isEnabled(ctx)
+    }
+
+    Function("setSilent") { silent: Boolean ->
+      val ctx = appContext.reactContext ?: return@Function false
+      Prefs.setSilent(ctx, silent)
+      true
     }
 
     // Android 14+: full-screen notifications need a one-time user grant for non-call apps.
@@ -109,4 +116,7 @@ object Prefs {
   private const val KEY = "enabled"
   fun isEnabled(ctx: Context) = ctx.getSharedPreferences(FILE, Context.MODE_PRIVATE).getBoolean(KEY, false)
   fun setEnabled(ctx: Context, v: Boolean) { ctx.getSharedPreferences(FILE, Context.MODE_PRIVATE).edit().putBoolean(KEY, v).apply() }
+  private const val KEY_SILENT = "silent"
+  fun isSilent(ctx: Context) = ctx.getSharedPreferences(FILE, Context.MODE_PRIVATE).getBoolean(KEY_SILENT, false)
+  fun setSilent(ctx: Context, v: Boolean) { ctx.getSharedPreferences(FILE, Context.MODE_PRIVATE).edit().putBoolean(KEY_SILENT, v).apply() }
 }
