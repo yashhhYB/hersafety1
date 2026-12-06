@@ -16,7 +16,8 @@ export function weeksFromDueDate(dueDate: string, today = new Date()): number {
 
 /** Due date from the first day of the last period (Naegele's rule, 280 days). */
 export function dueDateFromLmp(lmp: string): string {
-  const d = new Date(Date.parse(lmp + 'T00:00:00') + PREGNANCY_DAYS * DAY)
+  // Calendar maths in UTC: parsing as local time and printing with toISOString() lost a day in India (UTC+5:30).
+  const d = new Date(Date.parse(lmp + 'T00:00:00Z') + PREGNANCY_DAYS * DAY)
   return d.toISOString().slice(0, 10)
 }
 
