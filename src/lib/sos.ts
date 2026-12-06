@@ -8,11 +8,22 @@ export function mapsLink(lat: number, lon: number) {
   return `https://maps.google.com/?q=${lat.toFixed(6)},${lon.toFixed(6)}`
 }
 
-export function buildSosMessage(lat: number | null, lon: number | null, liveUrl?: string | null): string {
+export interface SosMessageOptions {
+  /** Adds a line responders need to know first (e.g. pregnant — tell the ambulance/hospital). */
+  pregnant?: boolean
+  /** Weeks of pregnancy, if known — helps the hospital prepare. */
+  weeks?: number | null
+  /** Marks a rehearsal so nobody panics. */
+  test?: boolean
+}
+
+export function buildSosMessage(lat: number | null, lon: number | null, liveUrl?: string | null, opts: SosMessageOptions = {}): string {
   const where = liveUrl
     ? `Track me live: ${liveUrl}`
     : lat != null && lon != null ? `My location: ${mapsLink(lat, lon)}` : 'Location unavailable — please call me.'
-  return `SOS from HerSafety. I need help now. ${where} If you can't reach me, call 112.`
+  const preg = opts.pregnant ? ` I am pregnant${opts.weeks ? ` (${opts.weeks} weeks)` : ''} — tell any ambulance or hospital.` : ''
+  const head = opts.test ? 'TEST from HerSafety (not a real emergency, I am practising).' : 'SOS from HerSafety. I need help now.'
+  return `${head}${preg} ${where} If you can't reach me, call 112.`
 }
 
 /**

@@ -43,3 +43,14 @@ describe('SOS message with live link', () => {
     expect(m).toContain('112')
   })
 })
+
+describe('SOS message — pregnancy and test flags', () => {
+  it('adds the pregnancy line responders need', () => {
+    const m = buildSosMessage(18.5, 73.8, null, { pregnant: true, weeks: 32 })
+    expect(m).toContain('I am pregnant (32 weeks)')
+    expect(m).toContain('call 112')
+  })
+  it('marks rehearsals clearly', () => {
+    expect(buildSosMessage(null, null, null, { test: true })).toMatch(/^TEST from HerSafety/)
+  })
+})

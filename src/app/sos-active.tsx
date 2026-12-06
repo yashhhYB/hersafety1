@@ -3,7 +3,7 @@ import { Text, View } from 'react-native'
 import { router } from 'expo-router'
 import { Screen, Button, Body } from '@/components/ui'
 import { alertCircle, buildSosMessage, call, currentPosition } from '@/lib/sos'
-import { getContacts } from '@/lib/storage'
+import { getContacts, getProfile } from '@/lib/storage'
 import { useLiveShare } from '@/lib/useLiveShare'
 import { C, F } from '@/theme'
 import { useLang } from '@/lib/i18n'
@@ -27,7 +27,10 @@ export default function SosActive() {
       const contacts = await getContacts()
       const started = pos ? await share.start(pos.lat, pos.lon) : null
       setLive(!!started?.live)
-      const msg = buildSosMessage(pos?.lat ?? null, pos?.lon ?? null, started?.live ? started.link : null)
+      const profile = await getProfile()
+      // Pregnant / just-delivered women: responders must know first (ambulance + hospital).
+      const pregnant = profile?.lifeStage === 'pregnant' || profile?.lifeStage === 'postpartum'
+      const msg = buildSosMessage(pos?.lat ?? null, pos?.lon ?? null, started?.live ? started.link : null, { pregnant })
       setStatus(contacts.length ? `Opening SMS to ${contacts.length} people in your Safety Circle…` : 'No Safety Circle yet — sharing via WhatsApp.')
       const via = await alertCircle(contacts, msg)
       setStatus(via === 'sms' ? 'Alert sent from your SMS app. Now call 112.' : 'Shared. Now call 112.')

@@ -15,7 +15,7 @@ import RouteMap from '@/components/RouteMap'
 import { Screen, Button, Body, Card } from '@/components/ui'
 import { Choice } from '@/components/onboarding'
 import { useLang } from '@/lib/i18n'
-import { getContacts, type Contact } from '@/lib/storage'
+import { getContacts, getProfile, type Contact } from '@/lib/storage'
 import { alertCircle, buildSosMessage, currentPosition, call } from '@/lib/sos'
 import { walkState, secondsLeft, formatMmSs, buildWalkStartMessage } from '@/lib/safewalk'
 import { useLiveShare, type Fix } from '@/lib/useLiveShare'
@@ -127,7 +127,9 @@ export default function SafeWalk() {
       ;(async () => {
         const pos = await currentPosition()
         cancelWalkBackup()
-        await alertCircle(contacts, buildSosMessage(pos?.lat ?? null, pos?.lon ?? null, liveUrl.current))
+        const profile = await getProfile()
+        const pregnant = profile?.lifeStage === 'pregnant' || profile?.lifeStage === 'postpartum'
+        await alertCircle(contacts, buildSosMessage(pos?.lat ?? null, pos?.lon ?? null, liveUrl.current, { pregnant }))
         router.replace('/sos-active')
       })()
     }

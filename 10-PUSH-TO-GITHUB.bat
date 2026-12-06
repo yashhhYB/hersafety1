@@ -22,7 +22,7 @@ if not exist .git "%GIT%" init
 "%GIT%" checkout -B main
 "%GIT%" rm -r -q --cached _to_delete >nul 2>nul
 "%GIT%" add -A
-"%GIT%" commit -m "Docs: submission links (repo, APK build, family page, privacy)" || echo (nothing new to commit)
+"%GIT%" commit -m "v2: power-button double-press trigger logic, pregnancy-aware SOS alerts, Cursor agent script" || echo (nothing new to commit)
 "%GIT%" remote remove origin >nul 2>nul
 "%GIT%" remote add origin %REPO%
 echo.
