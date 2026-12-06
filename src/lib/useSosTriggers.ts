@@ -4,14 +4,14 @@
 // Never crashes: on Expo Go / iOS / web the native parts are simply absent.
 import { useEffect, useState } from 'react'
 import { router, type Href } from 'expo-router'
-import { getTriggerPrefs, DEFAULT_TRIGGERS, type TriggerPrefs } from './storage'
+import { getTriggerPrefs, onTriggerPrefsChange, DEFAULT_TRIGGERS, type TriggerPrefs } from './storage'
 import { SosGesture } from '../../modules/sos-gesture'
 import { useShakeToSos } from './useShakeToSos'
 
 export function useSosTriggers() {
   const [prefs, setPrefs] = useState<TriggerPrefs>(DEFAULT_TRIGGERS)
-  useEffect(() => { getTriggerPrefs().then(setPrefs) }, [])
-  useShakeToSos(prefs.shake)
+  useEffect(() => { getTriggerPrefs().then(setPrefs); return onTriggerPrefsChange(setPrefs) }, [])
+  useShakeToSos(prefs.shake, prefs.silent)
   useEffect(() => {
     if (!prefs.power || !SosGesture.available) return
     if (!SosGesture.isRunning()) SosGesture.start()

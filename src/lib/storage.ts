@@ -47,8 +47,15 @@ export async function getTriggerPrefs(): Promise<TriggerPrefs> {
   const raw = await AsyncStorage.getItem(TRIGGERS)
   return raw ? { ...DEFAULT_TRIGGERS, ...(JSON.parse(raw) as Partial<TriggerPrefs>) } : DEFAULT_TRIGGERS
 }
+const triggerListeners = new Set<(p: TriggerPrefs) => void>()
 export async function saveTriggerPrefs(p: TriggerPrefs) {
   await AsyncStorage.setItem(TRIGGERS, JSON.stringify(p))
+  triggerListeners.forEach((fn) => fn(p))
+}
+/** Hear changes made on the triggers screen without restarting the app. Returns an unsubscribe. */
+export function onTriggerPrefsChange(fn: (p: TriggerPrefs) => void): () => void {
+  triggerListeners.add(fn)
+  return () => { triggerListeners.delete(fn) }
 }
 const PROFILE = 'hs.profile'
 

@@ -50,6 +50,14 @@ export function feed(state: PowerTriggerState, _event: ScreenEvent, now: number,
 /** Where an SOS came from — shown on the SOS screen and stored with the alert for honest metrics. */
 export type SosSource = 'button' | 'shake' | 'power' | 'tile' | 'notification' | 'widget' | 'safewalk-timeout' | 'duress' | 'test'
 
+const SOURCES: readonly SosSource[] = ['button', 'shake', 'power', 'tile', 'notification', 'widget', 'safewalk-timeout', 'duress', 'test']
+
+/** Reads the `src` deep-link parameter safely: anything unknown (or missing) becomes `fallback`. */
+export function toSosSource(src: unknown, fallback: SosSource = 'button'): SosSource {
+  return typeof src === 'string' && (SOURCES as readonly string[]).includes(src) ? (src as SosSource) : fallback
+}
+
+/** English labels for logs and metrics. Screens translate with the `src_*` keys instead. */
 export const SOURCE_LABEL: Record<SosSource, string> = {
   button: 'SOS button', shake: 'Shake', power: 'Power button ×2', tile: 'Quick Settings tile',
   notification: 'Notification', widget: 'Home-screen widget', 'safewalk-timeout': 'SafeWalk missed check-in',

@@ -1,6 +1,6 @@
 import { describe, it, expect } from 'vitest'
 import fc from 'fast-check'
-import { feed, initialPowerState, POWER_TRIGGER, type ScreenEvent } from './powerTrigger'
+import { toSosSource, SOURCE_LABEL, feed, initialPowerState, POWER_TRIGGER, type ScreenEvent } from './powerTrigger'
 
 function run(times: number[], start = initialPowerState()) {
   let s = start, fired: number[] = []
@@ -47,5 +47,21 @@ describe('power-button double press', () => {
       }
       return ok
     }))
+  })
+})
+
+describe('SOS source from a deep link', () => {
+  it('accepts every known source, including the tile and the notification button', () => {
+    for (const s of Object.keys(SOURCE_LABEL)) expect(toSosSource(s)).toBe(s)
+    expect(toSosSource('tile')).toBe('tile')
+    expect(toSosSource('notification')).toBe('notification')
+  })
+  it('anything else falls back instead of crashing the SOS screen (property)', () => {
+    fc.assert(fc.property(fc.anything(), (junk) => {
+      const out = toSosSource(junk, 'button')
+      return out in SOURCE_LABEL && (out === junk || out === 'button')
+    }))
+    expect(toSosSource(undefined, 'notification')).toBe('notification')
+    expect(toSosSource(['tile'])).toBe('button')
   })
 })

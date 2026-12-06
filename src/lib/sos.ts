@@ -1,7 +1,7 @@
 // SOS logic — pure functions (tested) + phone actions.
 import * as SMS from 'expo-sms'
 import * as Location from 'expo-location'
-import { Linking } from 'react-native'
+import { Linking, Share } from 'react-native'
 import type { Contact } from './storage'
 
 export function mapsLink(lat: number, lon: number) {
@@ -78,6 +78,34 @@ export async function alertCircle(contacts: Contact[], message: string) {
   }
   await Linking.openURL(`https://wa.me/?text=${encodeURIComponent(message)}`)
   return 'whatsapp'
+}
+
+/**
+ * What a composer result means for a recipient. Android always answers 'unknown' (it cannot tell),
+ * so "the user came back from the composer" is our honest definition of sent; only an explicit
+ * cancel (iOS) counts as not sent.
+ */
+export function composerOutcome(result: 'sent' | 'cancelled' | 'unknown'): 'sent' | 'failed' {
+  return result === 'cancelled' ? 'failed' : 'sent'
+}
+
+/**
+ * Opens the SMS composer for these numbers and resolves when the user is back in the app.
+ * 'unavailable' = no SMS on this device (tablet, web) — the caller falls back to the share link.
+ * Uses the composer only: HerSafety never asks for SEND_SMS.
+ */
+export async function openSmsComposer(numbers: string[], message: string): Promise<'sent' | 'failed' | 'unavailable'> {
+  try {
+    if (!numbers.length || !(await SMS.isAvailableAsync())) return 'unavailable'
+    const { result } = await SMS.sendSMSAsync(numbers, message)
+    return composerOutcome(result)
+  } catch { return 'unavailable' }
+}
+
+/** No SMS or no circle: hand the message to WhatsApp, or any app through the share sheet. Never throws. */
+export async function shareSosMessage(message: string): Promise<boolean> {
+  try { await Linking.openURL(`https://wa.me/?text=${encodeURIComponent(message)}`); return true } catch { /* no browser / WhatsApp */ }
+  try { await Share.share({ message }); return true } catch { return false }
 }
 
 export const call = (number: string) => Linking.openURL(`tel:${number}`)

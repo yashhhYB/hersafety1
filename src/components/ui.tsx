@@ -111,13 +111,13 @@ export function IconTile({ tint, label, hint, Icon, onPress, width = '47.5%' }: 
 }
 
 /** One-line row: icon bubble, title, subtitle, chevron. */
-export function Row({ Icon, tint = 'coral', title, sub, right, onPress }: {
-  Icon?: ComponentType<{ color: string; size: number }>; tint?: Tint; title: string; sub?: string; right?: ReactNode; onPress?: () => void
+export function Row({ Icon, left, tint = 'coral', title, sub, right, onPress }: {
+  Icon?: ComponentType<{ color: string; size: number }>; left?: ReactNode; tint?: Tint; title: string; sub?: string; right?: ReactNode; onPress?: () => void
 }) {
   const { bg, ink } = TINT[tint]
   return (
     <Pressable onPress={onPress} disabled={!onPress} style={({ pressed }) => ({ flexDirection: 'row', alignItems: 'center', gap: 12, paddingVertical: 12, opacity: pressed ? 0.7 : 1 })}>
-      {Icon ? <View style={{ width: 40, height: 40, borderRadius: 14, backgroundColor: bg, alignItems: 'center', justifyContent: 'center' }}><Icon color={ink} size={20} /></View> : null}
+      {left ?? (Icon ? <View style={{ width: 40, height: 40, borderRadius: 14, backgroundColor: bg, alignItems: 'center', justifyContent: 'center' }}><Icon color={ink} size={20} /></View> : null)}
       <View style={{ flex: 1 }}>
         <Text style={{ fontFamily: F.bold, color: C.berry, fontSize: T.body }}>{title}</Text>
         {sub ? <Text style={{ fontFamily: F.body, color: C.muted, fontSize: T.small, marginTop: 2 }}>{sub}</Text> : null}

@@ -30,7 +30,7 @@ export async function scheduleWalkBackup(deadline: number, graceMs = 60_000): Pr
     }
     await Notifications.scheduleNotificationAsync({
       identifier: IDS.last,
-      content: { title: 'SafeWalk: no check-in', body: 'Tap to send your SOS to your Safety Circle now.', data: { url: '/sos?auto=1' } },
+      content: { title: 'SafeWalk: no check-in', body: 'Tap to send your SOS to your Safety Circle now.', data: { url: '/sos?auto=1&src=safewalk-timeout' } },
       trigger: { type: Notifications.SchedulableTriggerInputTypes.DATE, date: t.last, channelId: 'safewalk' },
     })
     return true

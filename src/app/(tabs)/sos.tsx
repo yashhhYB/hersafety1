@@ -7,12 +7,19 @@ import { Power, Smartphone, Vibrate, FlaskConical, ChevronRight } from 'lucide-r
 import { Screen, Button, Body, Small, Tag } from '@/components/ui'
 import { C, F, T } from '@/theme'
 import { useBreakpoint } from '@/lib/responsive'
-import { useLang } from '@/lib/i18n'
+import { useLang, type Key } from '@/lib/i18n'
 import { getTriggerPrefs, DEFAULT_TRIGGERS, type TriggerPrefs } from '@/lib/storage'
-import { SOURCE_LABEL, type SosSource } from '@/lib/powerTrigger'
+import { toSosSource, type SosSource } from '@/lib/powerTrigger'
 
 // Hold the button → 3-2-1 countdown with Cancel → SOS Active.
-// Also opened by: power ×2 (native watcher), shake, notification, deep link hersafety://sos?auto=1&src=…
+// Also opened by: power ×2 (native watcher), Quick Settings tile, the watcher notification's SOS
+// button, shake, deep link hersafety://sos?auto=1&src=…
+// Silent SOS (TriggerPrefs.silent): no haptics and no countdown screen — straight to alerting.
+const SOURCE_KEY: Record<SosSource, Key> = {
+  button: 'src_button', shake: 'src_shake', power: 'trig_power', tile: 'tile_title', notification: 'src_notification',
+  widget: 'src_widget', 'safewalk-timeout': 'src_safewalk', duress: 'src_duress', test: 'trig_test',
+}
+
 export default function Sos() {
   const { auto, src, test } = useLocalSearchParams<{ auto?: string; src?: string; test?: string }>()
   const { t } = useLang()
@@ -20,15 +27,34 @@ export default function Sos() {
   const [prefs, setPrefs] = useState<TriggerPrefs>(DEFAULT_TRIGGERS)
   const timer = useRef<ReturnType<typeof setTimeout> | null>(null)
   const isTest = test === '1'
-  const source = (src as SosSource | undefined) ?? (auto === '1' ? 'shake' : 'button')
+  const source = toSosSource(src, auto === '1' ? 'notification' : 'button')
 
   useFocusEffect(useCallback(() => { getTriggerPrefs().then(setPrefs) }, []))
-  useEffect(() => { if (auto === '1' && n === null) setN(3) }, [auto])
+
+  /** Leaves this screen for SOS Active. Clears the trigger params first, so the next tile tap /
+   *  power press / practice run is seen as a new one even though the URL is the same. */
+  function fire() {
+    router.setParams({ auto: undefined, src: undefined, test: undefined })
+    router.push((isTest ? '/sos-active?test=1' : '/sos-active') as Href)
+  }
+  function cancel() {
+    setN(null)
+    router.setParams({ auto: undefined, src: undefined, test: undefined })
+  }
+  /** Countdown — or, with Silent SOS on, no countdown at all. Reads the saved setting, not the
+   *  possibly-stale state, because a trigger can arrive before this screen has loaded it. */
+  async function begin() {
+    const p = await getTriggerPrefs().catch(() => prefs)
+    setPrefs(p)
+    if (p.silent) fire(); else setN(3)
+  }
+
+  useEffect(() => { if (auto === '1' && n === null) begin() }, [auto])
 
   useEffect(() => {
     if (n === null) return
-    if (n === 0) { setN(null); router.push((isTest ? '/sos-active?test=1' : '/sos-active') as Href); return }
-    Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Heavy)
+    if (n === 0) { setN(null); fire(); return }
+    if (!prefs.silent) Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Heavy).catch(() => {})
     timer.current = setTimeout(() => setN(n - 1), 1000)
     return () => { if (timer.current) clearTimeout(timer.current) }
   }, [n])
@@ -40,7 +66,7 @@ export default function Sos() {
           {isTest && <Tag label={t('test_mode_banner')} tint="butter" />}
           <Text style={{ fontFamily: F.display, fontSize: T.h1, color: '#fff', textAlign: 'center', marginTop: 8 }}>{t('hold_sos')}</Text>
           <Body style={{ color: '#fff', opacity: 0.75, textAlign: 'center', marginTop: -8 }}>{t('sos_sub')}</Body>
-          <BigButton onHold={() => setN(3)} />
+          <BigButton onHold={begin} label={t('hold_sos')} />
           <Small color="rgba(255,255,255,0.7)">{t('hold_3')}</Small>
 
           <View style={{ alignSelf: 'stretch', backgroundColor: 'rgba(255,255,255,0.08)', borderRadius: 24, padding: 6, marginTop: 8 }}>
@@ -60,17 +86,17 @@ export default function Sos() {
       ) : (
         <View style={{ flex: 1, alignItems: 'center', justifyContent: 'center', padding: 24, gap: 24 }}>
           {isTest && <Tag label={t('test_mode_banner')} tint="butter" />}
-          <Small color="rgba(255,255,255,0.7)">{SOURCE_LABEL[source] ?? SOURCE_LABEL.button}</Small>
+          <Small color="rgba(255,255,255,0.7)">{t(SOURCE_KEY[source])}</Small>
           <Body style={{ color: '#fff' }}>{t('alerting_in')}</Body>
           <Text style={{ fontFamily: F.display, fontSize: 150, color: '#fff', lineHeight: 160 }}>{n}</Text>
-          <Button label={t('cancel_ok')} variant="white" style={{ alignSelf: 'stretch', paddingVertical: 20 }} onPress={() => setN(null)} />
+          <Button label={t('cancel_ok')} variant="white" style={{ alignSelf: 'stretch', paddingVertical: 20 }} onPress={cancel} />
         </View>
       )}
     </Screen>
   )
 }
 
-function BigButton({ onHold }: { onHold: () => void }) {
+function BigButton({ onHold, label }: { onHold: () => void; label: string }) {
   const { width } = useBreakpoint()
   const d = Math.min(220, Math.round(width * 0.58))
   const pulse = useSharedValue(0)
@@ -91,7 +117,7 @@ function BigButton({ onHold }: { onHold: () => void }) {
         onLongPress={onHold}
         delayLongPress={1000}
         accessibilityRole="button"
-        accessibilityLabel="Hold for SOS"
+        accessibilityLabel={label}
         style={({ pressed }) => ({
           width: d, height: d, borderRadius: d / 2, backgroundColor: C.coral, alignItems: 'center', justifyContent: 'center',
           borderWidth: 14, borderColor: pressed ? 'rgba(255,255,255,0.55)' : 'rgba(255,255,255,0.18)', transform: [{ scale: pressed ? 0.96 : 1 }],

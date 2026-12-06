@@ -5,7 +5,7 @@ import fc from 'fast-check'
 vi.mock('expo-sms', () => ({}))
 vi.mock('expo-location', () => ({}))
 vi.mock('react-native', () => ({ Linking: {} }))
-const { buildSosMessage, createShakeDetector } = await import('./sos')
+const { buildSosMessage, createShakeDetector, composerOutcome } = await import('./sos')
 
 describe('SOS message', () => {
   it('always mentions 112 and includes coordinates when known', () => {
@@ -52,5 +52,13 @@ describe('SOS message — pregnancy and test flags', () => {
   })
   it('marks rehearsals clearly', () => {
     expect(buildSosMessage(null, null, null, { test: true })).toMatch(/^TEST from HerSafety/)
+  })
+})
+
+describe('SMS composer result', () => {
+  it("counts 'sent' and Android's 'unknown' as sent, and only an explicit cancel as not sent", () => {
+    expect(composerOutcome('sent')).toBe('sent')
+    expect(composerOutcome('unknown')).toBe('sent')
+    expect(composerOutcome('cancelled')).toBe('failed')
   })
 })
