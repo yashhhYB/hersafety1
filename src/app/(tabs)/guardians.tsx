@@ -1,14 +1,15 @@
 // Circle (people who get your SOS) + Guardian Network (v3 design: nearby verified women; demo data labelled).
 // Real launch (spec 05 / v2 plan C): Supabase guardians/alerts tables, ID check, Expo push, moderation.
 import { useCallback, useState } from 'react'
-import { Pressable, ScrollView, Switch, Text, TextInput, View } from 'react-native'
+import { Pressable, ScrollView, Share, Switch, Text, TextInput, View } from 'react-native'
+import Constants from 'expo-constants'
 import { useFocusEffect, router, type Href } from 'expo-router'
 import * as Haptics from 'expo-haptics'
-import { Trash2, Flag, MapPin, ShieldCheck, UserPlus, Phone } from 'lucide-react-native'
+import { Trash2, Flag, MapPin, ShieldCheck, UserPlus, Phone, Send } from 'lucide-react-native'
 import { Screen, H1, Body, Button, Card, Avatar, SectionTitle, Small, Tag, Label, TintCard, Row } from '@/components/ui'
 import { CircleOfWomen, GuardianBadge, GuardianMap } from '@/components/illustrations'
 import { getContacts, saveContacts, getProfile, type Contact } from '@/lib/storage'
-import { call } from '@/lib/sos'
+import { call, buildInviteMessage, exampleSosMessage } from '@/lib/sos'
 import { useLang } from '@/lib/i18n'
 import { C, F, S, T } from '@/theme'
 
@@ -48,12 +49,18 @@ export default function Guardians() {
     const next = list.filter((_, j) => j !== i)
     setList(next); await saveContacts(next)
   }
+  /** "Tell them": she picks the app (WhatsApp, SMS…) in the share sheet. Nothing is sent by HerSafety itself. */
+  function tell() {
+    const url = (Constants.expoConfig?.extra as { privacyPolicyUrl?: string } | undefined)?.privacyPolicyUrl
+    Share.share({ message: buildInviteMessage(t('inv_msg'), t('inv_privacy'), url) }).catch(() => {})
+  }
   function requestHelp() {
     setFlow('waiting')
     Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Medium)
     setTimeout(() => { setFlow('offer'); Haptics.notificationAsync(Haptics.NotificationFeedbackType.Success) }, 2500)
   }
   const input = { backgroundColor: C.white, borderRadius: 14, padding: 13, fontFamily: F.body, fontSize: T.body, color: C.berry, borderWidth: 1, borderColor: C.line } as const
+  const iconBtn = { width: 44, height: 44, borderRadius: 22, alignItems: 'center', justifyContent: 'center' } as const
   const g = DEMO[0]
 
   return (
@@ -68,14 +75,17 @@ export default function Guardians() {
         </View>
 
         {list.map((c, i) => (
-          <Card key={i} style={{ flexDirection: 'row', alignItems: 'center', gap: 12, paddingVertical: 12 }}>
-            <Avatar name={c.name} tint={TINTS[i % TINTS.length]} size={44} />
-            <View style={{ flex: 1 }}>
-              <Label>{c.name}</Label>
-              <Small>{c.phone}</Small>
+          <Card key={i} style={{ gap: S.sm, paddingVertical: 12 }}>
+            <View style={{ flexDirection: 'row', alignItems: 'center', gap: S.sm }}>
+              <Avatar name={c.name} tint={TINTS[i % TINTS.length]} size={44} />
+              <View style={{ flex: 1 }}>
+                <Label>{c.name}</Label>
+                <Small>{c.phone}</Small>
+              </View>
+              <Pressable onPress={() => call(c.phone)} accessibilityRole="button" accessibilityLabel={t('a11y_call', { name: c.name })} style={[iconBtn, { backgroundColor: C.mint }]}><Phone color={C.mintInk} size={20} /></Pressable>
+              <Pressable onPress={() => remove(i)} accessibilityRole="button" accessibilityLabel={t('a11y_remove', { name: c.name })} style={iconBtn}><Trash2 color={C.muted} size={20} /></Pressable>
             </View>
-            <Pressable onPress={() => call(c.phone)} accessibilityLabel={`Call ${c.name}`} style={{ padding: 8, backgroundColor: C.mint, borderRadius: 999 }}><Phone color={C.mintInk} size={18} /></Pressable>
-            <Pressable onPress={() => remove(i)} accessibilityLabel={`Remove ${c.name}`} style={{ padding: 8 }}><Trash2 color={C.muted} size={20} /></Pressable>
+            <Button small variant="soft" icon={Send} label={t('inv_tell')} accessibilityLabel={`${t('inv_tell')} — ${c.name}`} onPress={tell} />
           </Card>
         ))}
         {list.length < 5 && (adding ? (
@@ -90,6 +100,18 @@ export default function Guardians() {
         ) : (
           <Button label={`+ ${t('add')}`} variant="soft" icon={UserPlus} onPress={() => setAdding(true)} />
         ))}
+
+        {/* What a contact actually gets — the real message builder with sample coordinates. */}
+        <Card style={{ gap: S.sm }}>
+          <View style={{ flexDirection: 'row', alignItems: 'center', gap: S.sm }}>
+            <Label style={{ flex: 1 }}>{t('inv_preview_t')}</Label>
+            <View><Tag label={t('inv_example')} tint="butter" /></View>
+          </View>
+          <View style={{ backgroundColor: C.lilac, borderRadius: 16, padding: 12 }}>
+            <Body style={{ color: C.lilacInk }}>{exampleSosMessage()}</Body>
+          </View>
+          <Small>{t('inv_preview_note')}</Small>
+        </Card>
 
         {!teen && (
           <>

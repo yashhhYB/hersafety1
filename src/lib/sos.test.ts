@@ -5,7 +5,7 @@ import fc from 'fast-check'
 vi.mock('expo-sms', () => ({}))
 vi.mock('expo-location', () => ({}))
 vi.mock('react-native', () => ({ Linking: {} }))
-const { buildSosMessage, createShakeDetector, composerOutcome } = await import('./sos')
+const { buildSosMessage, createShakeDetector, composerOutcome, exampleSosMessage, buildInviteMessage, EXAMPLE_COORDS } = await import('./sos')
 
 describe('SOS message', () => {
   it('always mentions 112 and includes coordinates when known', () => {
@@ -60,5 +60,21 @@ describe('SMS composer result', () => {
     expect(composerOutcome('sent')).toBe('sent')
     expect(composerOutcome('unknown')).toBe('sent')
     expect(composerOutcome('cancelled')).toBe('failed')
+  })
+})
+
+describe('circle invites', () => {
+  it('the preview is the exact SOS text, clearly marked EXAMPLE', () => {
+    const m = exampleSosMessage()
+    expect(m.startsWith('EXAMPLE')).toBe(true)
+    expect(m).toContain(buildSosMessage(EXAMPLE_COORDS.lat, EXAMPLE_COORDS.lon))
+    expect(m).toContain('112')
+    expect(m).not.toMatch(/^SOS from HerSafety/)
+  })
+  it('the invite carries the privacy link when there is one, and nothing odd when there is not', () => {
+    const body = 'I added you as my safety contact in HerSafety.'
+    expect(buildInviteMessage(body, 'Privacy:', 'https://hersafety-pages.vercel.app/privacy')).toBe(`${body} Privacy: https://hersafety-pages.vercel.app/privacy`)
+    expect(buildInviteMessage(body, 'Privacy:', undefined)).toBe(body)
+    expect(buildInviteMessage(body, 'Privacy:', '  ')).toBe(body)
   })
 })

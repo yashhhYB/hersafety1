@@ -26,6 +26,23 @@ export function buildSosMessage(lat: number | null, lon: number | null, liveUrl?
   return `${head}${preg} ${where} If you can't reach me, call 112.`
 }
 
+/** Sample point (central Pune) for previews. Never a real position. */
+export const EXAMPLE_COORDS = { lat: 18.5204, lon: 73.8567 } as const
+
+/** The exact SOS text a contact would get, marked EXAMPLE so nobody mistakes a preview for a real alert. */
+export function exampleSosMessage(): string {
+  return `EXAMPLE — ${buildSosMessage(EXAMPLE_COORDS.lat, EXAMPLE_COORDS.lon)}`
+}
+
+/**
+ * "Tell them" invite for a Safety Circle contact: the (translated) explanation, then the privacy
+ * page so they can check what the app does. No link is added when none is configured.
+ */
+export function buildInviteMessage(body: string, privacyLabel: string, privacyUrl?: string | null): string {
+  const url = (privacyUrl ?? '').trim()
+  return url ? `${body.trim()} ${privacyLabel.trim()} ${url}` : body.trim()
+}
+
 /**
  * Shake detector: returns true when `count` strong shakes happen within `windowMs`.
  * Feed it accelerometer magnitudes (in g). Pure + testable.
