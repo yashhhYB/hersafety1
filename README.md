@@ -11,14 +11,19 @@ See `docs/RELEASE-CHECKLIST.md`: `6-PUBLISH-PAGES.bat` (family page + privacy po
 ## What it does
 | | |
 |---|---|
-| 🚨 **SOS** | Hold the button, or **shake the phone 3 times** anywhere in the app. A 3-2-1 countdown (with Cancel) leads to an SMS to her Safety Circle with a **live tracking link**, plus a big **Call 112** button. Works without internet: the SMS falls back to a plain GPS link. |
+| 🚨 **SOS** | Hold the button for a 3-2-1 countdown (with Cancel). Her SMS app opens with a message for her Safety Circle carrying a **live tracking link**, next to a big **Call 112** button. Works without internet: the message falls back to a plain map link. |
+| ⚡ **Ways to start SOS** | **Power button ×2**, even on a locked phone; a **Quick Settings tile**; an SOS button on the always-on notification; shake 3 times (advanced, off by default); and a guide to the phone's own Emergency SOS. **Silent SOS** skips the sound and the countdown. The power button, tile and notification need the installed Android app, not Expo Go. |
+| ✅ **Delivery status** | The SOS screen lists each contact as waiting, press Send, sent or not sent, with **Resend to …** on every row and a checklist: circle messaged, 112 called, live link shared. "Sent" means the message left through her SMS app; the app cannot see delivery reports. |
+| 🧪 **Practice SOS** | A rehearsal that sends a message clearly marked TEST and never dials 112, so she and her circle know what to expect. |
 | 🚶‍♀️ **SafeWalk + safe route** | She types where she's going. The app compares real walking routes using free OpenStreetMap data (main roads, street lights, shops open late, police) and **at night picks the busy, lit road even if it's a little longer**. Her circle gets a live link showing the planned route; if she leaves it, the app asks *"Are you OK?"*. No check-in → automatic SOS. |
 | 🗺️ **Nearby help** | Police stations, hospitals and pharmacies near her on a **free OpenStreetMap** (Overpass API), with a one-tap "Go" button. |
 | 📞 **Helplines offline** | 112, 181, NCW WhatsApp, 1930 cyber crime, Tele-MANAS 14416, SHe-Box and StopNCII. They're built into the app, so they work with no internet. |
-| 🤝 **Safety Circle + Guardian Network** | Up to 5 trusted people. The Guardian Network (a demo) lets verified women nearby help each other. Guardians see only her approximate area until she accepts, can be reported for misuse, and are hidden for teens. |
-| 📅 **Period care** | Cycle ring, calendar (logged, predicted and fertile days), daily log (flow, cramps, mood) and Insights. Insights suggest a doctor visit for long or short cycles, frequent heavy flow or severe cramps, and never diagnose. Also: cramp relief, mood swings, water tracker and exercise for each cycle phase. |
+| 🤝 **Safety Circle + Guardian Network** | Up to 5 trusted people. **Tell them** shares a short invite explaining what an SOS from her means, and **What they receive** shows the exact message as an example. The Guardian Network (a demo) lets verified women nearby help each other. Guardians see only her approximate area until she accepts, can be reported for misuse, and are hidden for teens. |
+| 📅 **Period care** | Cycle ring, calendar (logged, predicted and fertile days), daily log (flow, cramps, mood, symptoms) and Insights. Insights suggest a doctor visit for long or short cycles, frequent heavy flow or severe cramps, and never diagnose. Also a water tracker. |
+| 🧘 **Relief routines** | 16 routines with timed steps and a "why this helps" note: cramp stretches, heat and breathing, grounding, wind-down for sleep, and movement for each cycle phase. **Relief for today** picks from what she logged. |
+| 🤰 **Expecting mode** | Week and trimester from her due date, WHO danger signs with one-tap SOS, the safest route to her hospital, tips after birth, and a maternity filter in Nearby help. SOS messages say she is pregnant and how many weeks. |
 | 👩‍👧 **Every life stage** | Teen, young adult, married, trying to conceive, pregnant, new mother and menopause, each with its own Home mode. |
-| 💬 **Ask HerSafety (Adaption AI)** | Private Q&A in any of the 6 languages. It answers offline from a built-in **Adaption-generated** knowledge base, or live through the Adaption model. Danger words always bring up Call 112. |
+| 💬 **Ask HerSafety (Adaption AI)** | Private Q&A in any of the 6 languages. It answers offline from a built-in **Adaption-generated** knowledge base, or live through the Adaption model. **Ask about today** adds only her cycle day and today's log, never her name or location. Danger words always bring up Call 112. |
 | 📚 **Learn** | Short articles: pads and cups, PCOS, anaemia, endometriosis, menopause, safer cabs, online blackmail, and her rights under the DV Act, POSH and Zero FIR. |
 | 🌐 **6 languages** | English, हिन्दी, मराठी, தமிழ், বাংলা, తెలుగు. A test checks that every screen is complete in every language. |
 | 🧮 **Discreet mode** | The app can open as a **real working calculator**. Only her PIN followed by "=" opens HerSafety, so someone checking her phone sees a calculator. It locks again after 2 minutes in the background. |
@@ -53,16 +58,22 @@ See `docs/RELEASE-CHECKLIST.md`: `6-PUBLISH-PAGES.bat` (family page + privacy po
 - **Backend:** Supabase. Live shares go through secure RPC functions on a table with RLS on and no direct access. The AI runs as an Edge Function.
 - **Live page for family:** a static Leaflet page hosted on GitHub Pages (`docs/live/`).
 - **On the phone:** expo-sms, expo-location, expo-sensors (shake), expo-haptics, expo-speech (fake call) and expo-notifications (gentle reminders).
+- **Native Android module** (`modules/sos-gesture`, Kotlin): a foreground service that detects power button ×2 from screen off/on events, a Quick Settings tile, and a config plugin so the countdown shows over the lock screen.
 
 ## Run it
 ```bash
 npm install
-npm test                                              # 60 unit & property tests
+npx tsc --noEmit                                      # typecheck
+npm test                                              # 130 unit & property tests
 npx -y deno test --allow-env supabase/functions/ask   # 9 AI function tests
 4-TEST-ADAPTION-AI.bat                                # live Adaption test (needs key in .env)
-npx expo start --go                                   # scan the QR with Expo Go
-npx eas-cli build -p android --profile preview        # installable APK
+npx expo start --go                                   # quick look: scan the QR with Expo Go
+npx eas-cli build -p android --profile preview        # installable APK (same as 8-BUILD-APK.bat)
 ```
+**Expo Go or an installed build?** Expo Go runs everything written in JavaScript: SOS with the hold button, practice mode, delivery status, SafeWalk, period care, relief routines and Ask HerSafety. Three triggers live in a native Android module (`modules/sos-gesture`) and **need an EAS or development build**: power button ×2, the Quick Settings tile, and the SOS button on the always-on notification. In Expo Go those rows say "Available in the installed app" and nothing crashes.
+
+To try them: run `8-BUILD-APK.bat`, install the APK, then open SOS → *Ways to start SOS* and turn on **Power button ×2**. Add the tile by swiping down, tapping the pencil, and dragging **HerSafety SOS** into the panel. Use *Practice SOS* first. The 3-minute demo script is in `docs/DEMO-SCRIPT.md`.
+
 Turning on Supabase takes about 15 minutes; see `prompts/KIRO-SUPABASE-SETUP.md`.
 
 ## Feature review
@@ -71,7 +82,8 @@ See `docs/FEATURE-REVIEW.md` for how each feature works, how well it performs, i
 ## Honest limits
 - The **Guardian Network is a demo** with sample guardians. A real launch needs ID verification (DigiLocker), moderation and push alerts.
 - Health text is general information, **not medical advice**, and needs review by a doctor before launch.
-- A phone app can't send SMS silently. HerSafety opens the SMS app pre-filled, and she presses Send.
+- A phone app can't send SMS silently. HerSafety opens the SMS app pre-filled, and she presses Send. For the same reason "sent" on the SOS screen means the message left through her SMS app, not that it reached the other phone.
+- Power button ×2, the Quick Settings tile and the notification SOS button are Android only and need the installed app.
 
 ## License
 MIT
