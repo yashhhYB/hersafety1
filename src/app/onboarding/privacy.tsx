@@ -24,7 +24,7 @@ export default function Privacy() {
     router.replace('/')
   }
   return (
-    <Step step={5} title={t('ob_privacy')} cta={t('agree')} onNext={finish}>
+    <Step step={6} title={t('ob_privacy')} cta={t('agree')} onNext={finish}>
       {rows.map(({ Icon, text }) => (
         <View key={text} style={{ flexDirection: 'row', gap: 12, alignItems: 'center', backgroundColor: C.white, borderRadius: 18, padding: 16 }}>
           <View style={{ width: 40, height: 40, borderRadius: 20, backgroundColor: C.mint, alignItems: 'center', justifyContent: 'center' }}>

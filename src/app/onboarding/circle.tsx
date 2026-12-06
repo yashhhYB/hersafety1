@@ -1,7 +1,7 @@
 // 10 Safety Circle
 import { useEffect, useState } from 'react'
 import { Pressable, Text, TextInput, View } from 'react-native'
-import { router } from 'expo-router'
+import { router, type Href } from 'expo-router'
 import { Trash2 } from 'lucide-react-native'
 import { Step } from '@/components/onboarding'
 import { Button } from '@/components/ui'
@@ -29,7 +29,7 @@ export default function Circle() {
   const input = { backgroundColor: C.white, borderRadius: 16, padding: 14, fontFamily: F.body, fontSize: 15, color: C.berry, borderWidth: 1, borderColor: C.coralSoft } as const
 
   return (
-    <Step step={4} title={t('ob_circle')} sub={t('ob_circle_sub')} cta={list.length ? t('next') : t('skip')} onNext={() => router.push('/onboarding/privacy')}>
+    <Step step={4} title={t('ob_circle')} sub={t('ob_circle_sub')} cta={list.length ? t('next') : t('skip')} onNext={() => router.push('/onboarding/triggers' as Href)}>
       {list.map((c, i) => (
         <View key={i} style={{ backgroundColor: C.white, borderRadius: 16, padding: 14, flexDirection: 'row', alignItems: 'center' }}>
           <View style={{ flex: 1 }}>

@@ -1,4 +1,5 @@
-// Onboarding — Figma screens 01–12 (compressed to 6 steps for the demo).
+// Onboarding — Figma screens 01–12, compressed to 6 steps:
+// language → stage → cycle → circle → how you'll start SOS (triggers) → privacy.
 import { Stack } from 'expo-router'
 import { C } from '@/theme'
 

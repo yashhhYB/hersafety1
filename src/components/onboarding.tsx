@@ -4,7 +4,7 @@ import { Screen, Button } from '@/components/ui'
 import { C, F } from '@/theme'
 
 /** Shared frame for onboarding steps: progress dots, title, body, bottom button. */
-export function Step({ step, total = 5, title, sub, children, cta, onNext, disabled }: {
+export function Step({ step, total = 6, title, sub, children, cta, onNext, disabled }: {
   step: number; total?: number; title: string; sub?: string; children?: ReactNode; cta: string; onNext: () => void; disabled?: boolean
 }) {
   return (
