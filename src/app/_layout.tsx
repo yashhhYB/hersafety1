@@ -57,6 +57,8 @@ export default function RootLayout() {
         <Stack.Screen name="settings" options={{ animation: 'slide_from_right' }} />
         <Stack.Screen name="calculator" options={{ animation: 'none', gestureEnabled: false }} />
         <Stack.Screen name="diary" options={{ animation: 'slide_from_right' }} />
+        <Stack.Screen name="sos-triggers" options={{ animation: 'slide_from_right' }} />
+        <Stack.Screen name="expecting" options={{ animation: 'slide_from_right' }} />
       </Stack>
     </>
   )

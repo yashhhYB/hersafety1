@@ -7,7 +7,7 @@
 //    and the check-in timer + backup notifications + auto-SOS stay exactly as before.
 import { useEffect, useRef, useState } from 'react'
 import { ActivityIndicator, Linking, Pressable, ScrollView, Text, TextInput, View } from 'react-native'
-import { router } from 'expo-router'
+import { router, useLocalSearchParams } from 'expo-router'
 import * as Haptics from 'expo-haptics'
 import { ChevronLeft, MapPin, Moon, Navigation, Search, Sun, Timer } from 'lucide-react-native'
 import { NightWalk } from '@/components/illustrations'
@@ -65,6 +65,13 @@ export default function SafeWalk() {
   const share = useLiveShare('safewalk', onFix)
 
   useEffect(() => { getContacts().then(setContacts) }, [])
+  // Deep links: /safewalk?preset=hospital (saved delivery hospital) or /safewalk?q=<place name>
+  const params = useLocalSearchParams<{ preset?: string; q?: string }>()
+  useEffect(() => {
+    if (params.preset === 'hospital') {
+      getProfile().then((p) => { if (p?.hospital) pick({ name: p.hospital.name, detail: '', lat: p.hospital.lat, lon: p.hospital.lon }) })
+    } else if (params.q) setQuery(params.q)
+  }, [params.preset, params.q])
   useEffect(() => {
     currentPosition().then((p) => (p ? setHere([p.lat, p.lon]) : setLocFailed(true)))
   }, [])

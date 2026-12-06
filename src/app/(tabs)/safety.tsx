@@ -11,6 +11,8 @@ import { currentPosition, call } from '@/lib/sos'
 import helplines from '@/data/helplines.json'
 import { C, F } from '@/theme'
 import { useLang } from '@/lib/i18n'
+import { looksMaternity } from '@/lib/pregnancy'
+import { getProfile } from '@/lib/storage'
 
 const PUNE = { lat: 18.5204, lon: 73.8567 }
 
@@ -19,11 +21,13 @@ export default function Safety() {
   const [here, setHere] = useState<{ lat: number; lon: number } | null>(null)
   const [places, setPlaces] = useState<Place[]>([])
   const [note, setNote] = useState('')
-  const [kind, setKind] = useState<PlaceKind | 'all'>('all')
-  const shown = kind === 'all' ? places : places.filter((p) => p.kind === kind)
+  const [kind, setKind] = useState<PlaceKind | 'all' | 'maternity'>('all')
+  const [expecting, setExpecting] = useState(false)
+  const shown = kind === 'all' ? places : kind === 'maternity' ? places.filter((p) => p.kind === 'hospital' && looksMaternity(p.name)) : places.filter((p) => p.kind === kind)
 
   useEffect(() => {
-    (async () => {
+    getProfile().then((p) => { const e = p?.lifeStage === 'pregnant' || p?.lifeStage === 'postpartum'; setExpecting(e); if (e) setKind('maternity') })
+    ;(async () => {
       const p = await currentPosition()
       const pos = p ?? PUNE
       if (!p) setNote('Location is off — showing Pune. Turn on location for real results.')
@@ -50,11 +54,11 @@ export default function Safety() {
         <Text style={{ fontFamily: F.display, fontSize: 22, color: C.berry, marginTop: 6 }}>{t('nearby_help')}</Text>
         {note ? <Card bg={C.butter}><Body style={{ color: C.butterInk }}>{note}</Body></Card> : null}
         <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 8 }}>
-          {(['all', 'police', 'hospital', 'pharmacy'] as const).map((k) => (
+          {([...(expecting ? ['maternity' as const] : []), 'all', 'police', 'hospital', 'pharmacy'] as const).map((k) => (
             <Pressable key={k} onPress={() => setKind(k)} accessibilityRole="radio" accessibilityState={{ selected: kind === k }}
               style={{ flexDirection: 'row', alignItems: 'center', gap: 6, borderRadius: 999, paddingHorizontal: 14, paddingVertical: 8, backgroundColor: kind === k ? C.berry : C.white, borderWidth: 1, borderColor: C.coralSoft }}>
-              {k !== 'all' && <View style={{ width: 10, height: 10, borderRadius: 5, backgroundColor: dotColor[k] }} />}
-              <Text style={{ fontFamily: F.semi, color: kind === k ? '#fff' : C.berry }}>{t(k === 'all' ? 'f_all' : (`k_${k}` as Key))}</Text>
+              {k !== 'all' && <View style={{ width: 10, height: 10, borderRadius: 5, backgroundColor: k === 'maternity' ? C.lilacInk : dotColor[k] }} />}
+              <Text style={{ fontFamily: F.semi, color: kind === k ? '#fff' : C.berry }}>{t(k === 'all' ? 'f_all' : k === 'maternity' ? 'f_maternity' : (`k_${k}` as Key))}</Text>
             </Pressable>
           ))}
         </View>

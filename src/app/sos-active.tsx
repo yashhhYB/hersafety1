@@ -1,7 +1,8 @@
 import { useEffect, useState } from 'react'
 import { Text, View } from 'react-native'
-import { router } from 'expo-router'
-import { Screen, Button, Body } from '@/components/ui'
+import { router, useLocalSearchParams } from 'expo-router'
+import { Screen, Button, Body, Tag } from '@/components/ui'
+import { weeksFromDueDate } from '@/lib/pregnancy'
 import { alertCircle, buildSosMessage, call, currentPosition } from '@/lib/sos'
 import { getContacts, getProfile } from '@/lib/storage'
 import { useLiveShare } from '@/lib/useLiveShare'
@@ -13,6 +14,8 @@ import { Pressable } from 'react-native'
 
 export default function SosActive() {
   const { t, lang } = useLang()
+  const { test } = useLocalSearchParams<{ test?: string }>()
+  const isTest = test === '1'
   const [alarm, setAlarm] = useState(false)
   const [approx, setApprox] = useState(false)
   useEffect(() => () => stopAlarm(), [])
@@ -30,7 +33,8 @@ export default function SosActive() {
       const profile = await getProfile()
       // Pregnant / just-delivered women: responders must know first (ambulance + hospital).
       const pregnant = profile?.lifeStage === 'pregnant' || profile?.lifeStage === 'postpartum'
-      const msg = buildSosMessage(pos?.lat ?? null, pos?.lon ?? null, started?.live ? started.link : null, { pregnant })
+      const weeks = profile?.lifeStage === 'pregnant' && profile.dueDate ? weeksFromDueDate(profile.dueDate) : null
+      const msg = buildSosMessage(pos?.lat ?? null, pos?.lon ?? null, started?.live ? started.link : null, { pregnant, weeks, test: isTest })
       setStatus(contacts.length ? `Opening SMS to ${contacts.length} people in your Safety Circle…` : 'No Safety Circle yet — sharing via WhatsApp.')
       const via = await alertCircle(contacts, msg)
       setStatus(via === 'sms' ? 'Alert sent from your SMS app. Now call 112.' : 'Shared. Now call 112.')
@@ -40,6 +44,7 @@ export default function SosActive() {
   return (
     <Screen bg={C.berry}>
       <View style={{ flex: 1, padding: 24, justifyContent: 'center', gap: 16 }}>
+        {isTest && <Tag label={t('test_mode_banner')} tint="butter" />}
         <Text style={{ fontFamily: F.display, fontSize: 34, color: '#fff' }}>{t('help_alerted')}</Text>
         <Body style={{ color: '#fff', opacity: 0.85 }}>{status}</Body>
         {live && (

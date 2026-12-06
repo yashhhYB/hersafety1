@@ -1,23 +1,32 @@
-import { useEffect, useRef, useState } from 'react'
-import { Pressable, Text, View } from 'react-native'
-import { router, useLocalSearchParams } from 'expo-router'
+import { useCallback, useEffect, useRef, useState } from 'react'
+import { Pressable, ScrollView, Text, View } from 'react-native'
+import { router, useFocusEffect, useLocalSearchParams, type Href } from 'expo-router'
 import * as Haptics from 'expo-haptics'
-import { Screen, Button, Body } from '@/components/ui'
-import { C, F } from '@/theme'
+import Animated, { useSharedValue, useAnimatedStyle, withRepeat, withTiming, Easing } from 'react-native-reanimated'
+import { Power, Smartphone, Vibrate, FlaskConical, ChevronRight } from 'lucide-react-native'
+import { Screen, Button, Body, Small, Tag } from '@/components/ui'
+import { C, F, T } from '@/theme'
 import { useLang } from '@/lib/i18n'
+import { getTriggerPrefs, DEFAULT_TRIGGERS, type TriggerPrefs } from '@/lib/storage'
+import { SOURCE_LABEL, type SosSource } from '@/lib/powerTrigger'
 
-// Hold the button 1 s (or shake 3×) → 3-2-1 countdown with Cancel → SOS Active.
+// Hold the button → 3-2-1 countdown with Cancel → SOS Active.
+// Also opened by: power ×2 (native watcher), shake, notification, deep link hersafety://sos?auto=1&src=…
 export default function Sos() {
-  const { auto } = useLocalSearchParams<{ auto?: string }>()
+  const { auto, src, test } = useLocalSearchParams<{ auto?: string; src?: string; test?: string }>()
   const { t } = useLang()
   const [n, setN] = useState<number | null>(null)
+  const [prefs, setPrefs] = useState<TriggerPrefs>(DEFAULT_TRIGGERS)
   const timer = useRef<ReturnType<typeof setTimeout> | null>(null)
+  const isTest = test === '1'
+  const source = (src as SosSource | undefined) ?? (auto === '1' ? 'shake' : 'button')
 
+  useFocusEffect(useCallback(() => { getTriggerPrefs().then(setPrefs) }, []))
   useEffect(() => { if (auto === '1' && n === null) setN(3) }, [auto])
 
   useEffect(() => {
     if (n === null) return
-    if (n === 0) { setN(null); router.push('/sos-active'); return }
+    if (n === 0) { setN(null); router.push((isTest ? '/sos-active?test=1' : '/sos-active') as Href); return }
     Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Heavy)
     timer.current = setTimeout(() => setN(n - 1), 1000)
     return () => { if (timer.current) clearTimeout(timer.current) }
@@ -25,30 +34,88 @@ export default function Sos() {
 
   return (
     <Screen bg={C.berry}>
-      <View style={{ flex: 1, alignItems: 'center', justifyContent: 'center', padding: 24, gap: 28 }}>
-        {n === null ? (
-          <>
-            <Text style={{ fontFamily: F.display, fontSize: 28, color: '#fff', textAlign: 'center' }}>{t('hold_sos')}</Text>
-            <Pressable
-              onLongPress={() => setN(3)}
-              delayLongPress={800}
-              accessibilityLabel="Hold for SOS"
-              style={({ pressed }) => ({
-                width: 230, height: 230, borderRadius: 115, backgroundColor: C.coral, alignItems: 'center', justifyContent: 'center',
-                borderWidth: 22, borderColor: pressed ? 'rgba(255,90,121,0.6)' : 'rgba(255,90,121,0.25)',
-              })}>
-              <Text style={{ fontFamily: F.display, fontSize: 48, color: '#fff' }}>SOS</Text>
+      {n === null ? (
+        <ScrollView contentContainerStyle={{ padding: 24, gap: 20, alignItems: 'center', paddingBottom: 40 }}>
+          {isTest && <Tag label={t('test_mode_banner')} tint="butter" />}
+          <Text style={{ fontFamily: F.display, fontSize: T.h1, color: '#fff', textAlign: 'center', marginTop: 8 }}>{t('hold_sos')}</Text>
+          <Body style={{ color: '#fff', opacity: 0.75, textAlign: 'center', marginTop: -8 }}>{t('sos_sub')}</Body>
+          <BigButton onHold={() => setN(3)} />
+          <Small color="rgba(255,255,255,0.7)">{t('hold_3')}</Small>
+
+          <View style={{ alignSelf: 'stretch', backgroundColor: 'rgba(255,255,255,0.08)', borderRadius: 24, padding: 6, marginTop: 8 }}>
+            <Pressable onPress={() => router.push('/sos-triggers' as Href)} style={{ flexDirection: 'row', alignItems: 'center', padding: 12, gap: 8 }}>
+              <Text style={{ fontFamily: F.bold, color: '#fff', fontSize: T.body, flex: 1 }}>{t('sos_ways')}</Text>
+              <ChevronRight color="#fff" size={18} />
             </Pressable>
-            <Body style={{ color: '#fff', opacity: 0.8, textAlign: 'center' }}>{t('shake_hint')}</Body>
-          </>
-        ) : (
-          <>
-            <Body style={{ color: '#fff' }}>{t('alerting_in')}</Body>
-            <Text style={{ fontFamily: F.display, fontSize: 140, color: '#fff' }}>{n}</Text>
-            <Button label={t('cancel_ok')} variant="white" style={{ alignSelf: 'stretch' }} onPress={() => setN(null)} />
-          </>
-        )}
-      </View>
+            <TriggerRow Icon={Power} label={t('trig_power')} on={prefs.power} onLabel={t('on')} offLabel={t('off')} onPress={() => router.push('/sos-triggers' as Href)} />
+            <TriggerRow Icon={Smartphone} label={t('trig_phone')} hint={t('trig_phone_sub')} onPress={() => router.push('/sos-triggers' as Href)} />
+            <TriggerRow Icon={Vibrate} label={t('trig_shake')} on={prefs.shake} onLabel={t('on')} offLabel={t('off')} onPress={() => router.push('/sos-triggers' as Href)} />
+          </View>
+
+          <Button label={t('trig_test')} icon={FlaskConical} variant="white" style={{ alignSelf: 'stretch', backgroundColor: 'rgba(255,255,255,0.12)', borderColor: 'rgba(255,255,255,0.25)' }}
+            onPress={() => router.push('/sos?test=1&auto=1&src=test' as Href)} />
+          <Small color="rgba(255,255,255,0.55)" style={{ textAlign: 'center' }}>{t('trig_test_sub')}</Small>
+        </ScrollView>
+      ) : (
+        <View style={{ flex: 1, alignItems: 'center', justifyContent: 'center', padding: 24, gap: 24 }}>
+          {isTest && <Tag label={t('test_mode_banner')} tint="butter" />}
+          <Small color="rgba(255,255,255,0.7)">{SOURCE_LABEL[source] ?? SOURCE_LABEL.button}</Small>
+          <Body style={{ color: '#fff' }}>{t('alerting_in')}</Body>
+          <Text style={{ fontFamily: F.display, fontSize: 150, color: '#fff', lineHeight: 160 }}>{n}</Text>
+          <Button label={t('cancel_ok')} variant="white" style={{ alignSelf: 'stretch', paddingVertical: 20 }} onPress={() => setN(null)} />
+        </View>
+      )}
     </Screen>
+  )
+}
+
+function BigButton({ onHold }: { onHold: () => void }) {
+  const pulse = useSharedValue(0)
+  useEffect(() => { pulse.value = withRepeat(withTiming(1, { duration: 1600, easing: Easing.out(Easing.quad) }), -1, false) }, [])
+  const r1 = useAnimatedStyle(() => {
+    const p = pulse.value
+    return { transform: [{ scale: 1 + p * 0.45 }], opacity: 0.45 * (1 - p) }
+  })
+  const r2 = useAnimatedStyle(() => {
+    const p = (pulse.value + 0.5) % 1
+    return { transform: [{ scale: 1 + p * 0.45 }], opacity: 0.45 * (1 - p) }
+  })
+  return (
+    <View style={{ width: 280, height: 280, alignItems: 'center', justifyContent: 'center' }}>
+      <Animated.View style={[{ position: 'absolute', width: 220, height: 220, borderRadius: 110, backgroundColor: C.coral }, r1]} />
+      <Animated.View style={[{ position: 'absolute', width: 220, height: 220, borderRadius: 110, backgroundColor: C.coral }, r2]} />
+      <Pressable
+        onLongPress={onHold}
+        delayLongPress={1000}
+        accessibilityRole="button"
+        accessibilityLabel="Hold for SOS"
+        style={({ pressed }) => ({
+          width: 220, height: 220, borderRadius: 110, backgroundColor: C.coral, alignItems: 'center', justifyContent: 'center',
+          borderWidth: 14, borderColor: pressed ? 'rgba(255,255,255,0.55)' : 'rgba(255,255,255,0.18)', transform: [{ scale: pressed ? 0.96 : 1 }],
+        })}>
+        <Text style={{ fontFamily: F.display, fontSize: 52, color: '#fff', letterSpacing: 1 }}>SOS</Text>
+      </Pressable>
+    </View>
+  )
+}
+
+function TriggerRow({ Icon, label, hint, on, onLabel, offLabel, onPress }: {
+  Icon: typeof Power; label: string; hint?: string; on?: boolean; onLabel?: string; offLabel?: string; onPress: () => void
+}) {
+  return (
+    <Pressable onPress={onPress} style={{ flexDirection: 'row', alignItems: 'center', gap: 12, paddingHorizontal: 12, paddingVertical: 10 }}>
+      <View style={{ width: 36, height: 36, borderRadius: 12, backgroundColor: 'rgba(255,255,255,0.12)', alignItems: 'center', justifyContent: 'center' }}>
+        <Icon color="#fff" size={18} />
+      </View>
+      <View style={{ flex: 1 }}>
+        <Text style={{ fontFamily: F.semi, color: '#fff', fontSize: 14 }}>{label}</Text>
+        {hint ? <Text style={{ fontFamily: F.body, color: 'rgba(255,255,255,0.6)', fontSize: 12 }}>{hint}</Text> : null}
+      </View>
+      {on !== undefined ? (
+        <View style={{ backgroundColor: on ? C.mint : 'rgba(255,255,255,0.15)', borderRadius: 999, paddingHorizontal: 10, paddingVertical: 4 }}>
+          <Text style={{ fontFamily: F.bold, fontSize: 11, color: on ? C.mintInk : '#fff' }}>{on ? onLabel : offLabel}</Text>
+        </View>
+      ) : null}
+    </Pressable>
   )
 }

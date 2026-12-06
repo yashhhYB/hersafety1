@@ -127,3 +127,58 @@ export function LearnBook({ size = 120 }: P) {
     </Svg>
   )
 }
+
+/** Phone with the side power button pressed twice — SOS trigger setup. */
+export function PowerPress({ size = 160 }: P) {
+  return (
+    <Svg width={size} height={size} viewBox="0 0 200 200">
+      <Circle cx="100" cy="100" r="92" fill={C.coralSoft} />
+      <Rect x="62" y="34" width="76" height="140" rx="16" fill={C.berry} />
+      <Rect x="70" y="46" width="60" height="116" rx="10" fill="#FFF7F8" />
+      <Rect x="138" y="72" width="6" height="26" rx="3" fill={C.coral} />
+      <Path d="M152 70 a20 20 0 0 1 0 30 M160 62 a30 30 0 0 1 0 46" stroke={C.coral} strokeWidth="4" fill="none" strokeLinecap="round" />
+      <Circle cx="100" cy="104" r="22" fill={C.coral} />
+      <Path d="M100 92 v14 M100 112 v3" stroke="#fff" strokeWidth="5" strokeLinecap="round" />
+      <Rect x="88" y="150" width="24" height="4" rx="2" fill={C.berry} opacity={0.3} />
+      <G transform="translate(150 118)">
+        <Rect x="0" y="0" width="22" height="22" rx="7" fill={C.white} />
+        <Path d="M6 11 l4 4 l7 -8" stroke={C.mintInk} strokeWidth="3" fill="none" strokeLinecap="round" strokeLinejoin="round" />
+      </G>
+    </Svg>
+  )
+}
+
+/** Expecting mother with a heart — Expecting mode. */
+export function ExpectingMom({ size = 150 }: P) {
+  return (
+    <Svg width={size} height={size} viewBox="0 0 200 200">
+      <Circle cx="100" cy="100" r="92" fill={C.lilac} />
+      <Path d="M62 196 C64 140 74 124 100 124 C126 124 136 140 138 196 Z" fill={C.lilacInk} />
+      <Ellipse cx="104" cy="156" rx="22" ry="20" fill={C.lilacInk} />
+      <Ellipse cx="106" cy="156" rx="18" ry="16" fill="#7A66D9" />
+      <Rect x="92" y="104" width="16" height="22" rx="6" fill={skin2} />
+      <Path d="M68 84 C66 48 86 34 102 34 C124 34 138 52 134 86 C134 112 128 126 136 140 C118 132 112 120 112 120 L90 120 C90 120 84 134 66 140 C74 124 70 110 68 84 Z" fill={hair} />
+      <Ellipse cx="100" cy="82" rx="24" ry="28" fill={skin2} />
+      <Path d="M76 74 C82 54 120 50 126 74 C112 66 92 64 76 74 Z" fill={hair} />
+      <Circle cx="91" cy="84" r="2.8" fill={C.berry} />
+      <Circle cx="110" cy="84" r="2.8" fill={C.berry} />
+      <Path d="M92 97 Q100 103 109 97" stroke={C.berry} strokeWidth="3" fill="none" strokeLinecap="round" />
+      <Path d="M140 100 C136 92 124 96 128 106 L140 118 L152 106 C156 96 144 92 140 100 Z" fill={C.coral} />
+      <Circle cx="48" cy="60" r="4" fill={C.coral} opacity={0.5} />
+      <Circle cx="160" cy="150" r="3" fill={C.coral} opacity={0.5} />
+    </Svg>
+  )
+}
+
+/** Verified-guardian badge — shield with a check and a small heart. */
+export function GuardianBadge({ size = 64 }: P) {
+  return (
+    <Svg width={size} height={size} viewBox="0 0 64 64">
+      <Path d="M32 4 L56 13 V32 C56 46 44 56 32 60 C20 56 8 46 8 32 V13 Z" fill={C.lilacInk} />
+      <Path d="M32 10 L50 17 V32 C50 42 41 50 32 53 C23 50 14 42 14 32 V17 Z" fill="#fff" opacity={0.15} />
+      <Path d="M21 32 l8 8 l15 -16" stroke="#fff" strokeWidth="5" fill="none" strokeLinecap="round" strokeLinejoin="round" />
+      <Circle cx="50" cy="12" r="9" fill={C.coral} />
+      <Path d="M50 9 C48.5 6.5 45 8 46.5 11 L50 15 L53.5 11 C55 8 51.5 6.5 50 9 Z" fill="#fff" />
+    </Svg>
+  )
+}

@@ -5,6 +5,7 @@ import AsyncStorage from '@react-native-async-storage/async-storage'
 import { EXTRA, enExtra } from './i18n-extra'
 import { EXTRA2, enExtra2 } from './i18n-extra2'
 import { EXTRA3, enExtra3 } from './i18n-extra3'
+import { EXTRA4, enExtra4 } from './i18n-extra4'
 
 export const LANGS = [
   { code: 'en', label: 'English' },
@@ -40,7 +41,7 @@ const en = {
   not_medical: 'General information, not medical advice.',
 }
 type BaseDict = typeof en
-type Dict = BaseDict & typeof enExtra & typeof enExtra2 & typeof enExtra3
+type Dict = BaseDict & typeof enExtra & typeof enExtra2 & typeof enExtra3 & typeof enExtra4
 export type Key = keyof Dict
 
 const hi: BaseDict = {
@@ -164,8 +165,8 @@ const te: BaseDict = {
 }
 
 export const DICTS: Record<Lang, Dict> = {
-  en: { ...en, ...EXTRA.en, ...EXTRA2.en, ...EXTRA3.en }, hi: { ...hi, ...EXTRA.hi, ...EXTRA2.hi, ...EXTRA3.hi }, mr: { ...mr, ...EXTRA.mr, ...EXTRA2.mr, ...EXTRA3.mr },
-  ta: { ...ta, ...EXTRA.ta, ...EXTRA2.ta, ...EXTRA3.ta }, bn: { ...bn, ...EXTRA.bn, ...EXTRA2.bn, ...EXTRA3.bn }, te: { ...te, ...EXTRA.te, ...EXTRA2.te, ...EXTRA3.te },
+  en: { ...en, ...EXTRA.en, ...EXTRA2.en, ...EXTRA3.en, ...EXTRA4.en }, hi: { ...hi, ...EXTRA.hi, ...EXTRA2.hi, ...EXTRA3.hi, ...EXTRA4.hi }, mr: { ...mr, ...EXTRA.mr, ...EXTRA2.mr, ...EXTRA3.mr, ...EXTRA4.mr },
+  ta: { ...ta, ...EXTRA.ta, ...EXTRA2.ta, ...EXTRA3.ta, ...EXTRA4.ta }, bn: { ...bn, ...EXTRA.bn, ...EXTRA2.bn, ...EXTRA3.bn, ...EXTRA4.bn }, te: { ...te, ...EXTRA.te, ...EXTRA2.te, ...EXTRA3.te, ...EXTRA4.te },
 }
 
 let current: Lang = 'en'

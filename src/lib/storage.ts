@@ -26,7 +26,30 @@ export async function saveCycle(s: CycleSettings) {
 }
 
 export type LifeStage = 'teen' | 'young' | 'married' | 'ttc' | 'pregnant' | 'postpartum' | 'menopause'
-export interface Profile { onboarded: boolean; lifeStage: LifeStage }
+export interface Profile {
+  onboarded: boolean
+  lifeStage: LifeStage
+  /** First name, only for the greeting. Optional. */
+  name?: string
+  /** Expected due date (YYYY-MM-DD) when lifeStage is 'pregnant'. Stays on the phone. */
+  dueDate?: string
+  /** Baby's birth date (YYYY-MM-DD) when lifeStage is 'postpartum'. */
+  birthDate?: string
+  /** Delivery / preferred hospital for the one-tap SafeWalk preset. */
+  hospital?: { name: string; lat: number; lon: number }
+}
+
+/** How SOS can be started besides the button. Saved on the phone. */
+export interface TriggerPrefs { power: boolean; shake: boolean; silent: boolean }
+const TRIGGERS = 'hs.triggers'
+export const DEFAULT_TRIGGERS: TriggerPrefs = { power: false, shake: false, silent: false }
+export async function getTriggerPrefs(): Promise<TriggerPrefs> {
+  const raw = await AsyncStorage.getItem(TRIGGERS)
+  return raw ? { ...DEFAULT_TRIGGERS, ...(JSON.parse(raw) as Partial<TriggerPrefs>) } : DEFAULT_TRIGGERS
+}
+export async function saveTriggerPrefs(p: TriggerPrefs) {
+  await AsyncStorage.setItem(TRIGGERS, JSON.stringify(p))
+}
 const PROFILE = 'hs.profile'
 
 export async function getProfile(): Promise<Profile | null> {

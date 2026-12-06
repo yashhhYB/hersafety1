@@ -1,8 +1,9 @@
 # v2 roadmap — sprints (prompts in prompts/CURSOR-SPRINTS.md)
-- [ ] S0 Foundations: dev-client, tokens, illustration library, 5-tab shell, Home per v3
+- [x] S0 Foundations: tokens v2 (`src/theme.ts`: T/S/SHADOW/TINT), UI kit v2 (`ui.tsx`: IconTile, Row, Chip, Avatar, Progress, TopBar, Tag), 3 new illustrations, raised-SOS tab bar, Home per v3 (greeting by name, today's care with water tap, stay safe, your circle, power-button nudge)
 - [x] S1 pre-work: `powerTrigger.ts` (double-press detection, tested), `SosSource`, pregnancy line in SOS/SafeWalk alerts
-- [ ] S1 SOS v2: power-button ×2 service, Emergency-SOS setup guide, state machine, delivery pipeline, recipient status, tile/notification/widget, silent, duress, test mode, battery fixer
+- [x] S1a Power-button ×2: native module `modules/sos-gesture` (Kotlin foreground service, screen off/on detector = port of powerTrigger.ts, full-screen intent → `hersafety://sos?auto=1&src=power`, boot restart), config plugin `plugins/withSosGesture.js` (showWhenLocked/turnScreenOn), JS wrapper safe in Expo Go, `useSosTriggers` hook, `sos-triggers` screen (power / phone Emergency SOS guide / silent / practice / shake under Advanced), battery + full-screen-intent settings shortcuts, SOS tab redesign with pulse + source label + TEST mode
+- [ ] S1b SOS v2 delivery: state machine, push→server-SMS→composer pipeline, recipient status rows, Quick Settings tile, widget, duress PIN, audio note
 - [ ] S2 Circle v2 + Guardian network: invites, roles, acks; guardian onboarding, dispatch cascade, respond flow, reports
 - [ ] S3 Care v2: today's care by phase, reminders, Pain Intelligence, doctor pack
-- [ ] S4 Expecting + after-birth modes with clinical rule tables
+- [~] S4 Expecting + after-birth: `src/lib/pregnancy.ts` (weeks/trimester/danger signs/tips, tested), `expecting` screen (date, danger signs → one-tap SOS, hospital preset → `/safewalk?preset=hospital`, trimester tips, Tele-MANAS), Home Expecting card, maternity filter in Nearby, weeks in SOS message. Left: rest-spot/stairs scoring in routes, kick counter, ANC reminders
 - [ ] S5 Trust & release: privacy centre, shared-phone mode, metrics, accessibility, Play closed test
