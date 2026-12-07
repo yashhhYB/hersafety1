@@ -80,7 +80,7 @@ export default function Home() {
             <View style={{ gap: 8, flex: 1 }}>
               <Text style={{ fontFamily: F.bold, fontSize: 11, color: C.white, letterSpacing: 1 }}>{t(`phase_${phase}` as Key).toUpperCase()}</Text>
               <Text style={{ fontFamily: F.display, fontSize: 22, lineHeight: 25, color: C.white }}>{next === 0 ? t('period_today') : t('period_range', { n: next })}</Text>
-              <Pressable onPress={() => router.push('/log')} style={{ alignSelf: 'flex-start', backgroundColor: C.white, borderRadius: 16, paddingHorizontal: 14, paddingVertical: 8 }}>
+              <Pressable onPress={() => router.push('/log')} hitSlop={6} accessibilityRole="button" style={{ alignSelf: 'flex-start', backgroundColor: C.white, borderRadius: 16, paddingHorizontal: 14, paddingVertical: 8 }}>
                 <Text style={{ fontFamily: F.bold, fontSize: 13, color: C.coralDark }}>{t('log_plus')}</Text>
               </Pressable>
             </View>
@@ -104,7 +104,7 @@ export default function Home() {
           <View style={{ gap: 12 }}>
             <View style={{ flexDirection: 'row', justifyContent: 'space-between', alignItems: 'baseline' }}>
               <Text style={{ fontFamily: F.bold, fontSize: 17, color: C.berry }}>{t('todays_care')}</Text>
-              <Pressable onPress={() => router.navigate('/care')}><Text style={{ fontFamily: F.bold, fontSize: 12, color: C.coralDark }}>{t('see_all')}</Text></Pressable>
+              <Pressable onPress={() => router.navigate('/care')} hitSlop={14} accessibilityRole="link"><Text style={{ fontFamily: F.bold, fontSize: 12, color: C.coralDark }}>{t('see_all')}</Text></Pressable>
             </View>
             <View style={{ flexDirection: 'row', gap: 10 }}>
               <IconSquare Icon={Flame} bg={C.coralSoft} fg={C.coralDark} label={t('cramps')} onPress={() => router.push('/care-topic?t=cramps' as Href)} />

@@ -1,13 +1,13 @@
 # Cursor sprint prompts — HerSafety v2
 
-Open the project in Cursor (Agent mode, Claude). Paste **one sprint at a time**. Each prompt is self-contained; Cursor will read `docs/UPGRADE-PLAN-v2.md` and `.cursor/rules/hersafety.mdc` automatically. After each sprint: run `1-SETUP.bat` (tests + tsc), look at the app with `2-RUN-ON-PHONE.bat` or an EAS dev build, then `10-PUSH-TO-GITHUB.bat`.
+Open the project in Cursor (Agent mode, Claude). Paste **one sprint at a time**. Each prompt is self-contained; Cursor will read `docs/dev/UPGRADE-PLAN-v2.md` and `.cursor/rules/hersafety.mdc` automatically. After each sprint: run `windows/1-SETUP.bat` (tests + tsc), look at the app with `windows/2-RUN-ON-PHONE.bat` or an EAS dev build, then `windows/10-PUSH-TO-GITHUB.bat`.
 
 ---
 
 ## S0 — Foundations: dev-client, tokens, illustrations, v3 navigation
 
 ```
-Read docs/UPGRADE-PLAN-v2.md sections 3 and 5, and .kiro/steering/design.md.
+Read docs/dev/UPGRADE-PLAN-v2.md sections 3 and 5, and .kiro/steering/design.md.
 
 Goal: make the v3 design the real app shell, without breaking any existing feature.
 
@@ -24,7 +24,7 @@ Do not touch supabase/ in this sprint. Summarise what changed in docs/FEATURE-RE
 ## S1 — SOS v2: reliable, multi-channel, triggerable from the lock screen
 
 ```
-Read docs/UPGRADE-PLAN-v2.md pillar A and section 5. Current SOS code: src/app/(tabs)/sos.tsx, src/app/sos-active.tsx, src/lib/sos.ts, src/lib/alarm.ts, src/lib/live.ts, src/lib/useLiveShare.ts.
+Read docs/dev/UPGRADE-PLAN-v2.md pillar A and section 5. Current SOS code: src/app/(tabs)/sos.tsx, src/app/sos-active.tsx, src/lib/sos.ts, src/lib/alarm.ts, src/lib/live.ts, src/lib/useLiveShare.ts.
 
 Build:
 1. src/lib/sosMachine.ts — a pure state machine: idle → arming(3 s, cancellable) → sending → active → resolved | falseAlarm | duress. Inputs: trigger(source), cancel, pinOk, duressPin, markSafe, timeout. Unit-test every transition with vitest.
@@ -40,13 +40,13 @@ Build:
 5. Modes: Silent SOS (no sound/haptics, shows the calculator screen, alert still goes), Duress PIN (settings; "stopping" the SOS with it keeps tracking and sends a silent NOT-safe push), Test/Rehearse SOS (one chosen contact, message clearly says TEST, outcome=test).
 6. Battery-saver fixer: detect Xiaomi/Vivo/Oppo/Realme/Samsung and show a one-tap sheet that opens the right settings page (autostart / battery optimisation ignore).
 7. SOS active screen per v3 canvas: timer, "Help is on the way", recipient rows with status chips (SMS & WhatsApp sent / seen just now), guardian row placeholder, "Recording audio — stays on your phone" toggle (expo-av, local only), Call 112, "I'm safe — stop SOS (PIN)".
-8. Strings in 6 languages; FEATURE-REVIEW "v2 — S1"; add `11-TEST-SOS-DELIVERY.bat` that runs scripts/test-sos-delivery.mjs against Supabase with the anon key: creates an alert, 2 recipients, marks delivered/seen, asserts timings.
+8. Strings in 6 languages; FEATURE-REVIEW "v2 — S1"; add `windows/11-TEST-SOS-DELIVERY.bat` that runs scripts/test-sos-delivery.mjs against Supabase with the anon key: creates an alert, 2 recipients, marks delivered/seen, asserts timings.
 ```
 
 ## S2 — Circle v2 + Guardian network
 
 ```
-Read docs/UPGRADE-PLAN-v2.md pillar C and the v3 screens: Guardians, BecomeGuardian, GuardianAlert, GuardianRespond (described in docs/DESIGN-V3-NOTES.md).
+Read docs/dev/UPGRADE-PLAN-v2.md pillar C and the v3 screens: Guardians, BecomeGuardian, GuardianAlert, GuardianRespond (described in docs/dev/DESIGN-V3-NOTES.md).
 
 Build:
 1. Circle v2: invite link (deep link + live page fallback), roles (family/friend/neighbour), per-member permissions (SOS, SafeWalk, period reminders opt-in), quiet hours; acknowledgement + one-tap replies ("Calling you", "On my way", "Called 112") flowing back to the SOS screen.
@@ -60,7 +60,7 @@ Build:
 ## S3 — Care v2: Today's care, reminders, Pain Intelligence, doctor pack
 
 ```
-Read docs/UPGRADE-PLAN-v2.md pillar B items 7–9 and section 4 (notifications). Existing: src/lib/logs.ts, src/components/CycleCalendar.tsx, src/app/(tabs)/care.tsx, src/lib/reminders.ts.
+Read docs/dev/UPGRADE-PLAN-v2.md pillar B items 7–9 and section 4 (notifications). Existing: src/lib/logs.ts, src/components/CycleCalendar.tsx, src/app/(tabs)/care.tsx, src/lib/reminders.ts.
 
 Build:
 1. Today's care by phase (v3 Period care screen): phase strip (Period/Follicular/Ovulation/Luteal), cards Cramp relief, Mood, Water (n/8 tap to add), Move (15-min routine by phase), Hygiene check (pad/cup timer every 4–6 h, user-set), Learn by life stage. Each card = 1-tap log + one 1-minute helpful action with an illustration.
@@ -74,7 +74,7 @@ Build:
 ## S4 — Expecting mode (mother-first) + after-birth
 
 ```
-Read docs/UPGRADE-PLAN-v2.md pillar B items 10–12. Life stages today: teen, adult, menopause (src/lib/storage.ts profile).
+Read docs/dev/UPGRADE-PLAN-v2.md pillar B items 10–12. Life stages today: teen, adult, menopause (src/lib/storage.ts profile).
 
 Build:
 1. New life stage "expecting" (and "postpartum"), chosen in onboarding/settings with due date or weeks. Home ring becomes Week N; Care tab becomes Mother-first timeline: this week's common changes in HER body, a daily 30-second check-in (nausea, pain, sleep, swelling, mood, movement after week 24), trend view.
@@ -89,7 +89,7 @@ Build:
 ## S5 — Trust, privacy, metrics, release
 
 ```
-Read docs/UPGRADE-PLAN-v2.md pillar D and docs/RELEASE-CHECKLIST.md.
+Read docs/dev/UPGRADE-PLAN-v2.md pillar D and docs/RELEASE-CHECKLIST.md.
 
 Build:
 1. Privacy centre: what leaves the phone and when (plain table), export my data (JSON), delete everything, per-feature consent toggles; DPDP-style notice at onboarding (6 languages).

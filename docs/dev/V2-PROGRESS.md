@@ -12,7 +12,7 @@
 - 103 unit tests, tsc clean.
 
 ## How to test the power button
-1. Run `8-BUILD-APK.bat` (EAS preview build) and install the APK.
+1. Run `windows/8-BUILD-APK.bat` (EAS preview build) and install the APK.
 2. Open HerSafety → SOS tab → *Ways to start SOS* → turn on **Power button ×2**. Allow notifications. On Xiaomi/Vivo/Oppo/Realme also allow Autostart and tap *Open phone settings* to exclude HerSafety from battery optimisation.
 3. Lock the phone. Press the power button twice quickly (off–on–off–on within ~1.5 s). The phone vibrates and the SOS countdown appears; tap *Cancel — I'm OK* within 3 s to test safely, or use *Practice SOS* first.
 
@@ -26,7 +26,7 @@ S1b delivery pipeline (push + server SMS + recipient status), S2 Circle invites/
 - **Guardian network**: guardian-side flow per design v3 — *Guardian alert* (approx-area map, 45-s window, safety tips) → *On my way → Arrived → She is safe*, Call 112 and Report at every step. Reachable from the Guardians tab when "I'm available" is on (demo badge).
 - **7 new illustrations**: StretchPose, BreatheCalm, WalkSun, HeatComfort, StrengthPose, GuardianMap, HelpingHands (plus PowerPress, ExpectingMom, GuardianBadge from step 2).
 - **Responsiveness**: `useBreakpoint()` (small < 360 px, large ≥ 600 px, clamped `scale()`); Home ring/illustrations, SOS button and Care scale with screen width; all text primitives cap font scaling so large system fonts don't break layouts; padding tightens on small phones.
-- 110 unit tests, tsc clean. Cursor CLI installed on the PC (`13-INSTALL-CURSOR-CLI.bat`); run `14-CURSOR-LOGIN.bat` once to sign in.
+- 110 unit tests, tsc clean. Cursor CLI installed on the PC (`windows/13-INSTALL-CURSOR-CLI.bat`); run `windows/14-CURSOR-LOGIN.bat` once to sign in.
 
 # Step 4 (6 Dec, night) — S1b + S2-lite + submission polish
 
@@ -41,7 +41,7 @@ S1b delivery pipeline (push + server SMS + recipient status), S2 Circle invites/
 - 130 unit tests, tsc clean, `expo config --type prebuild` OK. New screens checked at 360 × 640 in all 6 languages on the web build (no overflow, no errors).
 
 ## Not verified on a phone yet
-The tile, the notification *SOS* button and native Silent SOS were type-checked against the Android 35 SDK but not run on a device — build the APK (`8-BUILD-APK.bat`) and try: add the tile, tap it locked and unlocked, tap *SOS* on the notification, and repeat with Silent SOS on.
+The tile, the notification *SOS* button and native Silent SOS were type-checked against the Android 35 SDK but not run on a device — build the APK (`windows/8-BUILD-APK.bat`) and try: add the tile, tap it locked and unlocked, tap *SOS* on the notification, and repeat with Silent SOS on.
 
 ## Next
 S1b remainder: push → server SMS pipeline, widget, duress PIN, audio note. S2: roles, acknowledgements from contacts, guardian dispatch.

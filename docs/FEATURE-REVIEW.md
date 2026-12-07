@@ -47,7 +47,7 @@ Evidence comes from:
   7. While walking: her dot on the route, km left, "Open directions in Maps" (follows the chosen route), "Are you OK?" if she is 120 m+ off the route for 45 s (family see a warning), "You have reached!" near the end.
   8. The old timer, backup notifications and automatic SOS still work, and a timer-only mode remains.
 - **How well it works:**
-  - Live test against the real free services (`5-TEST-SAFE-ROUTE.bat` → `docs/SAFE-ROUTE-LIVE-TEST.md`): Pune ×2, Mumbai, plus two cities never queried before (Bengaluru, Delhi), day and night. Example: Mumbai Dadar → Shivaji Park at 10 PM recommended a 22-min route (78% main road, 43% lit, 18 places open late, score 71) over the 18-min fastest one (only 8% lit, score 58).
+  - Live test against the real free services (`windows/5-TEST-SAFE-ROUTE.bat` → `docs/SAFE-ROUTE-LIVE-TEST.md`): Pune ×2, Mumbai, plus two cities never queried before (Bengaluru, Delhi), day and night. Example: Mumbai Dadar → Shivaji Park at 10 PM recommended a 22-min route (78% main road, 43% lit, 18 places open late, score 71) over the 18-min fastest one (only 8% lit, score 58).
   - The live test found real problems, all fixed:
     1. When the free Overpass server was busy, routes looked like "no data" (score 10). Now the app says "Couldn't load safety data", hides scores and offers Try again.
     2. A first-time area takes 25–35 s on the free server and the app gave up at 25 s. Now each try waits up to 45 s inside a 75 s budget.
@@ -66,7 +66,7 @@ Evidence comes from:
 - **How well it works:**
   - The table has RLS on and **no direct access**: only the functions can touch it, and only with the phone's private secret.
   - Shares expire after 6 hours. SQL tests cover this.
-- **Limits:** Supabase must be set up (see `prompts/KIRO-SUPABASE-SETUP.md`). Without it, the SMS falls back to a one-time map link.
+- **Limits:** Supabase must be set up (see `docs/dev/prompts/KIRO-SUPABASE-SETUP.md`). Without it, the SMS falls back to a one-time map link.
 
 ## 4. Nearby help (free maps)
 - **How it works:**

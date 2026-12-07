@@ -181,7 +181,7 @@ export function IconSquare({ Icon, bg, fg, label, onPress, white }: {
       <View style={{ width: 72, height: 72, borderRadius: 24, backgroundColor: white ? C.white : bg, alignItems: 'center', justifyContent: 'center', ...(white ? SHADOW : {}) }}>
         <Icon color={white ? C.berry : (fg ?? C.berry)} size={27} strokeWidth={2} />
       </View>
-      <Text maxFontSizeMultiplier={1.2} numberOfLines={1} style={{ fontFamily: F.semi, fontSize: 12, color: C.berry }}>{label}</Text>
+      <Text maxFontSizeMultiplier={1.2} numberOfLines={2} style={{ fontFamily: F.semi, fontSize: 12, lineHeight: 16, color: C.berry, textAlign: 'center' }}>{label}</Text>
     </Pressable>
   )
 }

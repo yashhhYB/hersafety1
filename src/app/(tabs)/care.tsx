@@ -57,7 +57,7 @@ export default function Care() {
           {PHASES.map((ph) => (
             <View key={ph.p} style={{ flex: 1, gap: 5 }}>
               <View style={{ height: 8, borderRadius: 4, backgroundColor: ph.color }} />
-              <Text numberOfLines={1} style={{ fontFamily: ph.p === phase ? F.bold : F.semi, fontSize: 11, color: ph.p === phase ? '#4B36B8' : C.muted }}>{t(ph.k)}{ph.p === phase ? ' · now' : ''}</Text>
+              <Text numberOfLines={1} style={{ fontFamily: ph.p === phase ? F.bold : F.semi, fontSize: 11, color: ph.p === phase ? '#4B36B8' : C.muted }}>{t(ph.k)}</Text>
             </View>
           ))}
         </View>
@@ -77,7 +77,7 @@ export default function Care() {
             <Text style={{ fontFamily: F.bold, fontSize: 14, color: C.berry }}>{t('hygiene_t')}</Text>
             <Text style={{ fontFamily: F.body, fontSize: 12, color: C.muted }}>{t('hygiene_b')}</Text>
           </View>
-          <Pressable onPress={async () => { await scheduleHygieneReminder(); setReminded(true) }} style={{ backgroundColor: reminded ? C.mint : C.berry, borderRadius: 14, paddingHorizontal: 12, paddingVertical: 9 }}>
+          <Pressable onPress={async () => { await scheduleHygieneReminder(); setReminded(true) }} hitSlop={6} accessibilityRole="button" style={{ backgroundColor: reminded ? C.mint : C.berry, borderRadius: 14, paddingHorizontal: 12, paddingVertical: 9 }}>
             <Text style={{ fontFamily: F.bold, fontSize: 12, color: reminded ? C.mintInk : C.white }}>{reminded ? '✓' : t('remind_me')}</Text>
           </Pressable>
         </Card>
@@ -87,7 +87,7 @@ export default function Care() {
           <Text style={{ fontFamily: F.bold, fontSize: 15, color: C.berry }}>{t('learn_stage')}</Text>
           <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 8 }}>
             {ARTICLES.map((a, i) => (
-              <Pressable key={a.id} onPress={() => router.push({ pathname: '/learn/[id]', params: { id: a.id } })}
+              <Pressable key={a.id} hitSlop={4} accessibilityRole="button" onPress={() => router.push({ pathname: '/learn/[id]', params: { id: a.id } })}
                 style={{ backgroundColor: i === 0 ? C.berry : C.white, borderRadius: 16, paddingHorizontal: 12, paddingVertical: 8, borderWidth: 1.5, borderColor: i === 0 ? C.berry : '#EEDFE4' }}>
                 <Text style={{ fontFamily: i === 0 ? F.bold : F.semi, fontSize: 12, color: i === 0 ? C.white : C.berry }}>{a.title}</Text>
               </Pressable>

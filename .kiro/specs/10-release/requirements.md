@@ -10,7 +10,7 @@
 - The app SHALL request only permissions its features use and SHALL block camera, microphone, contacts and SMS-reading permissions.
 
 ## R3 Verification from the owner's PC
-- `7-TEST-BACKEND.bat` SHALL check, with the anon key only: Ask-AI function (EN + HI, helpline present), live-share round trip incl. route + wrong-secret refusal + no direct table read, and that both hosted pages return `text/html`.
+- `windows/7-TEST-BACKEND.bat` SHALL check, with the anon key only: Ask-AI function (EN + HI, helpline present), live-share round trip incl. route + wrong-secret refusal + no direct table read, and that both hosted pages return `text/html`.
 
 ## R4 Store compliance
 - A privacy policy URL, data-safety answers and a background-location declaration SHALL be documented in `docs/RELEASE-CHECKLIST.md`.

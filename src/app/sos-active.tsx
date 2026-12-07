@@ -3,6 +3,7 @@
 import { useEffect, useReducer, useRef, useState } from 'react'
 import { Pressable, ScrollView, Text, View } from 'react-native'
 import { router, useLocalSearchParams } from 'expo-router'
+import { useSafeAreaInsets } from 'react-native-safe-area-context'
 import { Bell, Check, RotateCw, Volume2, VolumeX, Radio, PhoneCall } from 'lucide-react-native'
 import { Screen, Tag } from '@/components/ui'
 import { weeksFromDueDate } from '@/lib/pregnancy'
@@ -18,6 +19,7 @@ import { C, F } from '@/theme'
 const BG = '#C81E45'
 const AV = ['#FFD66B', '#B8A4FF', '#7BE0C3', '#FFC2CE', '#FFE7A3']
 const STATUS_KEY: Record<RecipientStatus, Key> = { queued: 'rs_queued', opened: 'rs_opened', sent: 'rs_sent', failed: 'rs_failed' }
+const PILL_SLOP = { top: 4, bottom: 4, left: 2, right: 2 }
 const STATUS_BG: Record<RecipientStatus, string> = { queued: 'rgba(255,255,255,0.18)', opened: '#FFD66B', sent: '#7BE0C3', failed: '#fff' }
 
 function statusKey(s: SosSession): Key {
@@ -33,6 +35,7 @@ function statusKey(s: SosSession): Key {
 export default function SosActive() {
   const { t, lang } = useLang()
   const { pad } = useBreakpoint()
+  const insets = useSafeAreaInsets()
   const { test } = useLocalSearchParams<{ test?: string }>()
   const isTest = test === '1'
   const [s, dispatch] = useReducer(sosReducer, undefined, initialSos)
@@ -90,7 +93,7 @@ export default function SosActive() {
 
   return (
     <Screen bg={BG}>
-      <ScrollView contentContainerStyle={{ paddingHorizontal: pad + 2, paddingTop: 8, paddingBottom: 24, alignItems: 'center', gap: 14, flexGrow: 1 }}>
+      <ScrollView contentContainerStyle={{ paddingHorizontal: pad + 2, paddingTop: 8, paddingBottom: 16, alignItems: 'center', gap: 14, flexGrow: 1 }}>
         <Text style={{ fontFamily: F.bold, fontSize: 12, letterSpacing: 1.5, color: '#FFD0DA' }}>{t('sos_active_label')} · {mm}</Text>
         <View style={{ flexDirection: 'row', gap: 8 }}>
           {isTest && <Tag label={t('test_mode_banner')} tint="butter" />}
@@ -118,14 +121,14 @@ export default function SosActive() {
                 </View>
               </View>
               {r.status !== 'queued' && (
-                <View style={{ flexDirection: 'row', gap: 8, paddingLeft: 40, flexWrap: 'wrap' }}>
+                <View style={{ flexDirection: 'row', gap: 8, paddingLeft: 40, flexWrap: 'wrap', paddingVertical: 2 }}>
                   {r.status === 'opened' && (
-                    <Pressable onPress={() => dispatch({ type: 'sent', ids: [r.id] })} style={{ flexDirection: 'row', gap: 4, alignItems: 'center', backgroundColor: '#fff', borderRadius: 12, paddingHorizontal: 10, paddingVertical: 6 }}>
-                      <Check color={BG} size={14} /><Text style={{ fontFamily: F.bold, fontSize: 11, color: BG }}>{t('sx_mark_sent')}</Text>
+                    <Pressable onPress={() => dispatch({ type: 'sent', ids: [r.id] })} hitSlop={PILL_SLOP} accessibilityRole="button" style={{ flexDirection: 'row', gap: 4, alignItems: 'center', backgroundColor: '#fff', borderRadius: 14, paddingHorizontal: 12, minHeight: 36 }}>
+                      <Check color={BG} size={14} /><Text style={{ fontFamily: F.bold, fontSize: 12, color: BG }}>{t('sx_mark_sent')}</Text>
                     </Pressable>
                   )}
-                  <Pressable disabled={busy} onPress={() => resend(r)} style={{ flexDirection: 'row', gap: 4, alignItems: 'center', backgroundColor: 'rgba(255,255,255,0.18)', borderRadius: 12, paddingHorizontal: 10, paddingVertical: 6, opacity: busy ? 0.5 : 1 }}>
-                    <RotateCw color="#fff" size={14} /><Text style={{ fontFamily: F.bold, fontSize: 11, color: '#fff' }}>{r.kind === 'share' ? t('sx_share_again') : t('sx_resend', { name: (r.name || r.phone).split(' ')[0] })}</Text>
+                  <Pressable disabled={busy} onPress={() => resend(r)} hitSlop={PILL_SLOP} accessibilityRole="button" style={{ flexDirection: 'row', gap: 4, alignItems: 'center', backgroundColor: 'rgba(255,255,255,0.18)', borderRadius: 14, paddingHorizontal: 12, minHeight: 36, opacity: busy ? 0.5 : 1 }}>
+                    <RotateCw color="#fff" size={14} /><Text style={{ fontFamily: F.bold, fontSize: 12, color: '#fff' }}>{r.kind === 'share' ? t('sx_share_again') : t('sx_resend', { name: (r.name || r.phone).split(' ')[0] })}</Text>
                   </Pressable>
                 </View>
               )}
@@ -158,23 +161,24 @@ export default function SosActive() {
             <Text style={{ fontFamily: F.bold, fontSize: 15, color: alarm ? C.berry : '#fff' }}>{alarm ? t('alarm_off') : t('alarm_on')}</Text>
           </Pressable>
         )}
-
-        <View style={{ marginTop: 'auto', width: '100%', gap: 10 }}>
-          <Pressable onPress={call112} style={{ backgroundColor: '#fff', borderRadius: 30, paddingVertical: 17, alignItems: 'center', flexDirection: 'row', justifyContent: 'center', gap: 8 }}>
-            <PhoneCall color={BG} size={20} /><Text style={{ fontFamily: F.bold, fontSize: 17, color: BG }}>{t('call_112_now')}</Text>
-          </Pressable>
-          <View style={{ flexDirection: 'row', gap: 10 }}>
-            {!isTest && (
-              <Pressable onPress={() => { call('181').catch(() => {}) }} style={{ flex: 1, borderWidth: 1.5, borderColor: 'rgba(255,255,255,0.4)', borderRadius: 30, paddingVertical: 14, alignItems: 'center' }}>
-                <Text style={{ fontFamily: F.bold, fontSize: 14, color: '#fff' }}>181</Text>
-              </Pressable>
-            )}
-            <Pressable onPress={imSafe} style={{ flex: 2, borderWidth: 1.5, borderColor: 'rgba(255,255,255,0.4)', borderRadius: 30, paddingVertical: 14, alignItems: 'center' }}>
-              <Text style={{ fontFamily: F.bold, fontSize: 14, color: '#fff' }}>{t('im_safe')}</Text>
-            </Pressable>
-          </View>
-        </View>
       </ScrollView>
+
+      {/* Pinned, never scrolled away: 112 stays one tap from anywhere on this screen. */}
+      <View style={{ paddingHorizontal: pad + 2, paddingTop: 10, paddingBottom: Math.max(insets.bottom, 8) + 8, gap: 10, backgroundColor: BG, borderTopWidth: 1, borderTopColor: 'rgba(255,255,255,0.16)' }}>
+        <Pressable onPress={call112} accessibilityRole="button" style={{ backgroundColor: '#fff', borderRadius: 30, paddingVertical: 17, alignItems: 'center', flexDirection: 'row', justifyContent: 'center', gap: 8 }}>
+          <PhoneCall color={BG} size={20} /><Text style={{ fontFamily: F.bold, fontSize: 17, color: BG }}>{t('call_112_now')}</Text>
+        </Pressable>
+        <View style={{ flexDirection: 'row', gap: 10 }}>
+          {!isTest && (
+            <Pressable onPress={() => { call('181').catch(() => {}) }} accessibilityRole="button" accessibilityLabel={t('a11y_call', { name: '181' })} style={{ flex: 1, borderWidth: 1.5, borderColor: 'rgba(255,255,255,0.4)', borderRadius: 30, paddingVertical: 14, alignItems: 'center' }}>
+              <Text style={{ fontFamily: F.bold, fontSize: 14, color: '#fff' }}>181</Text>
+            </Pressable>
+          )}
+          <Pressable onPress={imSafe} accessibilityRole="button" style={{ flex: 2, borderWidth: 1.5, borderColor: 'rgba(255,255,255,0.4)', borderRadius: 30, paddingVertical: 14, alignItems: 'center' }}>
+            <Text style={{ fontFamily: F.bold, fontSize: 14, color: '#fff' }}>{t('im_safe')}</Text>
+          </Pressable>
+        </View>
+      </View>
     </Screen>
   )
 }

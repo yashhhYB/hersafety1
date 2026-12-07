@@ -119,9 +119,9 @@ export default function Guardians() {
               <Label>{c.name}</Label>
               <Small>{c.phone}</Small>
             </View>
-            <Pressable onPress={tell} accessibilityLabel={`${t('inv_tell')} — ${c.name}`} style={{ padding: 8, backgroundColor: C.lilac, borderRadius: 999 }}><Send color={C.lilacInk} size={18} /></Pressable>
-            <Pressable onPress={() => call(c.phone)} accessibilityLabel={t('a11y_call', { name: c.name })} style={{ padding: 8, backgroundColor: C.mint, borderRadius: 999 }}><Phone color={C.mintInk} size={18} /></Pressable>
-            <Pressable onPress={() => remove(i)} accessibilityLabel={t('a11y_remove', { name: c.name })} style={{ padding: 8 }}><Trash2 color={C.muted} size={20} /></Pressable>
+            <Pressable onPress={tell} accessibilityLabel={`${t('inv_tell')} — ${c.name}`} hitSlop={5} style={{ padding: 8, backgroundColor: C.lilac, borderRadius: 999 }}><Send color={C.lilacInk} size={18} /></Pressable>
+            <Pressable onPress={() => call(c.phone)} accessibilityLabel={t('a11y_call', { name: c.name })} hitSlop={5} style={{ padding: 8, backgroundColor: C.mint, borderRadius: 999 }}><Phone color={C.mintInk} size={18} /></Pressable>
+            <Pressable onPress={() => remove(i)} accessibilityLabel={t('a11y_remove', { name: c.name })} hitSlop={5} style={{ padding: 8 }}><Trash2 color={C.muted} size={20} /></Pressable>
           </Card>
         ))}
         {list.length < 5 && (adding ? (

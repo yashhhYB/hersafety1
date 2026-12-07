@@ -8,7 +8,7 @@ Speak at a normal pace (about 150 words a minute). The lines below are timed to 
 
 | Check | Why |
 |---|---|
-| Use the **installed APK** (`8-BUILD-APK.bat`), not Expo Go | Power button ×2 and the Quick Settings tile only exist in the installed app |
+| Use the **installed APK** (`windows/8-BUILD-APK.bat`), not Expo Go | Power button ×2 and the Quick Settings tile only exist in the installed app |
 | Add one real contact to the Safety Circle — a second phone you hold | The TEST message has to arrive somewhere you can film |
 | Turn on **Power button ×2** (SOS tab → Ways to start SOS) and allow notifications | Needed for the 0:45 shot |
 | Record the SOS part with **Practice SOS** only | Every message says TEST and 112 is not dialled. Never film a real SOS |

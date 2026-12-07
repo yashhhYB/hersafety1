@@ -10,11 +10,11 @@ Everything below is either already done ✅ or is a step only the account owner 
 
 ## Hosted pages 🧑‍💻 one-time (2 minutes)
 Supabase cannot serve HTML pages (both Edge Functions and Storage deliberately send HTML as plain text on the default domain), so the two small pages live on free Vercel static hosting.
-1. ✅ Done (4 Dec 2026). To update the pages later: edit `docs/` and double-click `6-PUBLISH-PAGES.bat` (Vercel project `hersafety-pages`).
+1. ✅ Done (4 Dec 2026). To update the pages later: edit `docs/` and double-click `windows/6-PUBLISH-PAGES.bat` (Vercel project `hersafety-pages`).
 2. ✅ Done: live at `https://hersafety-pages.vercel.app` and wired into `.env` as `EXPO_PUBLIC_LIVE_PAGE_URL=https://hersafety-pages.vercel.app/live/` and into `eas.json` (both build profiles).
    - family live page → `https://hersafety-pages.vercel.app/live/?t=<token>`
    - privacy policy → `https://hersafety-pages.vercel.app/privacy`
-3. Double-click `7-TEST-BACKEND.bat` → `docs/BACKEND-LIVE-TEST.md` should show all checks ✅.
+3. Double-click `windows/7-TEST-BACKEND.bat` → `docs/BACKEND-LIVE-TEST.md` should show all checks ✅.
 Alternative: after pushing the repo to GitHub, turn on GitHub Pages for the `docs` folder — same files, same links under `https://<user>.github.io/<repo>/`.
 Until a page URL is set, SOS/SafeWalk SMS fall back to a plain Google Maps link, so nothing breaks.
 
@@ -24,8 +24,8 @@ Until a page URL is set, SOS/SafeWalk SMS fall back to a plain Google Maps link,
 - `.env` on the PC holds the same public values + the private keys; never committed.
 
 ## Build 🧑‍💻
-- APK (for Devpost / testers): `8-BUILD-APK.bat` — hands-free (reads `EXPO_TOKEN` from `.env`). First build queued 4 Dec 2026: https://expo.dev/accounts/yashhhyb/projects/hersafety/builds/6e78852d-18bb-4767-b4c3-2b6fa2fe6032 (free-tier queue can take 30–90 min).
-- Play Store bundle: `9-BUILD-PLAYSTORE.bat` → `.aab`, also hands-free. The upload keystore was generated and is stored by EAS (project `@yashhhyb/hersafety`).
+- APK (for Devpost / testers): `windows/8-BUILD-APK.bat` — hands-free (reads `EXPO_TOKEN` from `.env`). First build queued 4 Dec 2026: https://expo.dev/accounts/yashhhyb/projects/hersafety/builds/6e78852d-18bb-4767-b4c3-2b6fa2fe6032 (free-tier queue can take 30–90 min).
+- Play Store bundle: `windows/9-BUILD-PLAYSTORE.bat` → `.aab`, also hands-free. The upload keystore was generated and is stored by EAS (project `@yashhhyb/hersafety`).
 
 ## Play Console 🧑‍💻
 1. Create app → Category: Health & Fitness (or Lifestyle) → Free.
@@ -46,5 +46,5 @@ Until a page URL is set, SOS/SafeWalk SMS fall back to a plain Google Maps link,
 - APK link from step above; Devpost text from `docs/SUBMISSION.md`.
 
 ## Keep it healthy
-- `1-SETUP.bat` runs tests + type-check; `5-TEST-SAFE-ROUTE.bat` and `7-TEST-BACKEND.bat` are live checks you can re-run any time.
+- `windows/1-SETUP.bat` runs tests + type-check; `windows/5-TEST-SAFE-ROUTE.bat` and `windows/7-TEST-BACKEND.bat` are live checks you can re-run any time.
 - Rotating keys: anon key is public by design; the Adaption key lives only in Supabase secrets and `.env`; the service-role key only in `.env`.

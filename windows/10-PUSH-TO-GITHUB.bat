@@ -1,6 +1,6 @@
 @echo off
 setlocal
-cd /d "%~dp0"
+cd /d "%~dp0.."
 set REPO=https://github.com/yashhhYB/hersafety1.git
 echo Pushing HerSafety to %REPO%
 echo (.env, .vercel and node_modules are ignored - no secrets leave this PC.)
@@ -22,7 +22,7 @@ if not exist .git "%GIT%" init
 "%GIT%" checkout -B main
 "%GIT%" rm -r -q --cached _to_delete >nul 2>nul
 "%GIT%" add -A
-"%GIT%" commit -m "v2 step 4: design v3 port - floating tab bar, Home, Care hub + 4 topic screens, Safety hub, Nearby, Guardians, Guardian alert/respond, Become a guardian, SOS Active (merged with Cursor S1b/S2-lite)" -m "Co-Authored-By: Claude Fable 5.1 <noreply@anthropic.com>" -m "Claude-Session: https://claude.ai/code/session_01GjJwfdhvoRz7oVqFFctDf4" || echo (nothing new to commit)
+"%GIT%" commit -m "Submission polish: new README with screenshots, Devpost story, scripts moved to windows/, dev notes to docs/dev, UI label fixes" -m "Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>" -m "Claude-Session: https://claude.ai/code/session_01GjJwfdhvoRz7oVqFFctDf4" || echo (nothing new to commit)
 "%GIT%" remote remove origin >nul 2>nul
 "%GIT%" remote add origin %REPO%
 echo.

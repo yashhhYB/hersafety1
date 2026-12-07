@@ -1,5 +1,5 @@
 @echo off
-cd /d "%~dp0"
+cd /d "%~dp0.."
 echo Installing Cursor CLI (official Windows installer from cursor.com)...
 powershell -NoProfile -ExecutionPolicy Bypass -Command "irm 'https://cursor.com/install?win32=true' | iex"
 set "PATH=%LOCALAPPDATA%\cursor-agent;%PATH%"

@@ -30,10 +30,11 @@ export default function TabLayout() {
         tabBarShowLabel: true,
         tabBarStyle: {
           position: 'absolute', left: 20, right: 20, bottom: 18, height: 68, borderRadius: 30, backgroundColor: C.white, borderTopWidth: 0,
-          paddingBottom: 8, paddingTop: 8, shadowColor: '#2D1B4E', shadowOpacity: 0.10, shadowRadius: 24, shadowOffset: { width: 0, height: 8 }, elevation: 8,
+          paddingBottom: 4, paddingTop: 8, shadowColor: '#2D1B4E', shadowOpacity: 0.10, shadowRadius: 24, shadowOffset: { width: 0, height: 8 }, elevation: 8,
         },
-        tabBarItemStyle: { paddingVertical: 2 },
-        tabBarLabelStyle: { fontFamily: F.semi, fontSize: 10, marginTop: 1 },
+        // 68 − 8 − 4 = 56 for the item: 5 + 28 (icon) + 1 + 14 (label) + 5. Any less and the label is cut off at the bottom.
+        tabBarItemStyle: { paddingVertical: 0 },
+        tabBarLabelStyle: { fontFamily: F.semi, fontSize: 10, lineHeight: 14, marginTop: 1 },
         sceneStyle: { backgroundColor: C.bg },
       }}>
       <Tabs.Screen name="index" options={{ title: t('tab_home'), tabBarIcon: ({ color }) => <House color={String(color)} size={22} /> }} />
@@ -45,7 +46,7 @@ export default function TabLayout() {
           tabBarLabel: () => null,
           tabBarButton: (props) => (
             <Pressable onPress={props.onPress} accessibilityRole="button" accessibilityLabel="SOS" style={{ flex: 1, alignItems: 'center', justifyContent: 'flex-start' }}>
-              <View style={{ width: 60, height: 60, borderRadius: 30, backgroundColor: C.coral, alignItems: 'center', justifyContent: 'center', marginTop: -26,
+              <View style={{ width: 60, height: 60, borderRadius: 30, backgroundColor: C.coral, alignItems: 'center', justifyContent: 'center', marginTop: -24,
                 shadowColor: C.coral, shadowOpacity: 0.45, shadowRadius: 18, shadowOffset: { width: 0, height: 8 }, elevation: 10 }}>
                 <Text style={{ fontFamily: F.bold, color: C.white, fontSize: 15 }}>SOS</Text>
               </View>

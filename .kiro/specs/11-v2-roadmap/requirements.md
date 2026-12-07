@@ -1,4 +1,4 @@
-# v2 roadmap — requirements (summary; full plan in docs/UPGRADE-PLAN-v2.md)
+# v2 roadmap — requirements (summary; full plan in docs/dev/UPGRADE-PLAN-v2.md)
 
 - R1 SOS SHALL be triggerable from the lock screen (Quick Settings tile, pinned notification, widget) and SHALL show per-recipient delivery state (sent/delivered/seen/responded).
 - R2 SOS SHALL offer a 3-second cancel, a test mode, a silent mode and a duress PIN; outcomes SHALL be logged as real/test/false/duress.

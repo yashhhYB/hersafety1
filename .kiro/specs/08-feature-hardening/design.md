@@ -12,5 +12,5 @@
 ## Testing
 - Vitest + fast-check: `src/lib/enhancements.test.ts`, `logs.test.ts` (learning predictions), `discreet.test.ts`, `kbseed.test.ts`.
 - Deno: `supabase/functions/ask/index.test.ts` (grounding first, fallbacks, language, Markdown, store:false, rate limit).
-- Live: `4-TEST-ADAPTION-AI.bat` → `docs/ADAPTION-LIVE-TEST.md` (6 real questions, safety + language checks).
+- Live: `windows/4-TEST-ADAPTION-AI.bat` → `docs/ADAPTION-LIVE-TEST.md` (6 real questions, safety + language checks).
 - Visual: Playwright screenshots of every screen from the web build.

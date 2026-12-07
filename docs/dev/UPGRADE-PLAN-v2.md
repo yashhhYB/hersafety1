@@ -1,6 +1,6 @@
 # HerSafety v2 — "The app that follows through"
 
-*Upgrade plan for the Cursor build. 6 December 2026. Companion files: `.cursor/rules/hersafety.mdc` (rules Cursor applies to every edit), `prompts/CURSOR-SPRINTS.md` (one prompt per sprint), `.kiro/specs/11-v2-roadmap/`.*
+*Upgrade plan for the Cursor build. 6 December 2026. Companion files: `.cursor/rules/hersafety.mdc` (rules Cursor applies to every edit), `docs/dev/prompts/CURSOR-SPRINTS.md` (one prompt per sprint), `.kiro/specs/11-v2-roadmap/`.*
 
 ---
 
@@ -98,7 +98,7 @@ Quiet hours, per-category toggles, and a "shared phone" switch that strips all c
 
 ## 5. Architecture changes
 
-- **Expo dev-client** (we leave Expo Go): needed for Quick Settings tile, widget, foreground service, push, full-screen guardian alerts. EAS is already set up (`8-BUILD-APK.bat`).
+- **Expo dev-client** (we leave Expo Go): needed for Quick Settings tile, widget, foreground service, push, full-screen guardian alerts. EAS is already set up (`windows/8-BUILD-APK.bat`).
 - **Push:** Expo Push (FCM under the hood) — free. Token stored per device in Supabase; circle alerts fan out from an edge function.
 - **Server SMS:** edge function `notify` → MSG91/Fast2SMS (India DLT template registration required; ~₹0.20/SMS). Only for contacts without the app, only on SOS/SafeWalk start. Budget cap per account.
 - **Supabase schema v2:** `devices`, `circles`, `circle_members` (role, permissions, push token), `alerts` (kind, state, started_at, resolved_at, outcome: real/test/false/duress), `alert_recipients` (channel, sent/delivered/seen/responded timestamps), `guardians` (verified, trained, availability, geohash), `guardian_alerts` (cascade position, accepted_at, arrived_at), `reports` (anonymous spots), `events` (anonymised metrics). RLS on everything; secret-token model from v1 kept for the live page.
@@ -136,7 +136,7 @@ Every sprint ends with: tests, a 60-second screen recording, `docs/FEATURE-REVIE
 ## 8. Validation before and during the build
 
 - 15–20 conversations: students (Pune colleges), working women who commute after 8 pm, 5 pregnant women, 2 gynaecologists, 1 police control-room contact. Script in `docs/VALIDATION-INTERVIEWS.md`.
-- Weekly: run `5-TEST-SAFE-ROUTE.bat`, `7-TEST-BACKEND.bat`, and the new `11-TEST-SOS-DELIVERY.bat` (two-device delivery timing).
+- Weekly: run `windows/5-TEST-SAFE-ROUTE.bat`, `windows/7-TEST-BACKEND.bat`, and the new `windows/11-TEST-SOS-DELIVERY.bat` (two-device delivery timing).
 - Public metrics page after closed test.
 
 *Research backing this plan: AP Shakthi/Disha funnel and CAG Himmat audit (user's safety-app report, Dec 2026); Trépanier 2023 menstrual-pain app review; 2025 menstrual app evaluation (PMC12117836); 2023 pregnancy app review (PMC9858738); IJMR endometriosis qualitative study; Scotland Transport "There's an app for that" limitations; PulsePoint verified-responder studies; Google Play SMS/Call-log and Contacts permission policies (2026).*

@@ -1,4 +1,4 @@
-# v2 roadmap — sprints (prompts in prompts/CURSOR-SPRINTS.md)
+# v2 roadmap — sprints (prompts in docs/dev/prompts/CURSOR-SPRINTS.md)
 - [x] S0 Foundations: tokens v2 (`src/theme.ts`: T/S/SHADOW/TINT), UI kit v2 (`ui.tsx`: IconTile, Row, Chip, Avatar, Progress, TopBar, Tag), 3 new illustrations, raised-SOS tab bar, Home per v3 (greeting by name, today's care with water tap, stay safe, your circle, power-button nudge)
 - [x] S1 pre-work: `powerTrigger.ts` (double-press detection, tested), `SosSource`, pregnancy line in SOS/SafeWalk alerts
 - [x] S1a Power-button ×2: native module `modules/sos-gesture` (Kotlin foreground service, screen off/on detector = port of powerTrigger.ts, full-screen intent → `hersafety://sos?auto=1&src=power`, boot restart), config plugin `plugins/withSosGesture.js` (showWhenLocked/turnScreenOn), JS wrapper safe in Expo Go, `useSosTriggers` hook, `sos-triggers` screen (power / phone Emergency SOS guide / silent / practice / shake under Advanced), battery + full-screen-intent settings shortcuts, SOS tab redesign with pulse + source label + TEST mode

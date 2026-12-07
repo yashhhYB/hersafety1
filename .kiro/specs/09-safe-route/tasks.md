@@ -2,7 +2,7 @@
 
 - [x] 1. Geometry + OSM classify + measure + scoring in `route.ts` (R3) — 18 property/unit tests
 - [x] 2. Search, OSRM, Valhalla (night costing), Overpass mirrors with retry, dedupe, `planSafeRoutes` (R1, R2, R4)
-- [x] 3. Live test against real services: `5-TEST-SAFE-ROUTE.bat` → `docs/SAFE-ROUTE-LIVE-TEST.md` (Pune ×2, Mumbai, day + night)
+- [x] 3. Live test against real services: `windows/5-TEST-SAFE-ROUTE.bat` → `docs/SAFE-ROUTE-LIVE-TEST.md` (Pune ×2, Mumbai, day + night)
 - [x] 4. Fix found by the live test: busy Overpass looked like "no data" → retry twice, `dataStatus: good | thin | failed`, UI hides scores on failure (R4)
 - [x] 4b. Second live test: cold areas need > 25 s → 45 s per try, 75 s budget; broken mirrors → `maps.mail.ru` first; 30-min area cache. Loaded 8/10 (was 3/6)
 - [x] 5. `RouteMap.tsx` free map with all routes (R5)
